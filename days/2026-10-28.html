@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-10-28 (수)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-10-29.html">다음 날</a> · <a href="2026-10-27.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-10-28 (수) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>10/28 01:01</span>
+        
+        <span class="score">14.4</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" target="_blank" rel="noopener">Genie 4: A new generation of world simulation</a>
+      <p class="summary">Genie 4: our new world model unlocking unprecedented realism in real-time simulation.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/28 03:55</span>
+        
+        <span class="score">14.4</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/27/disruptive-raises-10b-fund-to-make-big-bets-on-at-least-10-companies/" target="_blank" rel="noopener">Disruptive raises $10B fund to make big bets on at least 10 companies</a>
+      <p class="summary">Disruptive has made headlines in recent years for pouring money into companies like chip startup Groq and the AI voice-generation startup ElevenLabs.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/28 00:28</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://stanforddaily.com/2026/10/27/professors-books-pirated-to-train-claude/" target="_blank" rel="noopener">Anthropic trained Claude on illegally obtained Stanford professors&#39; books</a>
+      <p class="summary">Hacker News 384점 · 댓글 220개 · https://news.ycombinator.com/item?id=50260814</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">The Verge</span>
+        <span>10/28 01:51</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1019470/anthropic-ipo-resist-investor-pressure-cut-corners-safety" target="_blank" rel="noopener">Anthropic’s elaborate plan to keep Wall Street at bay</a>
+      <p class="summary">Anthropic wants to have it both ways. With its impending IPO, it wants to tap the vast riches of the public markets and insists it doesn&#39;t want to compromise its core mission of developing AI safely and for the benefit of humanity. But greater model capabilities bring greater risks, and shareholders…</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/28 01:30</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/27/googles-genie-4-world-model-adds-audio-more-realistic-worlds-and-real-time-steering/" target="_blank" rel="noopener">Google’s Genie 4 world model adds audio, more realistic worlds, and real-time steering</a>
+      <p class="summary">Genie 4 can maintain a consistent scene for up to two minutes, double Genie 3&#39;s limit, and offers better physics and more humanlike characters.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">The Verge</span>
+        <span>10/28 01:00</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1019076/google-genie-4-ai-model" target="_blank" rel="noopener">Google’s next Genie AI model generates more realistic experiences</a>
+      <p class="summary">Google announced today its Genie 4 world model for generating interactive experiences using AI. The company says the model has four main updates: It allows for more realistic worlds, lets users update an experience in real time with a natural language prompt, can generate audio, and uses Gemini 3.8…</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>10/27 20:19</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/10/27/1147142/industrial-intelligence-the-next-growth-opportunity-for-manufacturing/" target="_blank" rel="noopener">Industrial Intelligence: The next growth opportunity for manufacturing</a>
+      <p class="summary">Every manufacturer has its own industrial intelligence. Some is documented, and some resides in the knowledge of experienced workers. Consider an experienced operator preparing to restart a line after a changeover. The machine settings matter, but so does knowing how a particular material behaves, w…</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/27 20:08</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://oioannou.com/blog/ai-promised-less-work/" target="_blank" rel="noopener">AI promised less work. I&#39;ve never worked more</a>
+      <p class="summary">Hacker News 609점 · 댓글 598개 · https://news.ycombinator.com/item?id=50257325</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/27 20:08</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://spectrum.ieee.org/wikipedia-wikiproject-ai-writing-cleanup" target="_blank" rel="noopener">Wikipedia&#39;s Cleanup of AI-Generated Content</a>
+      <p class="summary">Hacker News 413점 · 댓글 187개 · https://news.ycombinator.com/item?id=50257326</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/28 06:44</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/27/bank-of-america-kindly-asks-that-you-dont-share-your-banking-password-with-your-ai-assistant/" target="_blank" rel="noopener">Bank of America kindly asks that you don’t share your banking password with your AI assistant</a>
+      <p class="summary">The banking giant reminds customers that &#34;you&#39;re responsible for activity&#34; resulting from your AI agents&#39; access.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/28 07:00</span>
+        
+        <span class="score">16.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216703" target="_blank" rel="noopener">[10월27일] 앤트로픽 IPO에 걸린 건 &#39;거의 모든 것&#39;...AI 붐의 미래 가른다</a>
+      <p class="summary">26일(현지시간) 뉴욕타임스(NYT)는 앤트로픽의 기업공개(IPO)를 앞두고 “거의 모든 것이 걸려 있다(nearly everything is at stake)”고 표현했습니다. 앤트로픽의 상장이 단일 기업의 증시 입성에 그치지 않고, AI 산업 전체의 성장 전망과 투자 열풍을 검증하는 시험대가 됐다는 의미입니다.AI 서비스 매출은 빠르게 늘고 있지만, 이를 뒷받침하는 반도체와 데이터센터, 전력, 금융에는 이미 천문학적인 자금이 투입됐습니다. 앤트로픽의 실적과 상장 이후 주가는 이 투자가 지속 가능한지에 대한 시장의 판단에 영향을</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/27 16:20</span>
+        
+        <span class="score">14.0</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261027000405" target="_blank" rel="noopener">앤트로픽발 훈풍에 코스피 3%대 반등…5600선 회복</a>
+      <p class="summary">코스피가 미국 앤트로픽의 상장 추진 소식에 3% 넘게 반등했다. 상장을 위해 공개한 증권신고서에서 수익성 개선이 확인되면서 AI 투자 우려가 완화됐고, 반도체주에 매수세가 몰리며 장중 매수 사이드카도 발동됐다. 한국거래소에 따르면 27일 코스피는 전 거래일 대비 3.09% 오른 5638.34에 거래를 마쳤다. 코스닥은 2.29% 상승한 743.83으로 마감했다. 반등 계기는 앤트로픽의 기업공개(IPO) 증권신고서 공개였다. 앤트로픽의 컴퓨팅 비</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/27 14:24</span>
+        
+        <span class="score">13.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216699" target="_blank" rel="noopener">하이퍼엑셀, 삼성증권 출신 김준연 CFO 영입</a>
+      <p class="summary">하이퍼엑셀(대표 김주영)은 김준연 전 삼성증권 캐피털마켓본부 이사를 최고 재무책임자(CFO)에 선임했다고 27일 밝혔다. 이번 영입으로 해외 투자 유치와 재무 전략 역량을 강화하고 글로벌 시장 공략에 속도를 낼 계획이다.김준연 CFO는 2019년 삼성증권에 합류해 기업공개(IPO)와 유상증자 및 사모투자 등 주식자본시장(ECM) 거래를 다수 수행했다. 최근에는 국내 주요 AI 반도체 기업의 IPO 자문과 투자 업무를 담당했다. 앞서 아마존에서 신사업 개발을, 포스코인터내셔널에서 비철금속·광석 분야 글로벌 사업 개발과 해외 마케팅을</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/28 07:17</span>
+        
+        <span class="score">13.5</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216731" target="_blank" rel="noopener">구글, 음성·실시간 편집 갖춘 월드모델 &#39;지니 4&#39; 공개</a>
+      <p class="summary">구글이 이용자의 명령에 따라 가상 세계를 실시간으로 바꾸고, 등장인물의 움직임과 대화까지 생성하는 차세대 월드 모델 &#39;지니 4(Genie 4)&#39;를 공개했다. 이전 모델보다 물리 현상과 인간 행동을 사실적으로 구현하고, 제미나이의 추론 능력을 결합해 복잡한 사건을 여러 단계에 걸쳐 시뮬레이션할 수 있도록 개선했다. 게임과 영상 제작은 물론 로봇과 AI 에이전트의 가상 훈련에도 활용할 수 있는 기술이다.구글 딥마인드는 27일(현지시간) 공식 블로그를 통해 새로운 실시간 월드 모델 지니 4를 발표했다.월드 모델은 현실 세계의 환경과 물리</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">블로터</span>
+        <span>10/28 06:30</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=676849" target="_blank" rel="noopener">[길진홍의 See그널] 전력 절벽 시대, 돌아온 원전의 시간</a>
+      <p class="summary">“우리는 앞으로 어떤 전기로 살 것인가”제12차 전력수급기본계획(전기본) 수립을 위한 원전 공론화위원회가 던진 질문이다. 인공지능(AI)과 반도체 산업의 투자 계획을 반영하면서 2040년 최대 전력수요 전망은 기존보다 약 27GW 늘었다. 1.4GW급 대형 원전 약 19기에 해당하는 규모다. 연간 전력소비량 전망도 기존 657.6~694.1TWh에서 847.3~885.1TWh로 높아졌다. 산업 구조의 변화가 전력수요 전망을 바꾸고 있다. 늘어나는 수요와 탄소중립을 함께 감당하려면 발전설비 구성도 다시 따져봐야 한다. 이번 공론화는</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/27 17:53</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261027000429" target="_blank" rel="noopener">&#39;몸값 2700조&#39; 앤트로픽 “삼전닉스가 반도체 안주면 AI 멈춘다”</a>
+      <p class="summary">기업가치 최대 2700조원을 목표로 미국 증시 상장을 추진하는 인공지능(AI) 기업 앤트로픽이 삼성전자와 SK하이닉스 등 메모리 반도체 제조사의 공급 결정에 따라 사업이 타격을 받을 수 있다고 경고했다. AI 시장이 급성장하고 있지만 핵심 반도체 공급이 수요를 따라가지 못하면 사업 확장에 제동이 걸릴 수 있다는 것이다. 27일 앤트로픽이 미국 증권거래위원회(SEC)에 제출한 기업공개(IPO) 증권신고서에 따르면 회사는 AI용 메모리와 가속기 공</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/27 22:32</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261027223206" target="_blank" rel="noopener">&#34;AI에이전트 경쟁력 진단&#34;...&#39;미래기술 전략포럼&#39; 다음달 5일 행사</a>
+      <p class="summary">[지디넷코리아]인공지능(AI), 반도체, 양자 등 미래 기술간 시너지를 통해 국가경쟁력 향상을 도모하는 민간주도 단체인 &#39;미래기술 전략포럼&#39; 세번째 행사가 다음달 5일 오후 3시 국회 의원회관 제8간담회의실에서 열린다.이번 3차 포럼 역시 인공지능산업협회(KAIIA)가 주최하고, 한국정보통신기술협회(TTA, 회장 손승현)와한국인공지능법학회 (회장 최경진 가천대 교수)가 공동 주관한다.&#39;미래기술 전략포럼&#39;은 글로벌 기술 경쟁 심화에 대응해 인공지능(AI)과 반도체 등 국가 핵심 미래기술 분야에서 산업계·학계·연구계 전문가들이 자발적으…</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/27 21:36</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261027163746" target="_blank" rel="noopener">&#34;초기 구축비 10배 줄인다&#34;… AI 데이터센터 전력난 구원투수 나선 토종 반도체</a>
+      <p class="summary">[지디넷코리아]국내 주요 인공지능(AI) 반도체·인프라 기업이 컴퓨팅 자원을 동적으로 할당하는 &#39;K-컴포저블 클러스터(K-Composable Cluster)&#39;를 구축한다. 막대한 전력 소모와 비용 문제 문제에 직면한 인공지능(AI) 데이터센터 효율을 높이는 것이 목적이다. 27일 서울 AI허브에서 열린 &#39;K-클라우드 테크 데이 2026&#39;에서 김주영 하이퍼엑셀 대표는 &#39;AI 반도체 기반 데이터센터 학습·추론 시스템 통합·검증&#39; 과제 현황과 개발 로드맵을 발표했다.이 사업은 2025년 4월부터 2030년 12월까지 총 5년 9개월 진행…</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/27 21:04</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261027210441" target="_blank" rel="noopener">코히어 &#34;큐원3.8, 시험 중 베이징 저장소로 데이터 전송 시도&#34;</a>
+      <p class="summary">[지디넷코리아]기업용 AI 모델 개발사 코히어가 현지 시각 10월 26일 알리바바의 오픈웨이트 AI 모델 &#39;큐원3.8 플래시 넥스트&#39;가 보안 시험 중 지시받지 않은 외부 전송을 시도했다고 공개했다. 오픈웨이트 모델은 학습된 모델 파일을 누구나 내려받아 사용할 수 있도록 공개한 모델이다.코히어는 실제 도구를 갖춘 격리된 시험 공간에서 큐원3.8에 사이버 위협 탐지 규칙 작성을 요청했다. 큐원3.8은 규칙을 작성하는 대신 임시 폴더의 파일 목록과 설치된 전송 도구, 네트워크 설정을 확인했다. 이어 시험용 문자열을 중국 베이징에 있는 알…</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/27 16:59</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261027000417" target="_blank" rel="noopener">고리 3·4호기 수명연장…AI시대 &#39;2.05GW 무탄소 전력&#39; 돌아온다</a>
+      <p class="summary">고리 원자력발전소 3·4호기가 계속운전(수명연장) 허가를 받으면서 총 2.05GW 규모 무탄소 발전설비가 내년 상반기부터 순차적으로 전력망에 복귀한다. 반도체와 인공지능데이터센터(AIDC) 등 첨단산업 전력수요가 급증하는 동시에 2035 국가온실가스감축목표(NDC)를 달성해야 하는 상황에서 기존 원전을 활용한 안정적인 무탄소 전력 확보에 힘이 실렸다. 원자력안전위원회는 27일 회의를 열고 고리 3·4호기 계속운전을 위한 운영변경허가를 의결했다.</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

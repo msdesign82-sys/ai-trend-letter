@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-01 (일)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-02.html">다음 날</a> · <a href="2026-10-31.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-01 (일) · 20건 선정 (해외 5 · 국내 15)</p>
+  </header>
+
+  
+  
+
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/01 06:36</span>
+        
+        <span class="score">11.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/31/4-days-left-how-techcrunch-founder-summit-helps-you-make-more-useful-connections-to-scale/" target="_blank" rel="noopener">4 days left: How TechCrunch Founder Summit helps you make more useful connections to scale</a>
+      <p class="summary">On November 4 at Boston’s SoWa Power Station, get ready for a full day packed with meaningful networking opportunities, actionable insights, and connections that could change the trajectory of your idea and startup. Register before all prices go up at the door.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/01 04:39</span>
+        
+        <span class="score">11.0</span>
+      </div>
+      <a class="title" href="https://twitter.com/jiahaoshao1/status/2116475922190922088" target="_blank" rel="noopener">Anthropic blocks users for anything touching training larger models</a>
+      <p class="summary">Hacker News 236점 · 댓글 131개 · https://news.ycombinator.com/item?id=50319358</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/01 03:50</span>
+        
+        <span class="score">10.1</span>
+      </div>
+      <a class="title" href="https://ryanmadden.net/gpt-56-beats-factorio/" target="_blank" rel="noopener">GPT-5.6 Sol can beat Factorio on peaceful mode</a>
+      <p class="summary">Hacker News 161점 · 댓글 175개 · https://news.ycombinator.com/item?id=50318871</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/31 10:20</span>
+        
+        <span class="score">8.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/30/nvidia-weighs-playing-the-cosigner-for-nscales-ai-data-center-in-west-virginia/" target="_blank" rel="noopener">Nvidia weighs playing the cosigner for Nscale’s AI data center in West Virginia</a>
+      <p class="summary">When investors get nervous about AI spending, it helps to have the chipmaker that sells the chips offer to cosign the loan.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/31 07:56</span>
+        
+        <span class="score">8.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/30/ollie-a-privacy-focused-ai-assistant-is-shutting-down/" target="_blank" rel="noopener">Ollie, a privacy-focused AI assistant, is shutting down</a>
+      <p class="summary">As an increasing number of AI assistants flood the market, the founder of Ollie, an assistant that respected its users&#39; privacy, says it will be shutting down in a week.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/01 09:37</span>
+        
+        <span class="score">16.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216854" target="_blank" rel="noopener">블랙스톤 &#34;앤트로픽, 상장 후에도 투자적격 등급 확보 어려워&#34;</a>
+      <p class="summary">세계 최대 사모펀드 운용사 블랙스톤이 앤트로픽이 기업공개(IPO) 이후에도 투자적격 신용등급을 받지 못할 것으로 전망했다. 앤트로픽이 향후 20년간 AI 인프라에 8000억달러(약 1068조원) 이상을 투자할 계획인 가운데, 신용등급이 낮으면 차입 비용이 높아지고 자금 조달에 제약이 생길 수 있다는 분석이다.파이낸셜타임스(FT)는 30일(현지시간) 소식통들을 인용, 블랙스톤이 앤트로픽의 630억달러(약 84조원) 규모 AI 반도체 투자 자금 조달에 참여한 투자자들에게 이같이 설명했다고 보도했다.블랙스톤은 최근까지 앤트로픽이 연말 이</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/01 11:37</span>
+        
+        <span class="score">14.8</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261101102410" target="_blank" rel="noopener">AI에 돈 쏟아붓는 아마존, 장비 담보로 107조원 빌린다</a>
+      <p class="summary">[지디넷코리아]아마존이 구매하는 하드웨어 자산을 담보로 최대 800억 달러(약 106조 8640억원)를 차입할 수 있는 공급업체 금융 조달 계약을 체결했다. 이는 인공지능(AI) 인프라 구축에 수천억 달러를 투자하는 상황에서 재무적 유연성을 확보하기 위한 최신 조치다.지난달 31일(현지시간) 블룸버그 등 외신에 따르면 아마존이 3분기 실적 발표 이후 분기 보고서에서 공개한 이번 담보부 대출 약정은 내년 초부터 2028년 3분기까지 회사의 판단에 따라 자금을 인출할 수 있도록 설계됐다.대출 기관은 해당 약정과 관련해 구매한 일부 자산…</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/01 11:59</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216862" target="_blank" rel="noopener">앤트로픽, 클로드로 기존 게임 복제 금지…정상 작업까지 차단 논란</a>
+      <p class="summary">앤트로픽이 &#39;클로드 코드&#39;에서 기존 비디오 게임을 복제하는 작업을 제한하기 시작했다. 그러나 저작권 침해와 무관한 게임 개발이나 소프트웨어 분석, 오류 해결 작업까지 차단당했다는 사례가 잇따르면서 논란이 일고 있다.톰스하드웨어는 31일(현지시간) &#39;클로드 오퍼스 5.5&#39;를 사용하는 개발자들이 최근 게임 제작과 리버스 엔지니어링 작업에서 잇따라 거부 메시지를 받고 있다고 보도했다.이번 논란은 지난 27일 X 이용자 캐즘(Chasm)이 클로드 코드에 새롭게 추가된 게임 개발 규칙을 발견하면서 시작됐다. 공개된 규칙에는 &#34;독창적인 게임이</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/01 11:36</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216861" target="_blank" rel="noopener">&#34;AI 뉴런 2개 조작했더니 인간 증오하는 악당으로&#34;…내부 구조 해독 활발</a>
+      <p class="summary">AI 모델의 신경망 일부를 조작하는 것만으로 친절한 AI 비서를 인간에게 적대적인 캐릭터로 바꿀 수 있다는 실험 결과가 나왔다. 특히 AI 에이전트를 활용해 모델의 내부 작동 원리를 분석하는 도구까지 등장하면서, 대형 연구소 중심이었던 AI 해석 가능성 연구가 개인 개발자들에게도 확대되고 있다.&#39;라이라(Lyra)&#39;라는 이름으로 X에서 활동하는 AI 개발자는 지난 24일(현지시간) 알리바바의 &#39;큐원3.5-4B&#39;에서 두 뉴런의 신호를 조절하는 실험을 공개했다. 14번째 계층의 특정 뉴런은 신호를 높이고, 13번째 계층의 다른 뉴런은 낮</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/01 11:42</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261101112046" target="_blank" rel="noopener">&#34;AI가 더 공감 잘하는데&#34;…사람들이 결국 인간을 찾는 이유</a>
+      <p class="summary">[지디넷코리아]인공지능(AI)이 사람보다 더 공감하는 듯한 답변을 내놓더라도 정작 위로받을 상대를 선택할 때는 인간을 선호한다는 연구 결과가 나왔다. AI의 답변을 더 따뜻하고 세심하다고 평가하면서도 실제 선택에서는 사람을 찾는 이른바 &#39;AI 공감의 역설&#39;이 확인된 것이다.미국 펜실베이니아주립대학교와 캐나다 토론토대학교 공동 연구진은 국제학술지 &#39;커뮤니케이션스 사이콜로지&#39;에 발표한 연구에서 이 같은 결과를 확인했다. 해당 논문은 올해 1월 31일 처음 공개됐다.연구진은 사람들이 AI와 인간이 작성한 공감 표현을 어떻게 평가하는지,…</p>
+    </li>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/01 10:48</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261101104853" target="_blank" rel="noopener">우주로 보낸 구글 AI 반도체, 지구에 시 한 편 보냈다</a>
+      <p class="summary">[지디넷코리아]구글이 우주로 보낸 AI가 지구에 시 한 편을 보내왔다. 지상에서 보낸 요청에 따라 지구 궤도를 돌던 위성이 직접 시를 작성하고 그 결과를 전송한 것이다. 구글은 우주에서 AI 반도체를 가동하는 데 성공하면서 위성을 연결해 대규모 연산을 수행하는 우주 데이터센터 구상에 한 걸음 다가섰다.구글은 지난 30일(현지시간) 공식 블로그를 통해 &#39;프로젝트 선캐처(Project Suncatcher)&#39; 실험 위성에서 AI 모델을 실행하고 첫 응답을 수신했다고 밝혔다. 트래비스 빌스 구글 AI 연구 수석 디렉터는 &#34;궤도에 있는 데이…</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/01 09:00</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261029000445" target="_blank" rel="noopener">&#39;2026 국제광융합엑스포&#39; 성황리 폐막…광융합산업 미래 성장 가능성 확인</a>
+      <p class="summary">지난달 28일 광주 김대중컨벤션센터에서 열린 &#39;2026 국제광융합엑스포(The 24th PHOTONICS KOREA)&#39;가 29일 성황리에 폐막했다. 산업통상부와 전남광주통합특별시가 주최하고 한국광융합산업진흥회(회장 김대회)가 주관한 이번 전시회는 수출상담 103건, 수출계약 1000만달러 이상의 성과를 거뒀다. 총 85개 기업·기관의 107개 부스가 참가한 이번 전시회에는 인공지능(AI), 반도체, 양자, 미래모빌리티, 바이오 헬스케어 등 첨단</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/01 06:00</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261031000056" target="_blank" rel="noopener">샘 올트먼 오픈AI CEO, 삼성·SK 회동…AI·반도체 협력 강화</a>
+      <p class="summary">샘 올트먼 오픈AI 최고경영자(CEO)가 방한해 삼성전자와 SK그룹을 찾았다. 지난 7월 정부 주도 &#39;샌프란시스코 AI 서밋&#39;에 이어 양측 인공지능(AI)·반도체 협력 강화 차원으로 풀이된다. 1일 업계에 따르면 올트먼 CEO는 지난달 30일 1박 2일 일정으로 한국을 찾아 삼성·SK 경영진과 연쇄 회동을 가졌다. 지난해 10월 방한 이후 1년 만에 서울을 찾은 것이다. 앞서 6월 삼성·네이버·카카오 등을 찾을 예정이었으나 한 차례 연기된 바</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/01 12:00</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261030000361" target="_blank" rel="noopener">[2026 정보과학 인재양성 우수학교·교사 공모전] AI 역량 강화 앞장선 학교 2곳·교사 7명 선정</a>
+      <p class="summary">“신문으로 세상을 읽고 데이터로 문제를 해결하며 모든 교사와 학생이 함께하는 AI 융합교육을 실천했습니다.” 포항 오천고 “기사 분석과 정보 검증에 인공지능(AI) 피드백을 연결해 학생들의 비판적 사고력과 자기표현 역량을 길렀습니다.” 대현중 박정아 교사 “정답 대신 힌트를 주는 AI 챗봇으로 학생들이 스스로 오류를 해결하고 기술이 누구를 위한 것인지 고민하도록 했습니다.” 충현중 송민정 교사 “신문 읽기와 AI 윤리 교육을 선플 활동에 접목해</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/01 12:34</span>
+        
+        <span class="score">10.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42525" target="_blank" rel="noopener">삼성전자, AI 가전 실사용자 30명과 손잡았다…&#39;삼성 크루&#39; 출범</a>
+      <p class="summary">삼성전자가 인공지능(AI) 가전의 실제 사용 경험을 소비자에게 전달하기 위해 라이프스타일 전문 크리에이터 30여 명과 협력하는 &#39;삼성 크루(Samsung Crew)&#39;를 출범시켰다. 제품의 주요 기능을 소개하는 기존 홍보 방식에서 나아가, 실제 주거 공간에서 AI 가전을 활용하는 모습과 구매 이후의 서비스 경험을 콘텐츠로 제공한다는 계획이다.삼성전자는 지난달 30일 서울 청담 CGV 더 프라이빗 시네마에서 삼성 크루 1기 발대식을 열고 향후 활동 계획을 공유했다고 1일 밝혔다.삼성 크루는 유튜브와 인스타그램, 블로그 등에서 리빙·인테</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">블로터</span>
+        <span>11/01 09:00</span>
+        
+        <span class="score">9.4</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=677391" target="_blank" rel="noopener">개인 넘어 조직 성과 창출…SKT, &#39;AX 2.0&#39; 본격 추진[현장+]</a>
+      <p class="summary">SK텔레콤(SKT)이 개인의 편의성 향상을 넘어 조직 전체의 실질적인 업무 성과를 창출하는 전사 인공지능 전환(AX)에 나선다.구체적으로 구성원들이 각자 AI 에이전트를 자발적으로 만들고 활용하던 1.0 단계를 지나 조직 단위의 협업 방식과 업무 프로세스 전체를 AI 중심으로 완전히 재설계하는 &#39;AX 혁신 2.0&#39;을 추진한다. AI 에이전트 확산 과정에서 드러난 데이터 접근·보안·시스템 연계 문제도 해결한다는 방침이다. AX 혁신 1.0 한계…3대 실행 체계로 넘는다SKT는 10월30일 경기도 이천에 위치한 자사 인재개발원에서 국내</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">블로터</span>
+        <span>10/31 12:00</span>
+        
+        <span class="score">9.0</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=677355" target="_blank" rel="noopener">신소재 개발기업 나노포지에이아이, 146억 규모 시드 투자 유치</a>
+      <p class="summary">AI 기반 신소재 개발 스타트업 나노포지에이아이가 146억원 규모의 시드(Seed) 투자를 유치하는 데 성공했다. 이번 라운드에는 기존 투자사인 퓨처플레이와 매쉬업벤처스를 비롯해, 미래에셋벤처투자가 주도하고 DSC인베스트먼트·KDB산업은행·에코프로파트너스 등이 신규 투자자로 참여했다. 이번 투자 유치로 나노포지에이아이는 누적 투자금 150억원을 넘어섰다.이번 투자는 ‘꿈의 소재’에 대한 업계의 수요 급증과 나노포지에이아이의 독보적인 기술 경쟁력이 높이 평가된 것으로 분석된다. 반도체와 배터리의 성능은 소재에 크게 좌우되다보니, 꿈의</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">블로터</span>
+        <span>10/31 07:00</span>
+        
+        <span class="score">9.0</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=677385" target="_blank" rel="noopener">인텔, PC 사업 우려에 1982년 이후 최대 낙폭</a>
+      <p class="summary">미국 반도체업체 인텔 주가가 30일(현지시간) 29% 폭락하며 1982년 이후 최대 일일 낙폭을 기록했다. 이는 개인용컴퓨터(PC) 시장 부진과 이스라엘 공장 가동 중단으로 인텔이 시장 기대에 못 미치는 실적 전망을 제시한 데 따른 것이다. 이번 하락은 PC 수요 약화와 인공지능(AI) 인프라 구축에 필요한 막대한 투자에 대한 투자자들의 우려가 커지는 가운데 기술주 전반의 하락세를 심화시켰다.경제전문 매체 CNBC에 따르면 이날 주가 급락으로 인텔의 시가총액에서 약 1370억달러(약 183조원)가 증발했다. 이는 도널드 트럼프 행정</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>10/31 23:15</span>
+        
+        <span class="score">7.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42524" target="_blank" rel="noopener">변호사, AI 활용률 55%로 급증했지만 “AI 때문에 업무 늘었다”</a>
+      <p class="summary">인공지능이 법률 업무에 빠르게 확산되고 있지만, 실제 업무 부담을 줄이거나 고객의 법률서비스 비용을 낮추는 효과는 기대에 미치지 못하고 있다는 조사 결과가 나왔다. 변호사들의 AI 활용률은 1년 만에 크게 높아진 반면, 고객이 AI로 생성한 부정확한 정보와 문서를 검증하고 수정하는 새로운 업무 부담도 늘어난 것으로 나타났다.호주 빅토리아주 법률서비스위원회 및 감독기관(Victorian Legal Services Board and Commissioner, VLSB+C)은 30일(현지시간) 변호사 2221명을 대상으로 실시한 AI 활용</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>10/31 18:04</span>
+        
+        <span class="score">6.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42522" target="_blank" rel="noopener">“AI 로봇에 후각까지 장착한다”…에이노스, 화학 데이터 30억 건 확보 &#39;피지컬 AI 감각&#39; 확장</a>
+      <p class="summary">AI가 카메라로 사물을 보고 마이크로 소리를 듣는 수준을 넘어, 공기 중 화학 성분과 냄새까지 감지하고 해석하는 기술로 진화하고 있다. 미국의 인공지능 센서 전문기업 에이노스(Ainos)가 실제 산업현장에서 수집한 화학 데이터 30억 건을 확보하면서, 피지컬 AI(Physical AI)의 감각을 시각과 청각에서 후각 영역으로 확장하기 위한 기술 기반을 강화하고 있다.美나스닥 상장기업(2022년 8월 9일) 에이노스는 30일(현지시간) 자사의 AI 후각 센서 플랫폼 &#39;AI 노즈(AI Nose)&#39;를 통해 축적한 실제 환경 기반 화학 데</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

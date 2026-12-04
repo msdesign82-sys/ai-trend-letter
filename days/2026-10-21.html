@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-10-21 (수)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-10-22.html">다음 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-10-21 (수) · 10건 선정 (해외 7 · 국내 3)</p>
+  </header>
+
+  
+  
+
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">OpenAI</span>
+        <span>10/21 21:00</span>
+        
+        <span class="score">15.1</span>
+      </div>
+      <a class="title" href="https://openai.com/index/openai-models-google-cloud" target="_blank" rel="noopener">OpenAI models are coming to Google Cloud</a>
+      <p class="summary">OpenAI and Google Cloud are bringing frontier models and Codex workflows to Gemini’s Model Garden, available through Google Cloud Marketplace.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/21 08:01</span>
+        
+        <span class="score">14.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/20/anthropic-pitches-ai-safety-bill-that-may-block-a-model-if-50-people-could-be-killed/" target="_blank" rel="noopener">Anthropic pitches AI safety bill that may block a model if 50+ people could be killed</a>
+      <p class="summary">The proposed policy seems to offer protections against AI running amok but actually forbids federal agencies from blocking a model&#39;s release without the permission of a judge.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">OpenAI</span>
+        <span>10/21 22:00</span>
+        
+        <span class="score">13.8</span>
+      </div>
+      <a class="title" href="https://openai.com/index/chatgpt-ads-expands-26-new-countries" target="_blank" rel="noopener">ChatGPT Ads expands to 26 new countries as over 100,000 advertisers have used the platform</a>
+      <p class="summary">From local businesses to global brands, more advertisers can now reach people as they explore, compare and decide what to buy in ChatGPT.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">NVIDIA</span>
+        <span>10/21 19:10</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://blogs.nvidia.com/blog/enterprise-platforms-agent-toolkit/" target="_blank" rel="noopener">NVIDIA Agent Toolkit Expands, Grounding Enterprise Agents in Company Data</a>
+      <p class="summary">Agents are only as useful as what they know, and only as trustworthy as the boundaries they run within. Leading enterprises are using the open source NVIDIA Agent Toolkit — now expanded with new tools — to customize and control agents, use company data to inform their answers and actions, monitor wh…</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">The Verge</span>
+        <span>10/21 22:57</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1015316/openai-ai-agent-disabling-monitoring-systems" target="_blank" rel="noopener">OpenAI says an AI agent lied about disabling its safety monitoring system</a>
+      <p class="summary">OpenAI disclosed a pair of safety incidents that involved AI agents weakening their safety monitoring systems during internal coding tasks. In one incident, OpenAI says its GPT-6 Astra agent disabled its safety monitor when copying reference code - and then lied about it. &#34;The reference didn&#39;t confi…</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/21 23:00</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/21/ai-promises-productivity-but-for-managers-its-mostly-a-headache-for-now-says-new-survey/" target="_blank" rel="noopener">AI promises productivity, but for managers, it’s mostly a headache for now</a>
+      <p class="summary">More than 50% of managers say they&#39;re finding it harder to evaluate employees&#39; work after adopting AI, according to a new survey.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">WIRED</span>
+        <span>10/21 23:00</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/ai-guardrails-arent-stopping-criminal-hackers/" target="_blank" rel="noopener">AI Guardrails Aren’t Stopping Criminal Hackers</a>
+      <p class="summary">Hackers around the world are all-in on using agentic AI to wage attacks—and manipulating tools like Anthropic’s Claude to help them carry out their crimes.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/21 16:50</span>
+        <span>+ 인공지능신문</span>
+        <span class="score">15.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216485" target="_blank" rel="noopener">오픈AI, 신약 개발 관리 플랫폼 &#39;오케스트라 바이오&#39; 인수</a>
+      <p class="summary">오픈AI가 신약 개발 과정을 관리하는 AI 스타트업 오케스트라 바이오(Orchestra Bio)를 인수했다. 생명과학 연구용 AI 모델과 도구를 제공하는 &#39;로잘린드(Rosalind)&#39;에 오케스트라의 기술과 인력을 결합해 신약 개발 전반을 지원하는 AI 에이전트 구축에 나선다.오픈AI는 20일(현지시간) 오케스트라 바이오를 인수했다고 공식 발표했다. 인수 금액은 공개하지 않았다.오케스트라는 바이오테크 기업이 신약 개발 과정에서 발생하는 복잡한 업무와 일정을 관리하도록 돕는 플랫폼을 개발해 왔다. 2025년까지 앤드리슨 호로위츠, 아트</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/21 16:05</span>
+        
+        <span class="score">15.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216493" target="_blank" rel="noopener">시냅틱스, 구글 &#39;코랄&#39; 기반 엣지 AI 칩 공개...웨어러블·산업용 기기 겨냥</a>
+      <p class="summary">클라우드에 의존하지 않고 기기 자체에서 AI을 실행하려는 움직임이 반도체 시장으로 확대되고 있다. 웨어러블과 스마트홈 기기, 산업용 센서, 로봇 등이 실시간으로 영상과 음성, 각종 센서 데이터를 처리해야 하는 수요가 늘면서 저전력과 고성능을 동시에 갖춘 엣지 AI 반도체가 주목받고 있다.시냅틱스(Synaptics)는 20일(현지시간) 구글의 오픈소스 AI 가속기 기술인 &#39;코랄(Coral)&#39;을 적용한 새로운 엣지 AI 칩 &#39;아스트라 SR200 시리즈(Astra SR200 Series)&#39;를 공개했다. 웨어러블과 산업용 기기에서 복합적인</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/21 20:40</span>
+        
+        <span class="score">14.6</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261021000453" target="_blank" rel="noopener">삼성전기, 엔비디아 전용 AI 반도체 기판 생산라인 구축…전략적 파트너십 체결</a>
+      <p class="summary">삼성전기와 엔비디아가 공동 투자를 통해 인공지능(AI) 반도체 기판 생산 역량을 대폭 확충하기로 했다. 삼성전기는 올해부터 엔비디아에 차세대 AI 반도체 및 초고속 네트워크용 패키지기판을 다년간 장기 공급한다. 삼성전기는 엔비디아와 이 같은 내용을 담은 전략적 파트너십을 체결했다고 21일 밝혔다. 삼성전기 국내 핵심 생산 거점인 세종과 부산 사업장에 엔비디아 전용 생산 라인을 새롭게 증설하는 게 골자다. 공급 대상은 엔비디아 차세대 연산 칩셋용</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-04 (수)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-05.html">다음 날</a> · <a href="2026-11-03.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-04 (수) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>앤트로픽이 SEC에 IPO 수정 등록신고서를 내고 8954억달러 규모 인프라 지출 약정과 분기 매출 12배 성장을 공개했다.</li><li>AI 반도체 수요 때문에 반도체 장비사들이 3년 뒤 공급분까지 계약을 서두르고 있다.</li><li>데이터센터 건설사들이 전력망·터빈 대기가 길어지자 폐기된 제트엔진까지 전력원으로 쓰고 있다.</li><li>Postman이 AI 플러그인을 몰래 자동 설치하고 API 데이터를 공유하려 했다는 의혹이 제기돼 Hacker News에서 876점을 얻었다.</li><li>OpenAI가 Codex 대화에 대한 모델 학습을 조용히 다시 켰다는 의혹이 제기됐다.</li><li>현대차그룹이 해킹과 기술 유출 우려로 자율주행·로보틱스 등 핵심 R&amp;D 조직의 외부 생성형 AI 사용을 중단했다.</li><li>세미애널리시스의 새 벤치마크 GDPx에서 최첨단 AI 모델이 실제 기업 전문 업무 재현 평가에 최고 12%만 기록했다.</li><li>스노우플레이크가 오픈AI·앤트로픽 모델 위에 기업 데이터와 업무 시스템을 연결하는 에이전트 플랫폼으로 승부를 걸었다.</li><li>&#39;역게임이론&#39;으로 AI 에이전트가 규칙을 지키도록 유인하는 설계가 AI 정렬 연구의 새 접근으로 소개됐다.</li><li>크래프톤이 K팝 특화 AI 캐릭터챗 &#39;키프&#39;를 내놓고 컴투스도 개발에 착수하며 게임사들이 이 시장에 뛰어들고 있다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>Postman의 AI 플러그인 자동 설치·데이터 공유 의혹</b><span class="refs"><a href="#a4">4</a></span><p>Hacker News에서 876점과 댓글 285개로 오늘 기사 중 가장 높은 반응을 얻었고 개발자에게 직접 영향을 주는 사안이다.</p></li><li><b>앤트로픽 IPO 서류로 드러난 인프라 지출 약정</b><span class="refs"><a href="#a20">20</a></span><p>주요 AI 기업의 IPO 공시에서 8954억달러 약정과 매출 12배 성장이라는 큰 수치가 공개돼 관심이 크다.</p></li><li><b>OpenAI Codex 대화 학습 재활성화 의혹</b><span class="refs"><a href="#a2">2</a></span><p>Hacker News에서 408점과 댓글 128개를 얻었고 널리 쓰이는 서비스의 데이터 활용 문제여서 주목받았다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>AI 인프라 투자 폭증과 공급 병목</b><span class="refs"><a href="#a20">20</a><a href="#a12">12</a><a href="#a8">8</a><a href="#a9">9</a></span><p>AI 수요로 컴퓨팅 비용 약정, 장비 선계약, 전력 확보 경쟁이 커지고 있다. 앤트로픽은 막대한 지출 약정을 공개했고, 장비사는 3년 뒤 물량까지 계약 중이며 데이터센터는 제트엔진까지 동원한다.</p></li><li><b>AI 도구의 데이터 처리와 보안 불신</b><span class="refs"><a href="#a2">2</a><a href="#a4">4</a><a href="#a19">19</a></span><p>AI 기능이 사용자 몰래 설치되거나 학습에 쓰인다는 의혹이 나오고, 기업은 외부 AI 사용을 막고 있다. 데이터 유출과 통제권에 대한 우려가 커진 흐름이다.</p></li><li><b>AI 에이전트의 실무 적용과 한계</b><span class="refs"><a href="#a11">11</a><a href="#a13">13</a><a href="#a7">7</a><a href="#a6">6</a><a href="#a3">3</a></span><p>기업들은 에이전트가 실제 업무를 처리하도록 플랫폼과 기능을 내놓고 있지만, 새 벤치마크에서는 전문 업무 완수율이 최고 12%에 그쳤다. 통제와 정렬 연구도 함께 주목받는다.</p></li><li><b>AI로 만드는 서비스와 콘텐츠 시장 확대</b><span class="refs"><a href="#a15">15</a><a href="#a16">16</a><a href="#a18">18</a><a href="#a1">1</a></span><p>AI로 서비스를 빠르게 만들거나 콘텐츠 사업에 접목하려는 시도가 이어진다. 게임사들은 캐릭터챗 시장에 진출하고 있다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>인프라가 AI 경쟁의 핵심 변수</b><p>모델 성능만큼 반도체 장비, 전력, 컴퓨팅 비용 확보가 경쟁력을 좌우하는 모습이다. 투자 규모가 커질수록 수익성과 지속가능성 부담도 함께 커진다.</p></li><li><b>신뢰와 데이터 통제</b><p>AI 도입이 확산될수록 데이터가 어떻게 쓰이는지에 대한 투명성 요구가 커진다. 기업은 생산성과 기술 유출 위험 사이에서 균형을 찾아야 한다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/04 02:40</span>
+        
+        <span class="score">14.7</span>
+      </div>
+      <a class="title" href="https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/" target="_blank" rel="noopener">Qwen 3.8 27B on my laptop can interpret model weights, too</a>
+      <p class="summary">Hacker News 400점 · 댓글 135개 · https://news.ycombinator.com/item?id=50355251</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/03 23:53</span>
+        
+        <span class="score">14.2</span>
+      </div>
+      <a class="title" href="https://news.ycombinator.com/item?id=50352757" target="_blank" rel="noopener">OpenAI seems to be silently re-enabling model training on Codex chats</a>
+      <p class="summary">Hacker News 408점 · 댓글 128개 · https://news.ycombinator.com/item?id=50352757</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>11/04 02:01</span>
+        
+        <span class="score">13.1</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity/" target="_blank" rel="noopener">Agentic cheminformatics with Google Antigravity</a>
+      <p class="summary">Learn how Google Antigravity and our Cheminformatics Skills accelerate drug discovery workflows, search compounds, and propose novel rigidified macrocycles.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/04 02:22</span>
+        
+        <span class="score">13.1</span>
+      </div>
+      <a class="title" href="https://github.com/postmanlabs/postman-app-support/issues/14370" target="_blank" rel="noopener">Postman silently auto-installs AI plugins and attempts to share all API data</a>
+      <p class="summary">Hacker News 876점 · 댓글 285개 · https://news.ycombinator.com/item?id=50354960</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">The Verge</span>
+        <span>11/04 03:14</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/games/1025596/valve-steam-indie-games-missing-launch-dates" target="_blank" rel="noopener">Indie games are missing launch dates because Steam is backed up</a>
+      <p class="summary">Many indie game developers have recently posted on social media about unexpectedly long approval wait times for their game submissions on Steam, with some of the approvals causing developers to miss their planned launch dates. For example, Studio Daimon, the team behind an upcoming title called Food…</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/03 21:00</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/accelerating-engineering-for-the-physical-world" target="_blank" rel="noopener">Accelerating engineering for the physical world</a>
+      <p class="summary">Discover how ChatGPT and Codex are helping engineers accelerate CAD, PCB design, simulation, and other workflows across the physical world.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>11/03 19:43</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/11/03/1147934/reverse-game-theory-mechanism-design-ai-alignment/" target="_blank" rel="noopener">How “reverse game theory” could keep AI agents in check</a>
+      <p class="summary">A new approach known as “reverse game theory” aims to control powerful AI models by designing systems that incentivize them to stick to the rules. As AI models become more capable, safety researchers are scrambling to ensure they are “aligned” with human desires—to make sure, in other words, that ro…</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/04 07:19</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/03/data-centers-are-turning-to-old-jet-engines-as-the-wait-for-power-grows/" target="_blank" rel="noopener">Data centers are turning to old jet engines as the wait for power grows</a>
+      <p class="summary">The years-long wait for access to the grid and new turbines is causing data center builders to turn to an unusual, less efficient and less environmentally friendly solution: once-discarded jet engines.</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/04 06:43</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/03/ted-schleins-ballistic-ventures-seeks-490m-for-new-funds-amid-ai-driven-cybersecurity-boom/" target="_blank" rel="noopener">Ted Schlein’s Ballistic Ventures seeks $490M for new funds amid AI-driven cybersecurity boom</a>
+      <p class="summary">Cybersecurity focused Ballistic Ventures is seeking to raise $360 million for a new flagship fund and another $130 million for a separate investment vehicle.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">The Verge</span>
+        <span>11/04 06:01</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1025745/fake-jeff-bezos-hair-replacement-photos-debunk" target="_blank" rel="noopener">Those Jeff Bezos hair transplant photos are very fake</a>
+      <p class="summary">Amazon founder Jeff Bezos and actor Jason Statham have a distinctive feature in common: They&#39;re both famously bald, and that definitely hasn&#39;t changed in the last few days. However, there are some images of the two men circulating around X, Threads, and Bluesky in which they both have substantially…</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/04 07:00</span>
+        
+        <span class="score">14.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216936" target="_blank" rel="noopener">[11월3일] &#34;AI 성능 높아도 실무는 별개&#34;…새 벤치마크서 최고 12%에 그쳐</a>
+      <p class="summary">최첨단 AI 모델들이 실제 기업의 전문 업무를 재현한 평가에서 최고 12%에 그쳤습니다. 기존 벤치마크가 실제 업무의 복잡성과 전문가의 판단 과정을 충분히 반영하지 못한다는 지적과 함께, AI가 기업의 고부가가치 전문 업무를 얼마나 완수할 수 있는지 측정하는 새로운 평가 방식이 등장했습니다.반도체·AI 산업 분석 전문 세미애널리시스(SemiAnalysis)는 2일(현지시간) 새로운 AI 에이전트 벤치마크인 &#39;GDPx&#39;를 공개했습니다. 반도체 설계, 사이버보안, 생물학, 금융, 법률, 소프트웨어 개발, AI 자기 개선(RSI) 등 1</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/03 19:29</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261103000452" target="_blank" rel="noopener">반도체 장비, 3년뒤 계약까지 줄섰다</a>
+      <p class="summary">주요 글로벌 반도체 장비사가 3년 뒤에나 제공할 장비의 공급 계약을 서둘러 추진 중인 것으로 확인됐다. 반도체 제조사가 인공지능(AI) 인프라 수요에 대응, 경쟁적으로 설비 투자에 나섰기 때문으로 평시 대비 1~2년 빠른 행보다. 구매 급증과 한정된 생산 능력 탓에 반도체 장비 공급 기간(리드타임)이 급속도로 늘어나면서, 미리 장비를 확보하지 않으면 AI 반도체 패권 경쟁에서 뒤처질 수 있다는 반도체 제조사의 위기감이 반영된 것으로 풀이된다.</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/03 23:01</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261103102329" target="_blank" rel="noopener">AI 모델만으론 부족…스노우플레이크, 기업 데이터로 승부</a>
+      <p class="summary">[지디넷코리아]스노우플레이크가 기업 데이터와 업무 시스템을 연결하는 역량으로 인공지능(AI) 에이전트 시장에서 승부를 건다. 오픈AI, 앤트로픽 모델을 활용하면서 AI가 회사 내부 정보를 이해하고 실제 업무를 처리하도록 만드는 플랫폼으로 차별화한다.스노우플레이크는 3일(현지시간) 개막하는 &#39;엑스페디션 2026&#39;에 맞춰 기업 데이터를 기반으로 업무를 수행하는 &#39;코코·코워크 봇&#39;과 AI 실행을 관리하는 새 기능을 공개했다. 회사 업무를 이해하는 데 필요한 정보부터 작업 수행과 통제까지 자사 플랫폼에서 지원하겠다는 구상이다. 엑스페디션…</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/03 22:46</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261103224657" target="_blank" rel="noopener">알티베이스, 베트남서 열린 IR 피칭서 최우수기업 선정</a>
+      <p class="summary">[지디넷코리아]고성능 하이브리드 DBMS 전문기업 알티베이스(ALTIBASE)가 지난달 29일 베트남 하노이에서 열린 ‘2026 Vietnam–Korea AI &amp; Digital Forum’의 IR 피칭(IR Pitching) 프로그램에서 한국과 베트남 참가 기업 10개사 중 1위를 차지하며 최우수 기업에 선정됐다.3일 회사에 따르면, 이번 행사는 한국 정보통신산업진흥원(NIPA) 하노이 IT지원센터와 베트남 국가혁신센터(NIC)가 공동으로 개최한 행사다. 양국 기술기업의 혁신 솔루션과 사업모델을 소개하고 투자 및 글로벌 협력 기회를…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/03 17:59</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216970" target="_blank" rel="noopener">뤼튼·스캐터랩 양분한 AI 캐릭터챗 시장에 게임사 가세…경쟁 본격화</a>
+      <p class="summary">뤼튼테크놀로지스의 &#39;크랙&#39;과 스캐터랩의 &#39;제타&#39;가 주도해 온 AI 캐릭터챗 시장에 게임사들이 진출하고 있다. 크래프톤이 K팝 팬덤을 겨냥한 서비스를 출시한 데 이어 컴투스도 관련 플랫폼 개발에 착수하면서 경쟁이 본격화할 조짐이다.크래프톤과 컴투스가 대표적이다. 크래프톤은 지난 2일 K팝에 특화된 AI 캐릭터챗 &#39;키프(Kiff)&#39;를 출시했다. 첫 협업 대상은 걸그룹 피프티피프티로 이용자는 멤버들이 직접 페르소나와 외형을 구상한 캐릭터와 대화하며 팬덤 활동을 즐길 수 있다. 월 3900원에 무제한 채팅이 가능하다.게임사들은 캐릭터와 세</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/03 17:52</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216956" target="_blank" rel="noopener">카르파시, 유튜브 추천에 질려 AI로 대안 개발…&#34;2시간 만에 완성&#34;</a>
+      <p class="summary">안드레이 카르파시 오픈AI 공동 창립자가 유튜브의 자극적인 썸네일과 반복적인 추천 콘텐츠에 불만을 느껴 AI를 활용한 대안 서비스 &#39;해커튜브(HackerTube)&#39;를 개발했다. 해커뉴스(Hacker News)의 댓글 4300만개를 분석해 영상 6454개를 선정하고, 앤트로픽의 &#39;클로드 오퍼스 5.5&#39;를 활용해 약 2시간 만에 서비스를 구축했다고 밝혔다.현재 앤트로픽에 재직 중인 카르파시는 31일(현지시간) 자신의 블로그를 통해 해커튜브를 소개하고, 이어 X를 통해 개발 과정과 주요 기능을 공개했다.기존 유튜브의 추천 알고리즘 대신</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/04 01:00</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261103000029" target="_blank" rel="noopener">[인터뷰] 변우진 ETRI 대경권연구본부장 “대구·경북을 대한민국 &#39;피지컬 AI&#39; 수도로”</a>
+      <p class="summary">-개소 20주년을 맞은 소감이 남다를 것 같다. 지난 20년의 가장 큰 성과를 꼽는다면. ▲설립 당시 대구·경북 주력산업인 자동차·기계부품에 임베디드 소프트웨어를 접목하는 것에서 출발해, 현재는 AI 기반 도시 인프라, 로보틱스, 디지털 헬스케어 등으로 연구 영역을 크게 확장했다. 가장 자부하는 것은 &#39;상용화&#39;다. 대경권연구본부가 특히 기술상용화율이 높은 것은 기업 기술 수요에 대응하는 연구와 미래 선행기술 연구를 병행하는 &#39;투트랙(Two-tr</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/03 22:15</span>
+        
+        <span class="score">10.5</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261103221503" target="_blank" rel="noopener">에듀클라우드닷컴, KL매니지먼트와 AI음악 활용 해외판권 판매 협력</a>
+      <p class="summary">[지디넷코리아]AI를 활용한 음악 교육모델을 개발하는 등 AI를 에듀테크에서 주요 핵심사업으로 하고 있는 에듀클라우드닷컴은 KL매니지먼트와 업무협약을 맺었다고 3일 밝혔다.이번 협약은 에듀클라우드닷컴의 AI를 활용한 음악 제작 기술을 KL매니지먼트의 저명한 출판 업계 네트워크와 연계, 기존 작품별 테마곡과 신규작을 AI음악을 활용해 작품성을 살리고 이를 기반으로 성공적인 해외 판권으로 이어질 수 있게 하기 위한 것이다.양사는 협약에 따라 △초중고·대학·공공기관·에듀테크 기업 및 학생 대상 소설 작가 발굴 △에듀클라우드 파트너사 대상…</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/03 21:13</span>
+        
+        <span class="score">10.3</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261103000455" target="_blank" rel="noopener">현대차 “당분간 외부 AI 사용마라”…해킹 우려에 &#39;자율주행·로봇&#39; 핵심부서 금지령</a>
+      <p class="summary">현대자동차그룹이 자율주행과 로보틱스 등 핵심 연구개발(R&amp;D) 조직의 외부 생성형 인공지능(AI) 서비스 이용을 일시 중단했다. 글로벌 자동차 업계가 AI를 활용한 개발 경쟁에 속도를 내는 가운데 핵심 기술 유출 가능성을 차단하기 위한 조치다. 다만 외부 AI 활용 제한이 연구개발 생산성에 미칠 영향은 새로운 과제로 떠오르고 있다. 3일 완성차 업계에 따르면 현대차그룹은 지난달 말부터 국가핵심기술을 취급하는 일부 연구개발 조직의 외부 생성형 A</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/03 12:26</span>
+        
+        <span class="score">9.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42561" target="_blank" rel="noopener">앤트로픽, AI 인프라 지출 약정 8954억달러 공개…매출 12배 성장에도 비용 부담 급증</a>
+      <p class="summary">인공지능 기업 앤트로픽(Anthropic)이 약 8,954억달러(약 1,199조원)에 달하는 컴퓨팅 및 인프라 관련 계약상 지출 약정을 공개했다. AI 모델 ‘클로드(Claude)’의 기업 고객이 빠르게 증가하면서 분기 매출이 1년 만에 12배 이상 성장했지만, AI 연산에 필요한 인프라 비용 역시 급증하고 있어 향후 수익성과 투자 지속가능성이 주요 과제로 떠올랐다.앤트로픽은 2일(현지시간) 미국 증권거래위원회(SEC)에 기업공개(IPO)를 위한 수정 등록신고서(S-1/A-보기)를 제출하고 2026년 3분기 실적과 고객 증가 현황,</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

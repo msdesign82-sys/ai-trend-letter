@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-10-29 (목)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-10-30.html">다음 날</a> · <a href="2026-10-28.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-10-29 (목) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>10/29 02:00</span>
+        
+        <span class="score">14.6</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/gemini-4-carbon-our-next-frontier-model/" target="_blank" rel="noopener">Gemini 4 Carbon: Our next frontier model</a>
+      
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">The Verge</span>
+        <span>10/29 05:03</span>
+        
+        <span class="score">14.6</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1021339/google-gemini-4-carbon-cybersecurity-frontier" target="_blank" rel="noopener">Google launches Gemini 4 Carbon with a ‘significant leap’ in cybersecurity</a>
+      <p class="summary">Google has released its latest frontier model, Gemini 4 Carbon, offering &#34;significant gains&#34; in coding, agentic tasks, and cybersecurity. In an announcement on Wednesday, Google highlights Carbon&#39;s top spot on the Artificial Analysis Intelligence Index (v5.0) benchmark, with Claude Opus 5.5 and GPT-…</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>10/29 05:32</span>
+        
+        <span class="score">13.7</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context/" target="_blank" rel="noopener">Creating AI value with enterprise context</a>
+      <p class="summary">Across a business, any number of AI platforms, systems, and tools may be at work simultaneously—for example, AI-powered customer platforms, conversational assistants, and workflow and process automation tools. Each one is sophisticated, advanced, and quick to respond. But, when set to work, the outc…</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/29 02:01</span>
+        
+        <span class="score">13.1</span>
+      </div>
+      <a class="title" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/" target="_blank" rel="noopener">Gemini 4 Carbon</a>
+      <p class="summary">Hacker News 702점 · 댓글 571개 · https://news.ycombinator.com/item?id=50276792</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/29 04:05</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/video/wizs-cto-on-php2shell-and-the-coming-vulnpocalypse/" target="_blank" rel="noopener">Wiz’s CTO on PHP2Shell and the coming ‘vulnpocalypse’</a>
+      <p class="summary">The PHP scare may have faded from your feed, but the cleanup is far from over. Last week, two critical bugs in the open source language behind roughly 70% of websites left organizations scrambling to fix their systems, with some taking sites offline until the vulnerabilities could be patched. Accord…</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/29 03:50</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/podcast/the-vulnpocalypse-is-coming-for-the-internets-aging-code-says-wizs-cto/" target="_blank" rel="noopener">The ‘Vulnpocalypse’ is coming for the internet’s aging code, says Wiz’s CTO</a>
+      <p class="summary">The PHP scare may have faded from your feed, but the cleanup is far from over. Last week, two critical bugs in the open source language behind roughly 70% of websites left organizations scrambling to fix their systems, with some taking sites offline until the vulnerabilities could be patched. Accord…</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">OpenAI</span>
+        <span>10/28 22:15</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://openai.com/index/openai-servicenow-partnership-expansion" target="_blank" rel="noopener">OpenAI and ServiceNow expand partnership across enterprise workflows</a>
+      <p class="summary">OpenAI and ServiceNow expand their partnership to bring OpenAI models and agents into ServiceNow and ServiceNow workflows into ChatGPT and Codex.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">The Verge</span>
+        <span>10/29 01:15</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1020769/meta-updated-business-terms-delay-indefinitely" target="_blank" rel="noopener">Meta says it’ll probably delay its controversial new business terms again</a>
+      <p class="summary">Meta says it may push the implementation of its new business terms past November 20th as it faces backlash from publishers over concerns about AI training. In a post on X, Meta communications head Andy Stone said the company does &#34;not plan to make policy changes without a full consultation with indu…</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/28 22:41</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://religionnews.com/2026/10/26/in-a-first-a-humanist-granted-a-religious-exemption-from-using-ai/" target="_blank" rel="noopener">Kentucky man becomes the first humanist granted religious exemption from AI</a>
+      <p class="summary">Hacker News 392점 · 댓글 438개 · https://news.ycombinator.com/item?id=50273396</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>10/28 21:00</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/10/28/1147637/pairing-industrial-ai-autonomy-and-human-control/" target="_blank" rel="noopener">Pairing industrial AI autonomy and human control</a>
+      
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/29 06:09</span>
+        
+        <span class="score">14.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216769" target="_blank" rel="noopener">애플, 16년 만에 터치스크린 맥북 출시…스티브 잡스의 원칙 뒤집었다</a>
+      <p class="summary">애플이 창사 이래 처음으로 터치스크린을 탑재한 맥북 프로를 공개했다. 스티브 잡스 창업자가 2010년 노트북 터치스크린을 강하게 비판한 이후 16년 만에 기존 입장을 바꾼 것이다. 새로운 맥북 프로는 OLED 디스플레이와 아이폰의 &#39;다이내믹 아일랜드&#39;까지 도입하고, 화면을 손가락으로 조작할 수 있도록 운영체제도 개선했다.애플은 28일(현지시간) 미국 로스앤젤레스에서 신제품 발표 행사를 열고 &#39;프로LED XDR(PROLED XDR)&#39; 디스플레이를 탑재한 14인치와 16인치 맥북 프로를 공개했다. 가격은 14인치 M5 프로 모델이 28</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/29 05:22</span>
+        
+        <span class="score">14.6</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216768" target="_blank" rel="noopener">구글, 1년 만에 AI 성능 평가 1위 탈환…&#39;제미나이 4 카본&#39; 출시</a>
+      <p class="summary">구글이 1년 만에 AI 모델 종합 성능 평가에서 세계 1위를 탈환했다. 새로 공개한 &#39;제미나이 4 카본(Gemini 4 Carbon)&#39;은 아티피셜 애널리시스(AA) 평가에서 앤트로픽의 &#39;클로드 오퍼스 5.5&#39;와 오픈AI의 &#39;GPT-6 아스트라&#39;를 제치고 정상에 올랐다. 특히 사이버 보안과 장시간 자율 작업 능력을 대폭 개선했으며, 복잡한 소프트웨어의 취약점을 찾아내고 공격 가능성을 검증한 뒤 수정하는 작업에서 최고 수준의 성능을 기록했다.구글 딥마인드는 28일(현지시간) 공식 블로그를 통해 플래그십 모델인 제미나이 4 카본을 발표했</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/28 13:12</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216748" target="_blank" rel="noopener">중국 AI 거품 붕괴 가속…기술주 시총 640조 증발</a>
+      <p class="summary">중국 AI와 반도체 기업들의 주가가 급락하며 4개월도 안 돼 4800억달러(약 640조원)의 시가총액이 증발했다. AI와 반도체 기업 중심의 중국 증시 지수는 지난 7월 고점에서 40% 넘게 떨어졌으며, 미니맥스와 Z.ai 등 대표적인 AI 모델 개발사들도 주가가 큰 폭으로 하락했다. AI 수익성에 대한 의문과 치열한 가격 경쟁, 미국의 수출 규제 가능성이 겹치면서 중국 AI 산업에 대한 투자 열기가 빠르게 식고 있다.로이터는 26일(현지시간) 중국 AI 기업들의 주가 급락을 분석하며 AI 거품이 이미 붕괴하기 시작했다고 전했다.</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/29 03:12</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261029031253" target="_blank" rel="noopener">깃허브 &#34;AI 작업 배분까지 자동화…개발자, 목표·결과 검토에 집중&#34;</a>
+      <p class="summary">[지디넷코리아][샌프란시스코(미국)=김미정 기자] &#34;그동안 개발자는 여러 인공지능(AI) 에이전트에 작업을 맡기고 진행 상황까지 챙겨야 했습니다. 이제는 이런 조율까지 AI가 합니다. 개발자는 작업 목표 설정과 결과 검토에만 집중하면 됩니다.&#34;제이 파리크 마이크로소프트 코어AI 부문 수석부사장은 28~29일(현지시간) 미국 샌프란시스코 포트넘매이슨에서 열린 &#39;깃허브 유니버스 26&#39; 기조연설에서 이같이 밝혔다.이날 깃허브는 개발 목표에 따라 에이전트를 실행하고 작업을 배분하는 &#39;코파일럿 프로젝트&#39;를 공개했다. 코파일럿 프로젝트는 단일…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/29 01:10</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261028171650" target="_blank" rel="noopener">깃허브, AI 모델 선택·작업 관리 자동화…&#34;내년 애저 100% 전환&#34;</a>
+      <p class="summary">[지디넷코리아][샌프란시스코(미국)=김미정 기자] 깃허브가 인공지능(AI) 에이전트로 소프트웨어 개발 전 과정을 지원하는 플랫폼 기능을 확대했다. 작업 계획부터 코드 작성과 검증까지 연결해 개발자가 여러 에이전트에 작업을 맡기고 결과를 검토할 수 있게 돕겠단 전략이다.깃허브는 28~29일(현지시간) 미국 샌프란시스코에서 열린 연례 개발자 컨퍼런스 &#39;깃허브 유니버스 2026&#39;에서 코파일럿 앱과 퓨전, 프로젝트, 오토메이션 등 신규 제품과 기능을 공개했다. 개발 속도와 품질을 높이고, 작업에 필요한 AI 모델과 도구를 한곳서 활용할 수…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/29 01:10</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261028154724" target="_blank" rel="noopener">깃허브, 광업·건설·농업까지 확산…&#34;개발 프로젝트 18배 늘어&#34;</a>
+      <p class="summary">[지디넷코리아][샌프란시스코(미국)=김미정 기자] 인공지능(AI) 코딩 에이전트가 IT 업계를 넘어 광업과 건설업, 보건의료, 농업 등 산업 전반으로 확산하고 있는 것으로 나타났다. 산업별 현장 문제를 해결하기 위한 AI 개발 프로젝트가 최근 수년간 크게 늘었다는 분석이다. 깃허브가 지난 27일(현지시간) 공개한 &#39;옥토버스 2026&#39; 보고서에 따르면 광업·채석업·석유·가스 채굴업을 지원하는 코드 저장소는 2022년 수치보다 약 65배로 늘어난 것으로 집계됐다. 초기 규모가 작았던 사업지원 서비스업과 건설업은 각각 17~18배 규모로…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/28 17:00</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261028000282" target="_blank" rel="noopener">[뉴스줌인] PLCC 관행 깬 정태영 부회장…파트너십 판도 흔든다</a>
+      <p class="summary">현대카드가 파트너사 특화 AI 플랫폼과 문화 마케팅 부문까지 확대해 PLCC 파트너십을 강화하고 있다. 브랜드 혜택에 특화된 카드 출시를 넘어 현대카드가 데이터·브랜딩·문화 마케팅 분야에서 축적한 전문성을 파트너사에 도입해 새로운 성장 동력 창출에 나선다. 이는 카드업계 PLCC 파트너십 공식처럼 여겨지던 관행을 깨고 협력 모델을 재편하는 시도다. 그간 카드사의 PLCC는 소비자들 사이에서 인기가 높은 브랜드와 파트너십을 맺고 높은 포인트 적립</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/28 17:00</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261028000187" target="_blank" rel="noopener">[테크서밋 2026]어플라이드 머티어리얼즈, “지속가능한 AI 시대 위해 3D 아키텍처 기술 필요”</a>
+      <p class="summary">전 세계 반도체 시장이 인공지능(AI) 확산에 힘입어 빠르게 성장하는 가운데, 어플라이드 머티어리얼즈가 지속가능한 AI 시대를 위한 핵심 기술로 3차원(3D) 아키텍처를 제시했다. 박광선 어플라이드 머티어리얼즈코리아 대표는 28일 여의도 콘래드 서울에서 열린 전자신문 &#39;테크서밋 2026&#39;에서 “반도체 혁신은 기존 2D에서 3D 아키텍처로 바뀌고 있으며, 이러한 혁신은 점점 더 빨라질 것으로 예상한다”고 말했다. 박 대표는 이날 &#39;반도체 및 소재</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/28 17:00</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261028000031" target="_blank" rel="noopener">[2026 K-오픈소스 AX] 과기정통부 “AI 인프라·모델·활용 경쟁력 강화로 3강 도약”</a>
+      <p class="summary">정부가 미국·중국에 이어 인공지능(AI) 3강 도약을 위한 핵심 과제로 컴퓨팅 인프라 확충, 독자 AI 모델 경쟁력 강화, AI 활용 격차 해소를 제시했다. 이진수 과학기술정보통신부 인공지능정책기획관은 28일 서울 강남구 과학기술회관에서 열린 &#39;K-오픈소스 AX&#39; 행사에서 “오픈웨이트 전략을 추진해온 중국에서도 최근 최상위 모델에 대한 수출통제 움직임이 있는 것처럼 글로벌 AI 경쟁이 계속되는 상황”이라며 이같이 밝혔다. 정부는 AI 3대 강국</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>10/28 19:48</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42469" target="_blank" rel="noopener">앤트로픽, 신약 개발에 직접 뛰어들었다…클로드, 항체 3만5000개 설계·암 치료 기술까지 개선</a>
+      <p class="summary">인공지능이 신약 후보물질의 분자 구조를 설계하는 수준을 넘어 실험 데이터 분석과 후보물질 최적화, 제조 품질관리, 규제 문서 작성, 임상시험 계획 수립까지 신약 개발 전 과정으로 활용 범위를 넓히고 있다.앤트로픽(Anthropic)은 자사의 AI 모델 클로드(Claude)를 활용해 약 한 달 만에 항체 설계안 3만5000개를 생성하고, 신약 제조 문서 검토시간을 89% 단축하는 등 실제 제약·바이오 연구 현장에서 확보한 초기 성과를 27일(현지시간) 공개했다.이 내용은 클로드를 활용한 신약 개발 가속화의 초기 성과로 글로벌 제약·바</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

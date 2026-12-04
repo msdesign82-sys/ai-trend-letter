@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-18 (수)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-19.html">다음 날</a> · <a href="2026-11-17.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-18 (수) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>오픈AI가 GPT-6.2 아스트라와 솔을 출시했고, 종합 성능 2위에 API 가격도 20% 낮췄다.</li><li>젠슨 황이 이사회가 원하면 엔비디아 CEO로 복귀할 뜻을 밝혔지만, 이사회는 복귀 계획이 없다고 했다.</li><li>엔비디아는 임시 CEO 콜레트 크레스 체제에서 3분기 실적을 발표했고, 젠슨 황 문제는 처음에 언급하지 않았다.</li><li>마이크로소프트가 판단 특화 결정 모델 &#39;디시전 1.1&#39;을 정식 출시했고, 기존 LLM보다 10배 빠르고 비용은 200분의 1이라고 밝혔다.</li><li>마이크로소프트가 코딩 모델 &#39;MAI 코드 2&#39;를 공개했다. 앤트로픽급 코딩 성능을 5% 비용으로 내세워 외부 모델 의존도를 줄이려 한다.</li><li>구글이 Spark AI 에이전트를 &#39;Tasks&#39;로 바꾸고 Gemini 4 Hydrogen 기반으로 무료 제공한다.</li><li>미국이 동남아 우회 AI칩 &#39;승인 OSAT 패스트트랙&#39;을 대폭 축소해 국내 파운드리와 후공정 업계에 부담이 커졌다.</li><li>아이소모픽 랩스가 50억 달러 시리즈 C를 유치해 AI 신약 후보물질의 임상시험 진입에 나선다.</li><li>올해 3분기 누적 국내 벤처투자가 12조 6248억원으로 역대 최대를 기록했고, AI 관련 반도체와 로봇에 자금이 몰렸다.</li><li>모델 ML이 투자은행 업무를 자동화하겠다며 2억 5천만 달러를 조달했다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>오픈AI GPT-6.2 아스트라·솔 출시</b><span class="refs"><a href="#a1">1</a><a href="#a11">11</a><a href="#a10">10</a></span><p>해커뉴스 937점에 국내외 매체가 다뤘고, 대표 AI 기업의 신형 플래그십이 성능과 가격 인하를 함께 내세워 관심이 크다.</p></li><li><b>젠슨 황 엔비디아 CEO 복귀 논란</b><span class="refs"><a href="#a6">6</a><a href="#a9">9</a><a href="#a13">13</a><a href="#a4">4</a></span><p>The Verge, TechCrunch, WIRED, AI타임스 등 여러 매체가 다뤘고, 트럼프 대통령 등 유명 인사가 언급되어 대중적 관심이 높다.</p></li><li><b>마이크로소프트 이그나이트 2026 자체 모델 공개</b><span class="refs"><a href="#a12">12</a><a href="#a14">14</a><a href="#a7">7</a></span><p>마이크로소프트의 연례 행사에서 디시전 1.1과 MAI 코드 2가 10배 빠른 속도와 낮은 비용을 내세우며 함께 공개되었다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>프런티어 모델 경쟁: 성능과 가격을 함께 겨룬다</b><span class="refs"><a href="#a1">1</a><a href="#a11">11</a><a href="#a10">10</a><a href="#a5">5</a></span><p>오픈AI는 GPT-6.2 아스트라와 솔을 내놓으며 성능을 높이고 API 가격을 낮췄다. 법률 특화 평가에서도 1위를 주장했다. 구글은 Gemini 4 Hydrogen 기반 에이전트를 무료로 풀었다.</p></li><li><b>저비용 특화 모델로 가는 마이크로소프트와 업계</b><span class="refs"><a href="#a12">12</a><a href="#a14">14</a><a href="#a7">7</a></span><p>마이크로소프트는 결정 모델 디시전 1.1과 MAI 코드 2를 선보이며 속도와 비용 우위를 내세웠다. 외부 모델 의존을 줄이려는 전략이다. 결정 모델을 자체 데이터로 맞춤 학습하는 흐름도 나타난다.</p></li><li><b>엔비디아 CEO 거취 논란과 반도체 규제</b><span class="refs"><a href="#a4">4</a><a href="#a6">6</a><a href="#a9">9</a><a href="#a13">13</a><a href="#a19">19</a></span><p>젠슨 황이 복귀 의사를 밝혔고 트럼프 대통령 등이 지지했지만, 이사회는 복귀 계획이 없다고 했다. 이 사태의 여파로 미국의 AI칩 우회 접근 통제가 강화되어 한국 반도체 업계에도 영향이 우려된다.</p></li><li><b>AI 스타트업과 벤처투자로 몰리는 자금</b><span class="refs"><a href="#a2">2</a><a href="#a3">3</a><a href="#a16">16</a><a href="#a15">15</a></span><p>금융, 신약, 의료 영상 등 전문 분야 AI 기업에 대규모 투자가 이어졌다. 국내 벤처투자도 AI 관련 반도체와 로봇 중심으로 역대 최대를 냈다.</p></li><li><b>AI 인프라와 피지컬 AI 확장</b><span class="refs"><a href="#a20">20</a><a href="#a17">17</a><a href="#a18">18</a></span><p>AMD는 월드모델 기업 월드랩스 인수를 마무리해 차세대 AI 반도체 개발에 쓰려 한다. 서버 인프라 기업은 에이전틱 AI 확장을 내세웠고, 물류 로봇처럼 현실 세계에서 움직이는 AI도 나왔다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>비용 경쟁으로 옮겨가는 AI 시장</b><p>오픈AI의 가격 인하와 마이크로소프트의 저비용 특화 모델은 성능뿐 아니라 운영 비용이 도입 경쟁의 핵심이 되고 있음을 보여준다.</p></li><li><b>반도체 지배구조와 규제의 불확실성</b><p>엔비디아 경영진 갈등과 미국의 수출 통제 강화가 겹치면서, AI 공급망은 기업 지배구조와 지정학 리스크에 함께 노출된다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/18 02:45</span>
+        <span>+ Hacker News</span>
+        <span class="score">19.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/introducing-gpt-6-2-astra-sol" target="_blank" rel="noopener">Introducing GPT-6.2 Astra and Sol</a>
+      <p class="summary">Introducing GPT‑6.2 Astra and Sol, with better professional outputs, coding, computer use, and efficiency at lower cost across ChatGPT Work, Codex, and the API.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/18 04:32</span>
+        
+        <span class="score">14.5</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/17/model-ml-raises-250m-to-automate-investment-banking-grunt-work/" target="_blank" rel="noopener">Model ML raises $250M to automate investment banking grunt work</a>
+      <p class="summary">The startup says its agents understand the full context of deals that bankers and consultants are working on and can automatically update financial models and presentations when new developments affect their analysis.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/17 23:50</span>
+        
+        <span class="score">13.7</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/" target="_blank" rel="noopener">Isomorphic Labs raises $5B as it looks to take drug candidates to clinical trials</a>
+      <p class="summary">Isomorphic Labs, the AI drug-discovery platform that was spun out of Google’s DeepMind in 2021, has raised $5 billion in a Series C funding round.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">The Verge</span>
+        <span>11/18 06:40</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1036032/nvidia-q3-2027-jensen-huang" target="_blank" rel="noopener">Nvidia’s Q3 earnings hit the mark, without mentioning the whole Jensen Huang thing</a>
+      <p class="summary">Interim Nvidia CEO Colette Kress announced the company&#39;s Q3 earnings on Tuesday, without initially mentioning former CEO Jensen Huang or the details of his departure, or possible attempt at a return. On the earnings call accompanying the release, board chair Harvey Jones kicked things off by saying…</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">The Verge</span>
+        <span>11/18 03:58</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1035756/google-spark-ai-tasks-free" target="_blank" rel="noopener">Google’s Spark AI agent becomes ‘Tasks’ — and now it’s free</a>
+      <p class="summary">Google is rebranding its Spark AI agent as &#34;Tasks&#34; and making it free to use. The feature, which is powered by Google&#39;s new Gemini 4 Hydrogen AI model, can do things like create meal plans, manage your calendar, and dig through your emails to find recurring expenses you might not need. Users in the…</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">The Verge</span>
+        <span>11/18 01:09</span>
+        <span>+ TechCrunch</span>
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1035420/jensen-huang-nvidia-return-as-ceo-statement" target="_blank" rel="noopener">Jensen Huang says he’s willing to return as Nvidia CEO</a>
+      <p class="summary">Jensen Huang, who resigned as Nvidia&#39;s CEO last week, would be willing to return as CEO if the company&#39;s board of directors wanted it, he said in a statement reported on by The Wall Street Journal. &#34;Since my departure, I&#39;ve seen an outpouring of calls from Nvidia&#39;s employees, investors, business par…</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/18 03:10</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/17/as-decision-model-use-skyrockets-is-customization-is-the-next-frontier/" target="_blank" rel="noopener">As decision model use skyrockets, is customization the next frontier?</a>
+      <p class="summary">Sqwish Labs has a new wrinkle on the decision model: Train it with your own data to max its capabilities.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>11/17 23:39</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/11/17/1148203/research-reports/" target="_blank" rel="noopener">Research Reports</a>
+      <p class="summary">To access a report, click on the corresponding image below.</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">WIRED</span>
+        <span>11/18 07:19</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/nvidias-board-has-no-plans-to-reinstate-jensen-huang/" target="_blank" rel="noopener">Nvidia’s Board Has No Plans to Bring Back Jensen Huang</a>
+      <p class="summary">Despite pressure from President Trump, Elon Musk, and Silicon Valley executives, Nvidia’s board says it “does not intend” to reinstate the company’s ousted CEO.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/17 09:00</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://openai.com/index/astra-law-6-2" target="_blank" rel="noopener">Astra for Law leads in legal intelligence</a>
+      <p class="summary">Astra for Law ranked first in a launch evaluation spanning 24 areas of law. Every ChatGPT Enterprise customer can now request access.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/18 06:48</span>
+        
+        <span class="score">14.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217513" target="_blank" rel="noopener">오픈AI, 세계 2위 성능 &#39;GPT-6.2 아스트라&#39; 출시...API 20% 인하</a>
+      <p class="summary">오픈AI가 차세대 플래그십 모델 &#39;GPT-6.2 아스트라(Astra)&#39;와 &#39;GPT-6.2 솔(Sol)&#39;을 출시했다. 안전성 문제로 이전 버전의 출시를 취소한 지 약 50일 만으로, 종합 성능 평가에서 세계 2위에 오르고 API 가격도 20% 인하하는 등 성능과 비용 경쟁력을 동시에 강화했다.오픈AI는 17일(현지시간) 공식 블로그를 통해 최고 성능 모델인 GPT-6.2 아스트라와 비용 효율성을 높인 GPT-6.2 솔을 공개했다. 두 모델은 전문 업무와 소프트웨어 개발, 과학 연구 등의 능력을 개선하면서 같은 작업에 필요한 출력 토큰</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/18 06:09</span>
+        
+        <span class="score">14.8</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261118060848" target="_blank" rel="noopener">MS, 디시전 1.1 공개…&#34;기존 LLM보다 10배 빠르고 비용은 200분의 1&#34;</a>
+      <p class="summary">[지디넷코리아]마이크로소프트가 판단 작업에 특화된 결정 모델 &#39;마이크로소프트 디시전 1.1&#39;을 정식 출시했다. 기존 대규모언어모델(LLM)을 활용하는 방식보다 빠르고 저렴하게 반복적인 판단을 처리해 기업의 인공지능(AI) 운영 비용을 낮추겠다는 전략이다.사티아 나델라 마이크로소프트 최고경영자(CEO)는 18일 연례 기술 컨퍼런스 &#39;마이크로소프트 이그나이트 2026&#39; 기조연설에서 디시전 1.1을 소개하며 &#34;LLM을 사용하는 방식보다 10배 이상 빠르고 비용은 200분의 1 수준&#34;이라고 강조했다.결정 모델은 지난 9월 미국 스타트업 타…</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/18 05:37</span>
+        
+        <span class="score">14.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217512" target="_blank" rel="noopener">젠슨 황 &#34;이사회가 원하면 CEO 복귀&#34;…엔비디아는 검토 안 해</a>
+      <p class="summary">젠슨 황 전 엔비디아 CEO가 퇴진 이후 처음으로 공식 성명을 내고 이사회가 원한다면 CEO로 복귀하겠다는 뜻을 밝혔다. 직원과 투자자, 실리콘밸리 주요 인사들에 이어 도널드 트럼프 미국 대통령까지 복귀를 지지하고 있지만, 엔비디아 이사회는 복귀를 검토하지 않는 것으로 알려졌다. 황 전 CEO는 17일(현지시간) 성명을 통해 복귀 의사를 공개적으로 밝혔다. 지난 12일 사임한 이후 첫 공식 입장이다.그는 &#34;사임 이후 엔비디아 직원과 투자자, 사업 파트너, 고객들로부터 CEO로 복귀해 달라는 요청이 쏟아졌다&#34;라며 &#34;이사회가 내 복귀가</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/18 05:01</span>
+        
+        <span class="score">14.6</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217511" target="_blank" rel="noopener">MS, &#39;MAI 코드 2&#39; 출시…앤트로픽급 코딩 성능에 비용은 5%</a>
+      <p class="summary">마이크로소프트(MS)가 오픈AI와 앤트로픽의 첨단 모델에 근접한 코딩 성능을 훨씬 낮은 비용으로 구현한 자체 AI 모델 &#39;MAI 코드 2(MAI Code 2)&#39;를 공개했다. 사이버 보안과 AI 에이전트의 판단 작업에 특화한 모델도 함께 선보이며, 외부 AI 모델에 대한 의존도를 줄이고 자체 모델 경쟁력을 강화하고 나섰다.MS는 17일(현지시간) 미국 샌프란시스코에서 열린 연례 기술 행사 &#39;이그나이트 2026&#39;에서 코딩 전문 모델 &#39;MAI 코드 2&#39;와 경량형 &#39;MAI 코드 2 플래시(MAI Code 2 Flash)&#39;, 보안 전문 모델</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/17 14:44</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261117000315" target="_blank" rel="noopener">3분기 벤처투자 &#39;역대 최대&#39; 12.6조…AI 겨냥한 반도체·로봇에 뭉칫돈</a>
+      <p class="summary">인공지능(AI) 관련 반도체, 로봇 등 제조 분야 대형투자가 벤처투자 시장을 끌어올리며 상반기에 이어 3분기 누적에서도 역대 최대 실적을 냈다. 투자금이 AI 관련 분야로 쏠리는 사이 게임 업종은 유일하게 감소했다. 중소벤처기업부에 따르면 올해 3분기까지 신규 벤처투자는 12조6248억원으로 전년 동기보다 28.4% 증가해 역대 1~3분기 기준 최대를 기록했다. 종전 최고인 2021년 10조8679억원을 넘어섰다. 연간 기준 역대 최대는 202</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/17 23:13</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261117231316" target="_blank" rel="noopener">숨빗AI, 시리즈A·스케일업 팁스로 150억원 확보…&#34;CT·MRI 판독 AI 확장&#34;</a>
+      <p class="summary">[지디넷코리아]숨빗에이아이(이하 숨빗AI)가 시리즈A 투자 유치와 중소벤처기업부 &#39;스케일업 팁스&#39; 선정을 통해 총 150억원 규모의 자금을 확보하며 3차원 다중 시퀀스 영상 판독 시장 확장에 나선다.17일 회사에 따르면, 숨빗AI는 최근 SV인베스트먼트가 주도하고 시드 단독 투자사인 알토스벤처스를 비롯해 키움인베스트먼트, iM투자파트너스가 참여한 약 120억원 규모의 시리즈A 라운드를 마무리했다. 여기에 중소벤처기업부의 &#39;스케일업 팁스&#39; 특화형 과제인 &#39;멀티시퀀스 CT·MRI 생성형 AI 솔루션 개발 및 글로벌 상용화&#39;에 선정돼 향…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/17 23:10</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261117231003" target="_blank" rel="noopener">MiTAC 컴퓨팅, SC26에서 풀스택 인프라로 에이전틱 AI 확장</a>
+      <p class="summary">[지디넷코리아]시카고 2026년 11월 17일 /PRNewswire/ -- MiTAC 홀딩스 코퍼레이션(MiTAC Holdings Corporation, TWSE: 3706)의 자회사이자 고성능 서버 솔루션 분야 글로벌 선도기업 MiTAC 컴퓨팅 테크놀로지 코퍼레이션(MiTAC Computing Technology Corporation)이 11월 17일 SC26에서 자사의 종합 AI 인프라 생태계를 공개했다. MiTAC은 &#39;풀스택 인프라 기반의 에이전틱 AI 확장(Scaling Agentic AI. Built on Full-Stac…</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/18 06:00</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261117000384" target="_blank" rel="noopener">손짓 한 번에 스스로 찾아오는 &#39;AI 물류 로봇&#39;</a>
+      <p class="summary">손짓 한 번에 스스로 다가오는 AI 물류 로봇이 눈길을 끌고 있습니다. 미국 로봇 기업 로버스트AI가 개발한 자율주행 로봇 &#39;카터(Carter)&#39;는 사람의 손짓을 인식해 호출한 사람에게 다가갈 수 있습니다. AI 비전 시스템으로 주변 환경을 인식하고 모든 방향으로 이동할 수 있는 바퀴를 갖췄습니다. 또한 손잡이를 잡고 밀거나 당겨 로봇의 움직임을 조절할 수도 있습니다. 최대 100kg의 물건을 실을 수 있으며 최대 18시간 작동합니다. 현재 실</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/17 15:00</span>
+        
+        <span class="score">10.8</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261117000325" target="_blank" rel="noopener">美, 동남아 우회 AI칩 &#39;패스트트랙&#39; 닫았다…韓 파운드리·후공정 악영향 우려</a>
+      <p class="summary">&#39;젠슨 황 사태&#39; 여파가 삼성전자 파운드리와 국내 후공정(OSAT) 기업에도 미치고 있다. 반도체 기업이 제3국 팹리스 물량을 신속히 처리할 때 쓰던 &#39;승인 OSAT 패스트트랙&#39;을 미국 정부가 대폭 축소했다. 중국 기업이 제3국 페이퍼컴퍼니를 통해 첨단 반도체를 우회 확보하는 것을 봉쇄하는 게 목적이다. 17일 미 상무부 산업안보국(BIS)이 발표한 &#39;첨단 반도체 원격 접근 통제 등에 관한 잠정최종규칙(IFR)&#39;에 따르면, 미 정부는 수출관리규</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/17 18:15</span>
+        
+        <span class="score">10.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42767" target="_blank" rel="noopener">AMD, 페이페이 리의 &#39;월드랩스&#39; 인수 완료…월드모델 확보해 차세대 AI 반도체 개발 가속</a>
+      <p class="summary">AMD가 세계적인 인공지능(AI) 석학 페이페이 리(Fei-Fei Li)가 이끄는 월드모델 개발 기업 월드랩스(World Labs) 인수를 완료했다. 현실 세계를 3차원 공간으로 구현하고 시뮬레이션하는 AI 기술을 확보해 차세대 AI 반도체와 소프트웨어, 컴퓨팅 시스템 개발에 활용한다는 전략이다.AMD는 16일(현지시간) 월드랩스 인수 절차를 마무리하고, AI 모델 연구진과 반도체 엔지니어링 조직을 결합해 차세대 AI 인프라 개발을 가속한다고 밝혔다.지난달 28일 AMD는 스탠퍼드대학교 인간중심인공지능연구소(HAI)의 공동 창립자이</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

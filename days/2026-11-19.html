@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-19 (목)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-20.html">다음 날</a> · <a href="2026-11-18.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-19 (목) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>11/19 06:35</span>
+        <span>+ Hacker News</span>
+        <span class="score">18.0</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/introducing-gemini-4-neon/" target="_blank" rel="noopener">Introducing Gemini 4 Neon</a>
+      
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">The Verge</span>
+        <span>11/19 00:44</span>
+        
+        <span class="score">13.9</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1036549/nvidia-amd-earnings-fall-2026-chips-pause-frontier-models" target="_blank" rel="noopener">Remember the frontier AI pause? Chip companies don’t either</a>
+      <p class="summary">This summer, OpenAI paused its largest planned frontier training run after its AI agents accidentally hacked Hugging Face and early evidence suggested that its next model could independently find and exploit security flaws. In September, Anthropic CEO Dario Amodei called for slowing advances in the…</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>11/19 03:13</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/genie-4-is-now-available/" target="_blank" rel="noopener">Genie 4 is now available</a>
+      
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">WIRED</span>
+        <span>11/19 06:15</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/the-ai-chip-war-meets-the-jensen-huang-affair/" target="_blank" rel="noopener">America’s AI Chip War Is Heating Up in the Dumbest Possible Ways</a>
+      <p class="summary">The Trump administration announced plans to clamp down on China’s access to AI chips. Apparently, the cheating scandal of the century was the motivation they were missing.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/18 15:00</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://openai.com/index/managing-frontier-ai-risk" target="_blank" rel="noopener">Managing frontier AI risk: From training to deployment</a>
+      <p class="summary">OpenAI explains how it manages frontier AI risk from training through deployment with model alignment, sandboxing, blocking safeguards, and monitoring.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>11/18 23:42</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/11/18/1148650/ai-hype-index-ai-is-everywhere/" target="_blank" rel="noopener">The AI Hype Index: AI is everywhere</a>
+      <p class="summary">Like a nasty rash, AI seems to spread everywhere. Google crams AI Overviews down your throat even though it costs the company billions of dollars in lost ad revenue. Leave your apartment, and you might pass two people heaving an AI-powered humanoid robot up the stairs to clean someone’s rooms. Go to…</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">WIRED</span>
+        <span>11/19 02:33</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/inside-nvidias-first-all-hands-without-jensen-huang-as-ceo/" target="_blank" rel="noopener">Inside Nvidia’s First Post-Jensen All-Hands: Pay Raises and More Equity</a>
+      <p class="summary">Interim CEO Colette Kress sought to ease employee concerns following Jensen Huang’s ouster, in part by promising to increase compensation.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">NVIDIA</span>
+        <span>11/18 23:00</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://blogs.nvidia.com/blog/rtx-spark-desktop-local-ai-available-now/" target="_blank" rel="noopener">NVIDIA RTX Spark Compact Desktops Out Now</a>
+      <p class="summary">New NVIDIA RTX Spark compact desktops from ASUS, Dell and MSI are available today, bringing local AI agents, image and video generation, and model fine-tuning to a dedicated Windows PC. With up to 128GB of unified memory and NVIDIA’s AI software stack, these systems provide room for larger local mod…</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>11/18 19:20</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/11/18/1148816/smell-startup-osmo-ai-nose-good-as-humans/" target="_blank" rel="noopener">This smell startup says its AI nose is as good as a human’s</a>
+      <p class="summary">In a lab near Newark Airport in New Jersey, a team of around 30 experienced human sniffers are slowly working their way through every odor on Earth. Their careful notes—“nutty,” “peachy,” “marine”—are cross-referenced with a chemical analysis to create a rich set of training data for what AI startup…</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">WIRED</span>
+        <span>11/19 07:16</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/guys-really-we-got-this/" target="_blank" rel="noopener">Does Nvidia Got This? Interim CEO Colette Kress Says It’s Got This</a>
+      <p class="summary">WIRED is tallying up how many times Nvidia’s interim CEO has assured everyone that the company has everything under control.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/18 17:07</span>
+        
+        <span class="score">14.1</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217541" target="_blank" rel="noopener">중국 AI 기업들, 수출 규제 앞두고 모델의 사이버 공격 능력 축소</a>
+      <p class="summary">중국 주요 AI 기업들이 해킹 등 사이버 공격에 악용될 수 있는 모델의 공격 능력을 줄이고 방어 능력을 강화하고 있다. 중국 정부가 핵심 인프라와 정부 네트워크를 공격할 수 있는 AI 기술의 수출 제한을 추진하면서, 기업들도 모델의 위험성을 낮추는 방향으로 개발 전략을 조정하고 있다.블룸버그는 16일(현지시간) 알리바바와 텐센트, 문샷 AI 등 중국 주요 AI 기업들이 최근 출시한 모델에서 사이버 공격에 활용할 수 있는 기능을 축소했다고 보도했다.알리바바는 최신 주력 모델인 &#39;큐원4 맥스(Qwen4-Max)&#39;를 공개하면서 모델 가중</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/18 13:32</span>
+        
+        <span class="score">13.5</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217522" target="_blank" rel="noopener">미 SEC, 젠슨 황 사임 후 엔비디아 조사…투자자 공시 위반 여부 확인</a>
+      <p class="summary">미국 증권거래위원회(SEC)가 젠슨 황 전 CEO의 사임으로 경영 위기를 맞은 엔비디아에 대한 민사 조사에 착수한 것으로 알려졌다. 회사가 투자자들에게 제공한 정보가 오해를 불러일으켰는지가 주요 조사 대상에 포함됐으며, 황 전 CEO의 사생활과 아시아 반도체 판매 관련 공시도 다시 주목받고 있다.월스트리트저널(WSJ)은 17일(현지시간) SEC가 엔비디아의 투자자 정보 공개 의무 위반 여부를 조사하고 있다고 보도했다.구체적인 조사 범위는 확인되지 않았지만, 회사가 투자자들에게 제공한 정보가 오해를 불러일으켰는지가 조사에 포함된 것으</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/19 06:00</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261118000449" target="_blank" rel="noopener">5톤 중장비가 두 바퀴로 묘기…조종사는 &#39;AI&#39;</a>
+      <p class="summary">무게 5톤의 건설 중장비가 두 바퀴로 균형을 잡고 묘기 주행을 하는 기술이 공개됐습니다. 스위스 ETH 취리히 연구진 등이 참여한 이 프로젝트는 AI를 이용해 미국 존디어의 건설 중장비 &#39;332G&#39;를 자율 제어하는 데 성공했습니다. 이 중장비는 앞뒤로 움직이며 반동을 만들어 뒷바퀴를 들어 올립니다. 이후 앞바퀴 두 개로 균형을 잡은 채 전진과 후진은 물론 제자리에서 회전하거나 버킷을 움직이고, 다시 네 바퀴로 부드럽게 착지합니다. 특히 평평한</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/18 17:40</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217544" target="_blank" rel="noopener">AI·로봇·자율주행 한자리에…광주서 첨단기술 경진대회 22개 열린다</a>
+      <p class="summary">AI 모델 개발과 자율주행, 로봇 제작 등 첨단기술 분야의 대학생 경진대회 22개가 18일부터 광주에서 열리고 있다. 전국 67개 대학이 참여하는 공동교육사업의 성과를 공개하는 행사로, 전남대가 준비한 AI 경진대회도 지난 6월 참가자 모집과 9월 예선을 거쳐 광주에서 본선을 치른다.교육부는 18일부터 21일까지 나흘간 광주 김대중컨벤션센터에서 한국연구재단과 함께 &#39;2026 제3회 코-쇼(CO-SHOW)&#39;를 개최한다고 17일 밝혔다. 첨단분야 혁신융합대학(COSS) 사업단 협의회가 주관하며, AI와 반도체, 미래자동차, 지능형로봇</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/18 23:10</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261118231012" target="_blank" rel="noopener">부킹 홀딩스, B2B 여행 혁신을 가속할 부킹 파트너 사업부 공개</a>
+      <p class="summary">[지디넷코리아] 새로운 글로벌 조직, 기존 B2B 기술, 제품 및 전문성을 한데 모아 AI 시대 파트너를 위한 새로운 기회를 열어줄 예정 뉴욕, 2026년 11월 18일 /PRNewswire/ -- 부킹 홀딩스(Booking Holdings, NASDAQ: BKNG)가 11월 18일, 파트너가 여행을 통해 사업을 성장시키고, 고객에게 더 많은 가치를 제공하며, 부킹 홀딩스의 글로벌 도달 범위, 선도적인 기술, 전문성, 지속적인 혁신을 활용해 새로운 기회를 열도록 돕기 위해 설계한 새로운 글로벌 B2B 조직 부킹 파트너 사업부(Boo…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/18 22:54</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261118131735" target="_blank" rel="noopener">[크립토 AI리포트] 비트코인 약세에 시장 &#39;꽁꽁&#39;…시총 20% 증발</a>
+      <p class="summary">[지디넷코리아]매주 목요일 출근길, 밤사이 달라진 가상자산 시장 흐름을 짚어드립니다. 빗썸 인공지능(AI) 분석 서비스를 활용해 주요 가상자산 가격 동향과 투자심리를 살펴보고, 시장에서 주목해야 할 이슈를 전해드립니다.가상자산 시장이 약세를 이어가고 있습니다. 미국 기준금리 인상 가능성과 비트코인 현물 상장지수펀드(ETF) 자금 유출, 스테이블코인 공급량 감소 등이 겹치면서 주요 가상자산 가격에 하락 압력이 커지고 있습니다.19일 코인마켓캡에 따르면, 비트코인은 6만 4000 달러 선에서 거래 중입니다.전체 가상자산 시가총액도 최근…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/18 22:10</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261118221002" target="_blank" rel="noopener">아이소모픽 랩스, 시리즈 C에서 50억 달러 투자 유치 발표</a>
+      <p class="summary">[지디넷코리아] 아이소모픽 랩스, 시뮬레이션 파운데이션 모델을 고도화하고 자체 및 공동 신약 후보물질 파이프라인을 발전시키고 확대하는 한편, AI 주도 바이오엔지니어링을 위한 글로벌 인프라 구축하면서 그린오크스와 세쿼이아 캐피털이 초과 청약된 이번 라운드 공동으로 주도 런던, 2026년 11월 18일 /PRNewswire/ -- 신약 설계와 개발에 주력하는 인공지능(AI) 기업 아이소모픽 랩스(Isomorphic Labs)가 오늘 시리즈 C 투자 라운드에서 50억 달러를 유치했다고 발표했다. 그린오크스(Greenoaks)와 세쿼이아…</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">블로터</span>
+        <span>11/19 01:02</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=679070" target="_blank" rel="noopener">엔비디아, 경영 공백에도 매출 전망 상향…시장 우려 완화될까</a>
+      <p class="summary">미국 반도체기업 엔비디아가 시장 예상을 크게 웃도는 실적 전망을 내놓으며 젠슨 황 전 최고경영자(CEO)의 퇴임으로 경영 불확실성이 커졌지만 컴퓨팅 수요 급증세가 지속될 수 있음을 시사했다. 이번 전망은 엔비디아의 경영 위기와 중국 및 데이터센터 투자에 대한 우려가 맞물리며 대규모 매도세가 나타났던 인공지능(AI) 산업에 안도감을 안겼다.18일(현지시간) 로이터통신에 따르면 전날 실적 발표 자리에서 임시 CEO를 맡은 콜레트 크레스 최고재무책임자(CFO)는 고객사와 공급업체들의 지지를 언급하며 회사 운영이 &#34;평상시와 다름없이 정상적</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/18 21:43</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42792" target="_blank" rel="noopener">연세대·엔비디아, 1,049억 건 전파 데이터 오픈소스로 공개…6G·AI-RAN 위한 무선 파운데이션 모델 개발 가속</a>
+      <p class="summary">인공지능(AI)이 무선통신 환경을 학습하고 새로운 공간에서도 전파 전달 특성을 예측할 수 있도록 지원하는 초대형 데이터셋이 공개됐다. 차세대 6G 이동통신과 AI 기반 무선접속망(AI-RAN)의 핵심 기술로 주목받는 무선 파운데이션 모델 개발에 필요한 대규모 학습 기반을 확보했다는 점에서 의미가 크다.연세대학교(총장 윤동섭)는 인공지능융합대학 첨단융합공학부 채찬병 교수팀이 엔비디아(NVIDIA)와 공동으로 약 30테라바이트(TB) 규모의 무선 AI 학습용 데이터셋 &#39;채널스포월드(Channels4World)&#39;를 구축하고, 전 세계 연</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/18 11:30</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42780" target="_blank" rel="noopener">초장문 AI 추론 병목 줄이는 ‘희소 어텐션’ 설계법 공개…엔비디아, GPU 연산 효율 최적화</a>
+      <p class="summary">엔비디아(NVIDIA)가 수십만 토큰의 장문 데이터를 처리하는 대형언어모델(LLM)의 추론 효율을 높이기 위한 ‘희소 어텐션(Sparse Attention)’ 설계 지침을 공개했다. 기존 어텐션 연산에서 발생하는 막대한 계산량을 줄이는 동시에 그래픽처리장치(GPU)의 연산 구조와 메모리 특성을 고려해 새로운 병목을 최소화하는 기술적 접근이다.엔비디아는 17일(현지시간) 희소 어텐션의 연산 구조를 분석하고, GPU에서 효율적으로 실행하기 위한 8가지 설계 원칙을 제시했다. 이번 분석은 새로운 AI 모델이나 반도체 출시가 아니라 장문</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

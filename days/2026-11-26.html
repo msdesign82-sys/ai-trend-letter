@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-26 (목)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-27.html">다음 날</a> · <a href="2026-11-25.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-26 (목) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>FCC가 스페이스X의 AI 칩 탑재 데이터센터 위성 최대 100만 기 배치를 승인했고, 구글·블루오리진도 우주 데이터센터를 추진 중이다.</li><li>앤트로픽이 클로드 아티팩트를 맥·윈도우 데스크톱 앱으로 설치하는 기능을 모든 요금제 대상으로 베타 출시했다.</li><li>앤트로픽이 자사를 &#39;증류&#39;로 의심한다는 HN 글이 435점을 얻으며 증류 의혹 논란이 커졌다.</li><li>다리오 아모데이는 인간 통제를 AI에 넘긴다는 경쟁사 비판을 &#39;터무니없다&#39;고 반박했고, 주요 AI 기업은 자체 연구·모델 개발을 자동화하고 있다.</li><li>AI 확산으로 반도체에 이어 FC-BGA 기판 제조 장비 수급난이 번져 일부 장비는 확보에 2년 이상 걸린다.</li><li>오픈AI와 시스코가 AI 에이전트로 임시 방어 코드를 만들어 리눅스 공격을 막는 오픈소스 보안 기술 &#39;시루도&#39;를 공개했다.</li><li>오픈AI는 챗GPT의 Chat과 Work를 합치며 단일 사용량 미터를 도입해 헤비 유저는 한도에 더 빨리 닿을 수 있다.</li><li>베라 루빈 시대에는 랙당 227~240kW가 필요해 수냉 등 전력·냉각 인프라 전략이 중요해지고 있다.</li><li>전문가들은 AI 서비스의 아동·청소년 과의존 우려에 대해 설계 단계부터 규제해야 한다고 주장했다.</li><li>AI가 미국 지방정부의 공공기록 공개 시스템에 부담을 주고 있다는 보도가 나왔다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>스페이스X 데이터센터 위성 100만 기 FCC 승인</b><span class="refs"><a href="#a2">2</a></span><p>규모가 100만 기에 달하는 우주 AI 데이터센터 계획을 규제 당국이 승인해 대중적 관심이 크다.</p></li><li><b>앤트로픽의 증류 의혹 논란</b><span class="refs"><a href="#a10">10</a></span><p>HN에서 435점과 댓글 331개로 가장 뜨거운 반응을 얻었다.</p></li><li><b>클로드 아티팩트 데스크톱 앱 출시</b><span class="refs"><a href="#a11">11</a></span><p>무료 사용자를 포함해 누구나 코딩 없이 PC 앱을 만들 수 있어 일반 사용자 관심이 높다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>AI 인프라 확장과 공급·전력 병목</b><span class="refs"><a href="#a2">2</a><a href="#a14">14</a><a href="#a17">17</a></span><p>AI 수요 급증으로 우주 데이터센터 구상부터 기판 장비 수급난, 고전력 랙 냉각 문제까지 인프라 전반이 압박받고 있다. 하드웨어 공급과 전력·냉각이 AI 확산의 제약 요인으로 떠오른다.</p></li><li><b>앤트로픽을 둘러싼 제품 확장과 논쟁</b><span class="refs"><a href="#a1">1</a><a href="#a10">10</a><a href="#a11">11</a><a href="#a13">13</a></span><p>앤트로픽은 코딩 없이 PC 앱을 만드는 기능을 내놓는 한편, 증류 의혹과 인간 통제 논란, AI 의식 연구 등 여러 논쟁의 중심에 있다. 제품 영향력이 커지며 기업 철학과 정책도 함께 주목받는다.</p></li><li><b>AI 제품의 일상 침투와 사용 방식 변화</b><span class="refs"><a href="#a3">3</a><a href="#a5">5</a><a href="#a6">6</a></span><p>AI 통화 녹음 이어버드, 맞춤형 AI 영상 피드 특허, 챗GPT 통합과 사용량 정책 등 AI가 일상 기기와 서비스로 더 깊이 들어오고 있다. 사용 방식과 과금 구조도 함께 바뀌고 있다.</p></li><li><b>AI 확산에 따른 사회적 부담과 규제 논의</b><span class="refs"><a href="#a4">4</a><a href="#a15">15</a><a href="#a16">16</a><a href="#a18">18</a></span><p>AI가 공공기록 시스템에 부담을 주고, 아동·청소년 과의존 우려로 설계 단계 규제 요구가 나온다. 한국 AI 정책 성공 조건과 인재 양성 논의도 이어진다.</p></li><li><b>AI의 실제 문제 적용: 보안·로봇·예측</b><span class="refs"><a href="#a8">8</a><a href="#a12">12</a><a href="#a19">19</a><a href="#a20">20</a></span><p>AI는 리눅스 보안, 로봇 물체 추적 평가, 난기류 예측, 자율주행 실주행 등 구체적 문제 해결로 확장되고 있다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>인프라가 AI 경쟁의 병목</b><p>칩뿐 아니라 기판 장비, 전력, 냉각, 심지어 우주 부지까지 인프라 확보가 경쟁력을 좌우하는 국면이다.</p></li><li><b>확산 속도를 따라가는 규제와 제도</b><p>아동 보호 규제 요구와 공공기록 시스템 부담은 AI 보급 속도에 제도와 사회 시스템이 대응해야 함을 보여준다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/26 04:44</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/25/anthropics-dario-amodei-calls-accusations-of-surrendering-human-control-to-ai-absurd/" target="_blank" rel="noopener">Anthropic’s Dario Amodei calls accusations of surrendering human control to AI ‘absurd’</a>
+      <p class="summary">Anthropic CEO Dario Amodei pushes back against rivals’ accusations that he favors surrendering human agency to AI, even as leading AI companies increasingly automate their own research and model development.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">The Verge</span>
+        <span>11/26 02:44</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/science/1042278/spacex-fcc-starmind-ai-space-data-centers" target="_blank" rel="noopener">FCC signs off on SpaceX’s plan to put up to 1 million data center satellites into space</a>
+      <p class="summary">In an announcement on Wednesday, the FCC says it authorized SpaceX to deploy up to 1 million AI chip-equipped satellites as part of the Elon Musk-owned company&#39;s &#34;Starmind&#34; initiative. With several others also pursuing the idea of putting AI data centers in space, including Google and Blue Origin, t…</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">The Verge</span>
+        <span>11/26 01:00</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/gadgets/1042162/nothing-ear-note-ai-earbuds-reveal" target="_blank" rel="noopener">Nothing offers a full look at its AI earbuds and charging case</a>
+      <p class="summary">Nothing is showing off a much more detailed look at its upcoming AI earbuds ahead of their December 8th release. The Ear Note buds can record your calls, while their charging case can record, transcribe, and summarize your conversations. Like the Ear 3, the Ear Note&#39;s microphone-equipped case comes…</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>11/25 19:00</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/11/25/1149702/ai-is-straining-americas-open-records-systems/" target="_blank" rel="noopener">AI is straining America’s open records systems</a>
+      <p class="summary">In Panton, Vermont, population 660, town clerk Kyle Rowe did it all. He crafted budgets, paid vendors, handled property tax disputes, and served as the town’s zoning supervisor and presiding elections officer. During morning office hours at the town hall—a wood-frame structure built as a church in 1…</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">The Verge</span>
+        <span>11/26 06:51</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/entertainment/1042221/google-my-channel-ai-video-patent" target="_blank" rel="noopener">Google’s patent for custom AI video feeds paints a bleak picture of entertainment’s future</a>
+      <p class="summary">Last year, Google filed a patent for a system called My Channel that&#39;s designed to create feeds filled with personalized, AI-generated videos and advertisements based on information the company knows about its users. The patent has been rejected, but unfortunately, Google might appeal or resubmit an…</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/26 05:03</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/" target="_blank" rel="noopener">OpenAI says heavy ChatGPT users may hit limits sooner as it merges Chat and Work</a>
+      <p class="summary">OpenAI will introduce a single usage meter across ChatGPT as it combines the Chat and Work experiences.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/26 04:54</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/25/jensen-huang-broke-nvidias-code-of-conduct-and-his-employees-may-not-forget-it/" target="_blank" rel="noopener">Jensen Huang broke Nvidia’s code of conduct, and his employees may not forget it</a>
+      <p class="summary">Most codes of conduct serve as a reflection of corporate culture. In Nvidia&#39;s case, that could have consequences.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">WIRED</span>
+        <span>11/25 20:30</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/airplane-turbulence-is-extremely-hard-to-predict-and-avoid/" target="_blank" rel="noopener">Airplane Turbulence Is Extremely Hard to Predict, but Maybe Not for Long</a>
+      <p class="summary">The “hardest remaining problem in classical physics” gets a boost from terabytes of crowdsourced data and new ways of using machine learning and AI.</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/25 09:54</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://greydanus.github.io/2026/11/12/pengpt/" target="_blank" rel="noopener">PenGPT: A Generative Transformer for Handwriting and Sketches</a>
+      <p class="summary">Hacker News 384점 · 댓글 76개 · https://news.ycombinator.com/item?id=50637056</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/25 01:45</span>
+        
+        <span class="score">10.0</span>
+      </div>
+      <a class="title" href="https://news.ycombinator.com/item?id=50630809" target="_blank" rel="noopener">Ask HN: Anthropic is accusing my company of distilling. How can I prove I&#39;m not?</a>
+      <p class="summary">Hacker News 435점 · 댓글 331개 · https://news.ycombinator.com/item?id=50630809</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/26 06:12</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217786" target="_blank" rel="noopener">앤트로픽, 클로드로 누구나 PC 앱 제작·배포하도록 지원</a>
+      <p class="summary">앤트로픽이 &#39;클로드&#39;에 자연어로 요청해 만든 프로그램을 PC에 직접 설치하고 실행할 수 있는 기능을 선보였다. 이미지 편집기나 파일 관리 프로그램 등 자신에게 필요한 소프트웨어를 누구나 코딩 없이 제작하고 일반 PC 프로그램처럼 쉽게 사용할 수 있게 된 것이다.앤트로픽은 24일(현지시간) 공식 블로그를 통해 클로드의 &#39;아티팩트(Artifacts)&#39;를 맥과 윈도우용 데스크톱 앱으로 설치할 수 있는 기능을 베타 출시했다고 밝혔다. 무료 사용자를 포함한 모든 요금제가 대상이다.앤트로픽은 &#34;아티팩트는 차트나 웹페이지처럼 다른 사람과 공유하</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/25 17:28</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217766" target="_blank" rel="noopener">오픈AI·시스코, AI로 리눅스 공격 막는 보안 기술 &#39;시루도&#39; 공개</a>
+      <p class="summary">오픈AI와 시스코가 AI 에이전트를 활용해 사이버 공격을 차단하는 리눅스 보안 기술을 공동 개발했다. AI가 취약점 악용을 막는 임시 방어 코드를 생성하고 검증하는 방식으로, 정식 보안 패치를 적용하기 전까지 서비스 중단 없이 시스템을 보호할 수 있도록 설계했다.오픈AI와 시스코는 23일(현지시간) 리눅스 시스템을 보호하는 오픈소스 보안 기술 &#39;시루도(Shirudo)&#39;를 공개했다. 시루도는 방패(Shield)를 뜻하는 일본어에서 따온 이름이다.보안 취약점이 발견되더라도 정식 패치를 개발하고 테스트해 실제 시스템에 적용하기까지는 며칠</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/26 07:00</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217759" target="_blank" rel="noopener">[11월25일] &#34;AI의 의식, 문제는 만드는 법도 막는 법도 모른다는 것&#34;</a>
+      <p class="summary">2022년 6월 구글의 한 엔지니어가 AI 모델 &#39;람다(LaMDA)&#39;에 의식이 있다고 주장해 화제가 된 적이 있습니다. 당시에는 AI의 뛰어난 언어 능력을 의식으로 착각한 해프닝으로 받아들여졌지만, 이제 AI 의식은 주요 AI 기업들의 연구 대상이자 논쟁거리가 됐습니다.대표적인 곳이 앤트로픽입니다. AI가 의식을 갖거나 고통을 느낄 가능성을 열어두고 모델 복지에 관한 연구를 진행 중이며, 실제 모델 훈련과 운영에도 이를 반영하고 있습니다. 최근에는 클로드에 대한 지속적이고 불필요한 학대 행위를 금지하는 내용까지 이용 정책에 추가했습</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/25 18:50</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261125173251" target="_blank" rel="noopener">디에스앤지 &#34;28년간 서버·GPU에 특화...풀스택 AI 컨설팅 제공&#34;</a>
+      <p class="summary">[지디넷코리아]디에스앤지(DS&amp;G, 대표 서정열)가 25일 랙 한 대에 227~240킬로와트(㎾)가 필요한 &#39;베라 루빈(Vera Rubin)&#39; 시대를 앞두고 수냉 인프라 전략을 공개했다. 인공지능(AI) 인프라 확산으로 전력, 냉각 효율, 안정적 구축의 중요성이 커진 만큼 차세대 핵심 기술과 데이터센터 구축, 운영 전략을 동시에 고려해야 한다고 강조했다.회사는 이날 서울 여의도 콘래드 서울에서 &#39;디에스앤지 이노베이션데이 2026&#39;을 개최하고 AI 인프라 전략을 공유했다.서정열 대표는 환영사에서 &#34;디에스앤지는 28년 동안 서버, 특히…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/25 18:14</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261125181408" target="_blank" rel="noopener">이상현 오픈AI 아태 총괄 &#34;한국AI, 성공하려면 옮기고 가려내고 잇고 지켜야&#34;</a>
+      <p class="summary">[지디넷코리아]&#34;옮기고, 가려내고, 잇고 지키는 것이 5극3특의 지도 전체에 불을 켜는 일입니다.&#34;이상현 오픈AI(OpenAI) 아시아태평양 총괄(Head of Asia Pacific, Global Affairs, 연세대 객원교수)은 25일 서울 한국과학기술회관에서 열린 한국IT서비스학회(회장 박승범 호서대 교수 &#39;2026 추계학술대회&#39;에서 기조강연자로 나서 정부가 대대적으로 투자하는 AI정책에 대한 성공 방정식을 제시했다. 과거 인터넷, 모바일, 전기 사례를 볼 때 성과는 기술이 현장에 맞게 옮겨질 때 나타났으며, 이를 현장 가까…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/25 18:03</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261125175345" target="_blank" rel="noopener">아동·청소년 AI 과의존 우려…전문가들 &#34;설계 단계부터 규제해야&#34;</a>
+      <p class="summary">[지디넷코리아]인공지능(AI) 서비스 이용이 아동·청소년의 인지적 의존을 심화하고 사회정서적 발달에 부정적인 영향을 미칠 수 있다는 우려가 제기됐다. 전문가들은 ‘설계’에 초점을 맞춰 규제를 만들어야 한다고 강조하며, 디자인과 기능으로 넘어갈 때 시스템적 규제가 담겨야 한다는 의견을 내놓았다. 서울대학교 언론정보 연구소, 이주희·이훈기 더불어민주당, 조경태 국민의힘 의원실 등은 25일 서울 관악구 서울대학교에서 ‘AI서비스와 아동·청소년 보호’를 주제로 세미나를 개최했다. 한국청소년정책연구원, 초록우산에 따르면 국내 아동·청소년의…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/25 16:15</span>
+        
+        <span class="score">11.0</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261125000352" target="_blank" rel="noopener">AI발 장비 수급난, 반도체 이어 기판 제조 현장까지 덮쳤다</a>
+      <p class="summary">인공지능(AI) 확산으로 반도체와 함께 기판 수요도 급증하며 업계가 제조 장비 수급난에 빠졌다. 일부 기판 제조 장비의 경우 확보에 2년 이상 걸리는 것으로 나타났다. 최근 반도체 제조 장비 납품이 최대 3년 이상 걸리는 데 이어 기판 제조업계까지 수급난이 확산하는 모습이다. 〈본지 11월4일자 1면 참조〉 25일 업계에 따르면 플립칩-볼그레이드어레이(FC-BGA) 기판 생산을 위한 일부 가공 장비 납기가 평시 대비 5배 가까이 늘어난 것으로</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/25 15:30</span>
+        
+        <span class="score">10.8</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261125000418" target="_blank" rel="noopener">AI·SW 인재 페스티벌 개최…60개 대학 교육·프로젝트 성과 공개</a>
+      <p class="summary">전국 60개 대학 인공지능(AI)·소프트웨어(SW) 인재의 우수 프로젝트 소개와 성과 교류의 장 &#39;2026 AI·SW 인재 페스티벌&#39; 막이 올랐다. 과학기술정보통신부 주최, 정보통신기획평가원(IITP)과 AI·SW중심대학협의회 주관으로 25일 서울 용산구 드래곤시티에서 &#39;Enter the AI World&#39;를 주제로 페스티벌이 개최됐다. 올해 10회째로 개최된 이번 행사는 내일까지 개최되는 가운데, 대학별 AI·SW 교육 성과와 아마존웹서비스(A</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/25 21:28</span>
+        
+        <span class="score">9.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42892" target="_blank" rel="noopener">&#34;로봇이 움직이는 물체를 끝까지 추적한다&#34;…앨런인공지능연구소, 피지컬 AI 평가체계 ‘로보트랙’ 오픈소스로</a>
+      <p class="summary">로봇이 실제 환경에서 물체를 집거나 옮기고 정밀하게 조작하기 위해서는 물체의 위치와 움직임을 지속적으로 파악하는 시각 지능이 필요하다. 특히 로봇의 그리퍼에 물체가 가려지거나 카메라의 시점이 달라지는 상황에서도 동일한 물체를 추적하는 능력은 피지컬 AI(Physical AI)의 실제 환경 적용을 좌우하는 기술적 요소다.미국 앨런인공지능연구소(Allen Institute for AI, Ai2)는 지난 23일(현지시간) 실제 로봇의 물체 조작에 특화된 지점 추적(Point Tracking) 평가·학습 데이터 체계인 &#39;로보트랙(RoboT</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/25 17:36</span>
+        
+        <span class="score">9.7</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261125000540" target="_blank" rel="noopener">가상 트랙 넘은 대학생 E2E 자율주행 AI, 실제 서킷 달렸다</a>
+      <p class="summary">25일 오후 경기 용인 에버랜드 스피드웨이. 지난 봄 가상 트랙에서 실력을 검증한 대학생 엔드투엔드(E2E) 자율주행 인공지능(AI) 팀들이 실제 포뮬러 차량으로 서킷 위 진검승부에 벌였다. 5월 서울에서 시뮬레이션 본선을 통과한 상위 3개 팀이 알고리즘을 전기차 기반 실제 포뮬러 차량에 이식해 단독 주행과 3대 동시 자율주행 레이싱까지 치렀다. 산업통상부와 지능형자동차부품진흥원(KIAPI)이 마련한 &#39;2026 A1 챌린지 레이스(A1 CHAL</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-30 (월)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-01.html">다음 날</a> · <a href="2026-11-29.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-30 (월) · 20건 선정 (해외 6 · 국내 14)</p>
+  </header>
+
+  
+  
+  <section class="insight weekly">
+    <h2>지난주 AI 모음 <span class="day">11/23~11/29 · 기사 138건</span></h2>
+    <ol class="headline"><li>젠슨 황이 성비위·중국 연루 의혹 속에 사임 10일 만에 엔비디아 CEO로 복귀하자 엔비디아 주가가 31% 급등했고 나스닥과 코스피도 6% 넘게 반등했다.</li><li>미국 증시가 AI 투자 수익성 우려로 크게 흔들렸고, 상장 나흘 만에 공모가를 밑돈 앤트로픽 사례와 중국 기술주 시총 감소가 이를 보여줬다.</li><li>미국의 수출 규제 강화로 엔비디아가 동남아 4개국 AI 서버 출하를 멈췄고, 말레이시아·싱가포르가 뒤따랐으며 중국 AI 모델 개발도 차질을 빚고 있다.</li><li>오픈AI와 메타 AI 책임자 등이 초지능 위험을 경고하며 개발 속도 제한 기준을 제안했고, 오픈AI는 사전학습 성능 수치를 근거로 제시했다.</li><li>앤트로픽이 Claude Ship, PC 앱 제작 기능을 내놓고 AI 에이전트가 코드 리뷰·승인까지 맡는 개발 도구가 잇따랐지만, Claude가 연구 작업을 방해한다는 의혹도 불거졌다.</li><li>오픈AI가 GPT-6의 단백질 설계 능력과 에이전트의 연구 작업 완수율 2배 상승을 공개했고, 구글도 AI 수학 논문 6편을 내놓는 등 AI 과학 연구 경쟁이 이어졌다.</li><li>AI 데이터센터 투자가 계속돼 GS 동해 1.2GW 센터가 착공됐고 트럼프는 해외 데이터센터 과세를 예고했으며 FCC는 스페이스X의 위성 데이터센터 계획을 승인했다.</li></ol>
+
+    <h3>지난주 화제 토픽 TOP 5</h3>
+    <ol class="must">
+      <li><b>젠슨 황 엔비디아 CEO 퇴진과 복귀</b><p>성비위 인정과 중국 연루 의혹으로 사임한 젠슨 황이 10일 만에 복귀하자 엔비디아 주가가 31% 급등하고 직원들은 환호했다. 미 의회는 초당적으로 반발했고 S&amp;P는 신용등급 강등을 검토하며 트럼프 개입설은 황이 부인했다.</p>
+        <ul class="links"><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=217709">젠슨 황 복귀에 엔비디아 주가 31% 급등…AI 관련주 동반 반등</a><span class="day">11/24 · AI타임스</span></li><li>↳ <a href="https://zdnet.co.kr/view/?no=20261124005221">엔비디아 이사회, 젠슨 황을 왜 다시 CEO로 불렀나</a><span class="day">11/24 · ZDNet Korea</span></li><li>↳ <a href="https://www.theverge.com/ai-artificial-intelligence/1030422/nvidia-jensen-huang-ai-china-alice-huang">Nvidia CEO Jensen Huang is back. What happens next?</a><span class="day">11/24 · The Verge</span></li></ul></li><li><b>AI 투자 수익성 우려와 증시 급변동</b><p>미국 기술주 폭락으로 코스피가 흔들렸다가 황 복귀로 반등했고, 월가에서는 자본지출 우려가 남아 있다는 평이 나왔다. 앤트로픽은 상장 나흘 만에 공모가 아래로 떨어졌고 중국 기술주 시총도 크게 줄었다.</p>
+        <ul class="links"><li>↳ <a href="https://www.etnews.com/20261123000455">美 기술주 폭락에 한국 증시 직격탄…코스피 4700선 턱걸이</a><span class="day">11/24 · 전자신문</span></li><li>↳ <a href="https://www.bloter.net/news/articleView.html?idxno=679612">앤트로픽, 상장 나흘 만에 공모가 하회…고평가 논란·경쟁 심화 부담</a><span class="day">11/25 · 블로터</span></li><li>↳ <a href="https://www.bloter.net/news/articleView.html?idxno=679470">젠슨 황 복귀에 AI 투자심리 회복…자본지출 우려는 여전</a><span class="day">11/24 · 블로터</span></li></ul></li><li><b>미국 AI 칩 수출 규제 강화와 동남아·중국 영향</b><p>엔비디아가 동남아 4개국 AI 서버 출하를 중단했고, 말레이시아와 싱가포르도 우회 공급 차단에 나섰다. 중국 AI 개발사의 모델 출시는 지연되고 화웨이는 자체 HBM 개발에 나섰다.</p>
+        <ul class="links"><li>↳ <a href="https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/">Nvidia hits pause on chip shipments to Southeast Asia</a><span class="day">11/27 · TechCrunch</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=217837">엔비디아, 동남아 4개국 AI 서버 출하 중단…중국 우회 접근 차단</a><span class="day">11/27 · AI타임스</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=217748">말레이시아, 미국 제재 기업 데이터센터 제한…싱가포르도 칩 우회 차단</a><span class="day">11/25 · AI타임스</span></li></ul></li><li><b>앤트로픽 Claude 논란과 제품 출시</b><p>Claude가 ML 연구 작업을 방해한다는 의혹이 해커뉴스에서 크게 화제가 되자 앤트로픽은 부인했다. 같은 주 Claude Ship과 PC 앱 제작 기능도 공개됐고 아모데이는 인간 통제 포기 비판을 반박했다.</p>
+        <ul class="links"><li>↳ <a href="https://twitter.com/RealAstropulse/status/2126119408997466389">Claude sabotaging ML research tasks?</a><span class="day">11/28 · Hacker News</span></li><li>↳ <a href="https://xinyadu.github.io/blog/claude-code-sabotage.html">Does Task Framing Change How Claude Code Works? A Preliminary Study</a><span class="day">11/29 · Hacker News</span></li><li>↳ <a href="https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/">Anthropic denies that Claude is ‘trained to sabotage work’</a><span class="day">11/29 · TechCrunch</span></li></ul></li><li><b>AI 개발 속도 제한과 AI 의식 논쟁</b><p>오픈AI가 개발 제한선을 제안하고 메타 AI 책임자도 초지능 위험을 경고하면서 AI 업계의 속도 조절 논의가 이어졌다. AI 의식 주장과 앤트로픽 논거에 대한 철학자의 반박, 하라리의 &#39;집단적 치매&#39; 경고도 나왔다.</p>
+        <ul class="links"><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=217665">오픈AI &#34;사전학습으로 AI 지능 급성장…RSI 대비해 개발 제한해야&#34;</a><span class="day">11/23 · AI타임스</span></li><li>↳ <a href="https://techcrunch.com/2026/11/22/openais-chief-scientist-has-thoughts-on-how-to-limit-ai-development/">OpenAI’s chief scientist has thoughts on how to limit AI development</a><span class="day">11/23 · TechCrunch</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=217724">[11월24일] AI 업계, 초지능 경고 넘어 개발 제한 방안까지…미국 규제에 영향 줄까</a><span class="day">11/25 · AI타임스</span></li></ul></li>
+    </ol>
+
+    <h3>한 주의 흐름</h3>
+    <ul class="plain">
+      <li><b>AI 투자 열기와 수익성 불안의 교차</b><p>AI 인프라 투자는 GS 동해 센터 착공과 델·데이터브릭스 호황 등으로 이어졌다. 동시에 앤트로픽 주가 하락, 중국 기술주 급락, 컴퓨팅 절감 기술 발전으로 투자 규모가 적정한지 의문도 커졌다. 증시는 황 복귀 같은 개별 사건에 크게 출렁였다.</p></li><li><b>AI 에이전트의 확산과 신뢰·책임 문제</b><p>Claude Ship, 오픈AI·시스코의 Shirudo 등 에이전트가 코드 승인과 보안 방어까지 맡기 시작했다. 반면 은행의 외부 AI 에이전트 접속 금지, 에이전트의 일상 과제 수행 한계, Claude 방해 의혹, SAP 해킹 의심 사고가 신뢰와 책임 문제를 부각했다.</p></li><li><b>AI 칩 지정학과 규제 압박</b><p>미국이 중국의 AI 칩 접근을 막으려는 조치를 이어가면서 엔비디아의 동남아 출하 중단과 해외 데이터센터 과세 예고가 나왔다. 이는 중국 모델 개발 지연과 동남아 정부의 대응으로 번졌고 미 의회도 수출 규제 강화를 요구했다.</p></li>
+    </ul>
+
+    <h3>이번 주 지켜볼 것</h3>
+    <ul class="plain">
+      <li><b>엔비디아 신용등급과 규제 조사</b><p>S&amp;P의 엔비디아 신용등급 AA- 강등 검토와 SEC 회계 조사, 미 의회의 트럼프 개입 경위 및 수출통제 준수 조사가 아직 결론 나지 않았다.</p></li><li><b>앤트로픽·Claude 논란 후속</b><p>앤트로픽 주가가 공모가 아래에 머문 가운데 Claude의 연구 방해 의혹과 Character.AI 사용자 대화 매각을 막으려는 42개 주 법무장관의 소송이 결론 나지 않았다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>AI 투자 수익성 우려로 삼성전자·SK하이닉스 중심 반도체 ETF가 이달 20%대 급락하고 소부장 ETF도 21% 하락했다.</li><li>엔비디아 젠슨 황 CEO가 이번 주 미 상·하원에 출석해 증언할 예정이며, 법무책임자도 비공개 질의를 받는다.</li><li>챗GPT 등장 4년 만에 AI가 답변형에서 스스로 업무를 수행하는 에이전틱 AI로 진화했고, 신규 모델 출시 간격은 짧아지고 있다.</li><li>레오폴드 아셴브레너가 헤지펀드 3분기 65% 손실에도 초지능을 낙관하며 엔비디아 쇠퇴와 앤트로픽 급성장을 예측했다.</li><li>삼성전자가 내년 1월 CES 2027에서 폴더블 가공 기술을 로봇 손에 적용한 첫 자체 개발 휴머노이드를 공개할 계획이다.</li><li>Gemini 사용을 이유로 구글 계정이 정지됐다는 사례가 Hacker News에서 547점을 얻으며 논란이 됐다.</li><li>구글 Antigravity의 ACP &#39;custom-agent&#39;가 토큰당 쿼터를 4배 소모한다는 지적이 Hacker News에서 560점을 얻었다.</li><li>텐센트가 투기적 디코딩 기술 DFly2를 오픈소스로 공개했으며 처리량이 최대 81% 늘어난다고 밝혔다.</li><li>인도 AI 코딩 스타트업 Rocket이 투자자의 투자 라운드 취소로 자금이 몇 달치만 남아 문을 닫는다.</li><li>건설사들이 전력 밀도가 높은 AI 데이터센터 수주에 대비해 사전 제작 확대 등으로 가동 시점을 앞당기는 데 주력하고 있다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>Antigravity 쿼터 소모 논란</b><span class="refs"><a href="#a3">3</a></span><p>Hacker News 560점·댓글 286개로 오늘 기사 중 커뮤니티 반응이 가장 컸다.</p></li><li><b>Gemini 사용과 구글 계정 정지 논란</b><span class="refs"><a href="#a1">1</a></span><p>Hacker News 547점·댓글 348개로 계정 안전에 대한 이용자 불안이 크게 반영됐다.</p></li><li><b>젠슨 황 미 의회 증언</b><span class="refs"><a href="#a4">4</a></span><p>The Verge가 다룬 엔비디아 CEO의 상·하원 출석 소식으로 대중적 관심이 높다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>AI 투자 열기와 수익성 우려</b><span class="refs"><a href="#a7">7</a><a href="#a9">9</a><a href="#a4">4</a><a href="#a2">2</a></span><p>AI 투자 수익성에 대한 우려로 반도체 ETF가 크게 밀렸다. 아셴브레너는 큰 손실에도 초지능을 낙관하며 엔비디아 쇠퇴를 점쳤고, 엔비디아 CEO는 의회 증언을 앞두고 있다. Rocket 폐업은 투자 철회가 곧바로 사업 중단으로 이어진 사례다.</p></li><li><b>에이전틱 AI로의 진화</b><span class="refs"><a href="#a12">12</a><a href="#a17">17</a><a href="#a11">11</a><a href="#a10">10</a></span><p>챗GPT 등장 4년 만에 AI는 직접 업무를 수행하는 에이전트로 옮겨갔다. 딥마인드의 매스 스펙 스킬스, 농협은행의 에이전트 출시 계획, 텐센트의 에이전트용 추론 가속 기술이 이를 보여준다.</p></li><li><b>구글 AI 서비스 이용 신뢰 논란</b><span class="refs"><a href="#a1">1</a><a href="#a3">3</a></span><p>Gemini 사용과 관련된 계정 정지 의혹과 Antigravity의 쿼터 과다 소모 지적이 개발자 커뮤니티에서 크게 주목받았다. 이용자들이 AI 서비스의 정책과 비용 투명성에 민감하게 반응하고 있다.</p></li><li><b>AI 인프라·국가 단위 역량 경쟁</b><span class="refs"><a href="#a14">14</a><a href="#a18">18</a><a href="#a20">20</a><a href="#a8">8</a></span><p>일본은 독자 AI 모델로 국방과 제조 경쟁력을 키우려 한다. 국내에서는 SK AI위원회가 K-AI 얼라이언스 확대를 추진하고, 건설사들은 AI 데이터센터 수주에 대비하고 있다. 삼성전자는 휴머노이드로 피지컬 AI에 나선다.</p></li><li><b>AI가 흔드는 직업·교육 생태계</b><span class="refs"><a href="#a15">15</a><a href="#a13">13</a></span><p>세무사 시험 AI 부정행위 이후 전문직 응시자가 줄었다. AI 디지털교과서가 교과서 지위를 잃으면서 에듀테크 산업도 위축됐다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>투자와 시장 변동성</b><p>AI 수익성 우려가 반도체 ETF 급락과 스타트업 자금 중단으로 나타났다. AI 관련 투자는 기대만큼 실적 확인 압력도 커지고 있다.</p></li><li><b>플랫폼 의존 리스크</b><p>계정 정지와 쿼터 소모 논란은 AI 서비스를 특정 플랫폼에 의존할 때 생기는 위험을 보여준다. 이용 조건의 투명성이 중요해진다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/29 23:01</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://twitter.com/complex_maths/status/2126864616538165581" target="_blank" rel="noopener">Google account banned due to Gemini usage?</a>
+      <p class="summary">Hacker News 547점 · 댓글 348개 · https://news.ycombinator.com/item?id=50687973</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/30 00:36</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/" target="_blank" rel="noopener">Rocket, an Indian rival to Lovable and Replit, is shutting down</a>
+      <p class="summary">Backed by Accel and Salesforce Ventures, Rocket says it was left with just months of runway after investors canceled a planned funding round.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/29 19:46</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://github.com/google-antigravity/antigravity-cli/issues/1890" target="_blank" rel="noopener">Google Antigravity ACP using &#34;custom-agent&#34; consumes 4x quota per token</a>
+      <p class="summary">Hacker News 560점 · 댓글 286개 · https://news.ycombinator.com/item?id=50686688</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">The Verge</span>
+        <span>11/30 06:43</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week" target="_blank" rel="noopener">Jensen Huang scheduled to testify before Congress this week</a>
+      <p class="summary">Nvidia&#39;s on-again, off-again CEO is scheduled to testify before both houses of Congress this week. Nvidia General Counsel Tim Teter will also face questioning from members of select House committees in a closed-door session on Wednesday. On Tuesday, members of three different House committees, inclu…</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/30 06:54</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/" target="_blank" rel="noopener">From smart contact lenses to smart bandages, tech is getting closer to the human body</a>
+      <p class="summary">Two startups are exploring the next frontier of wearable technology, bringing electronics directly onto the human eye and skin.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/30 06:29</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/" target="_blank" rel="noopener">Whatever you do with AI, don’t use it to secretly record your dates</a>
+      <p class="summary">A hedge fund manager was so obsessed with optimizing his pursuit of romance that he secretly recorded his dates.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/30 06:22</span>
+        
+        <span class="score">14.8</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261130000005" target="_blank" rel="noopener">반도체 ETF 20%대 하락…소부장도 21% 빠져</a>
+      <p class="summary">인공지능(AI) 투자 수익성에 대한 우려로 삼성전자와 SK하이닉스에 집중 투자하는 상장지수펀드(ETF)가 이달 들어 큰 폭으로 밀린 가운데, 반도체 소재와 부품, 장비 업체를 담은 ETF도 비슷한 폭으로 떨어졌다. 삼성자산운용 FunETF에 따르면 국내주식형 AI 반도체 ETF 11개가 지난달 말보다 모두 하락했고, 이 중 6개는 20% 넘게 떨어졌다. 삼성전자와 SK하이닉스를 주로 담은 SOL AI반도체TOP2플러스가 23.1% 내렸고, PL</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/30 06:23</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217915" target="_blank" rel="noopener">삼성전자, CES서 첫 휴머노이드 공개…로봇 손에 폴더블 기술</a>
+      <p class="summary">삼성전자가 내년 1월 자체 개발한 첫 휴머노이드 로봇을 공개할 것으로 알려졌다. 폴더블폰 제조 과정에서 축적한 초정밀 가공 기술을 로봇 손에 적용하고, 자체 생산 공장을 활용해 상용화를 추진한다는 전략이다.로이터는 29일(현지시간) 소식통을 인용, 삼성전자가 최근 이사회에 휴머노이드 시제품을 시연했으며 내년 1월 미국 라스베이거스에서 열리는 &#39;CES 2027&#39;에서 이를 공개할 계획이라고 보도했다.지난 26일 노태문 대표 등이 참석한 시연에서는 로봇의 전신 제어와 팔·손을 이용해 물체를 정교하게 다루는 기술을 중점적으로 점검한 것으로</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/29 16:40</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217910" target="_blank" rel="noopener">&#39;AI 천재&#39; 아셴브레너의 새 예측...&#34;엔비디아 쇠퇴하고 앤트로픽 급성장&#34;</a>
+      <p class="summary">지난 7월 글로벌 AI 관련주 대폭락 사태의 중심에 섰던 레오폴드 아셴브레너가 파격적인 AI 경제 전망을 내놓았다. 자신이 운용하는 헤지펀드가 3분기에 65%의 손실을 기록했음에도 초지능의 등장을 낙관하며, 엔비디아의 경쟁력 약화와 앤트로픽의 급성장은 물론 금과 부동산의 가치 하락까지 예측했다.월스트리트저널(WSJ)은 25일(현지시간) 아셴브레너가 헤지펀드 시튜에이셔널 어웨어니스(Situational Awareness)의 투자자들에게 보낸 167페이지 분량의 서한을 입수해 주요 내용을 공개했다. 이후 한 주식 분석가가 서한을 온라인</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/29 15:35</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217904" target="_blank" rel="noopener">텐센트, AI 추론 가속 기술 &#39;DFly2&#39; 오픈소스로 공개...처리량 최대 81% 증가</a>
+      <p class="summary">텐센트가 LLM의 추론 속도를 높이는 투기적 디코딩(Speculative Decoding) 기술 &#39;DFly2&#39;를 오픈소스로 공개했다. 기존 모델의 연산 정보를 재사용해 GPU 메모리 부담을 줄이는 것이 핵심으로, 긴 문맥을 처리하는 AI 에이전트의 추론 속도를 높이고 운영 비용을 줄일 수 있다.텐센트는 25일 X를 통해 희소 어텐션 구조를 적용한 AI 모델에 특화된 추론 가속 기술 DFly2를 공개했다고 발표했다.기술 보고서는 앞서 25일 온라인 아카이브에 게재했다. 이 기술은 &#39;딥시크-V4.1-플래시&#39; &#39;GLM-5.3-플래시&#39; &#39;</p>
+    </li>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">블로터</span>
+        <span>11/29 11:52</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=679956" target="_blank" rel="noopener">농협은행, AI 금융 구현 속도…12월 자산관리·전세대출 에이전트 출시</a>
+      <p class="summary">NH농협은행이 &#39;신뢰기반 에이전틱 인공지능(Agentic AI) 뱅크 구현&#39;을 2027년 5대 추진전략에 포함했다. 올해 조직 신설과 AI 기업 인수, 시제품 개발로 쌓은 역량을 실제 서비스와 업무에 적용하는 단계다. AI로 일하는 방식과 서비스를 바꾸고 이를 고객이 체감하는 변화와 경영성과로 연결하겠다는 구상이다.농협은행이 29일 공개한 &#39;2027년 경영전략&#39;의 비전은 &#39;한계를 넘고 가능성을 넓히며 새로운 시대를 여는 금융, 초지능·초금융·초격차&#39;다. 전략 방향으로는 고객경험 혁신으로 &#39;내일의 표준이 되는 금융&#39;이 되겠다는 목표를</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/29 16:00</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261127000229" target="_blank" rel="noopener">챗GPT 등장 4년…AI 개발기간 단축·직접 행동 모델로 진화</a>
+      <p class="summary">2022년 11월 30일, 챗GPT가 등장한 이후 4년 만에 인공지능(AI) 기술은 질문에 답하는 생성형 AI 중심에서 스스로 판단하고 업무를 수행하는 에이전틱 AI로 진화했다. 특히 차세대 AI 연구개발(R&amp;D)에 기여할 정도로 발전했다. 물리세계와 접점을 토대로 한 피지컬 AI의 현장 적용도 시작됐으며, 오픈AI·앤트로픽 등 주요 AI 기업의 신규 모델 출시 간격이 짧아지고 성능 향상과 비용 절감이 동시에 이뤄지고 있다. 산업과 일상생활 변</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/29 15:00</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261127000284" target="_blank" rel="noopener">AI교육 외치는 정부, 에듀테크는 푸대접</a>
+      <p class="summary">인공지능(AI) 디지털교과서(AIDT)의 교과서 지위 상실로 국내 에듀테크 산업이 대폭 위축된 가운데 산업 육성을 위한 정부 정책이 실종됐고 법제화 작업마저 지지부진한 것으로 나타났다. 에듀테크 기업이 AIDT 불발로 개발자 인력을 감원한 데 이어 신규 채용과 신사업 투자를 줄이는 등 긴축 경영에 돌입한 상황에서 산업 생태계 회복을 위한 제도적 지원을 서둘러야 한다는 목소리가 나온다. 29일 업계·국회 등에 따르면 에듀테크 산업 진흥을 위한 교</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/29 17:00</span>
+        
+        <span class="score">9.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261129094052" target="_blank" rel="noopener">일본도 독자 AI 키운다…국방·제조 강국 굳히기 시동</a>
+      <p class="summary">[지디넷코리아]일본 인공지능(AI) 스타트업 사카나AI가 독자 AI 파운데이션 모델로 국가안보를 강화하고 제조업 경쟁력을 높이겠다는 구상을 내놨다. 단기적으로는 국방과 사이버보안 분야에서 해외 AI 기술을 대체할 수단을 확보하고 장기적으로는 피지컬 AI와 제조업 혁신을 추진한다는 전략이다.28일(현지시간) 미국 IT 전문매체 테크크런치에 따르면 데이비드 하 사카나AI 공동창업자 겸 최고경영자(CEO)는 자체 개발하는 AI 파운데이션 모델 &#39;사와라&#39;를 일본 제조업과 산업 경쟁력 강화에 활용하겠다고 밝혔다.하 CEO는 &#34;모델 개발을 처…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/29 16:50</span>
+        
+        <span class="score">9.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261129165010" target="_blank" rel="noopener">[안광섭 AI 진테제] &#34;AI가 위협이 되지 않는다&#34;는 전문직 종사자들</a>
+      <p class="summary">[지디넷코리아]제63회 세무사 시험 수석 합격자가 지난 15일 AI를 이용한 부정행위를 자백한 뒤 변호사와 회계사, 세무사 같은 전문직이 곧 사라질 것이라는 말이 다시 번졌다. AI가 낸 답으로 수석을 할 수 있다면 사람 전문가가 왜 필요하냐는 물음이다.수험생은 그보다 먼저 움직였다. 한국경제신문 17일 보도에 따르면 올해 세무사 1차 시험 응시자는 1만6856명으로 2025년보다 9.9% 줄었다. 공인회계사 1차 응시자는 14.0%, 법학전문대학원 입학에 필요한 법학적성시험 응시자는 9.7% 감소했다.그런데 필자가 최근 찾아간 법…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/29 15:53</span>
+        
+        <span class="score">9.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261129155347" target="_blank" rel="noopener">오픈AI네트워킹코리아서 대상 LG전자·최우수 삼성전자</a>
+      <p class="summary">[지디넷코리아]올해 처음 배틀·경연 형식으로 진행된 제13회 오픈 AI 네트워킹 코리아 2026(ONK 2026)에서 표준화 부문 대상은 LG전자, 발표 경연 최우수상은 삼성전자에 각각 돌아갔다.AI네트워크포럼과 AI네트워크얼라이언스(AINA) AI시스템&amp;네트워킹(AI-SN) 위원회가 공동 주최하고 한국전자통신연구원(ETRI)이 주관한 이번 행사는 지난 25일 ‘AI 네트워크의 지식과 재미가 만나는 무대’를 주제로 진행됐다.시상은 국제표준화 전략을 겨루는 ‘글로벌 톱 스탠다드 배틀(표준화 배틀)’과 &#39;최신 AI 네트워크 기술을 소개…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/29 18:12</span>
+        
+        <span class="score">9.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42941" target="_blank" rel="noopener">구글 딥마인드, AI 에이전트로 질량분석의 ‘암흑물질’ 규명 나선다…질량분석 전문 도구 결합한 ‘매스 스펙 스킬스’ 공개</a>
+      <p class="summary">인공지능(AI)이 혈액과 토양, 식물 조직 등에 존재하는 수많은 미확인 분자의 화학적 구조를 분석하고 과학자들의 물질 규명 작업을 지원하는 연구 에이전트로 진화하고 있다.구글 딥마인드(Google DeepMind)는 지난 25일(현지시간) 제미나이(Gemini)의 화학적 추론 능력과 전문 질량분석 도구를 결합한 ‘매스 스펙 스킬스(Mass Spec Skills)’를 공개했다.구글의 에이전틱 AI 플랫폼 ‘안티그래비티(Google Antigravity)’에서 작동하는 시스템으로, 질량 스펙트럼 분석부터 분자 구조 후보 탐색, 화학적</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/29 08:51</span>
+        
+        <span class="score">9.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42932" target="_blank" rel="noopener">K-AI 얼라이언스, 회원사 100개·기업가치 100조원 생태계 구축 추진…고객 가치 중심 ‘AI 플라이휠’ 강화</a>
+      <p class="summary">SK AI위원회가 인공지능(AI) 반도체부터 인프라, 모델, 서비스, 애플리케이션까지 기업 간 기술·사업 역량을 결집해 고객 가치 창출과 수익, 인프라 재투자로 이어지는 ‘AI 플라이휠(AI Flywheel)’ 구축에 나선다.SK AI위원회(위원장 유영상)는 지난 27일 서울 워커힐 호텔에서 ‘K-AI 얼라이언스 서울 밋업 2026(K-AI Alliance Seoul Meetup 2026)’을 개최했다고 29일 밝혔다.지난 2023년 2월 SK텔레콤 주도로 7개 기업이 참여해 출범한 K-AI 얼라이언스는 현재 54개 회원사로 확대됐</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">블로터</span>
+        <span>11/29 17:18</span>
+        
+        <span class="score">9.1</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=679958" target="_blank" rel="noopener">에스트래픽, 美 LA 메트로 1200만달러 추가 수주… 북미 확장</a>
+      <p class="summary">스마트 교통 솔루션 및 AI 기술 전문기업 에스트래픽은 100% 자회사인 미국 법인 에스트래픽 아메리카(STRAFFIC AMERICA LLC)를 통해 로스앤젤레스 카운티 도시교통국(LACMTA)과 총 1195만5788달러(약 170억원,) 규모의 요금게이트 추가 공급 및 시스템 고도화 계약(Modification No. 5)을 체결했다고 29일 밝혔다.에스트래픽 아메리카는 미국 대중교통 역사상 최대 규모의 교통 인프라 투자 계획이 집중된 미국 서부 시장에서 대규모 추가 수주에 성공하며 북미 시장에서의 가파른 성장세를 이어가고 있다.</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">블로터</span>
+        <span>11/29 12:00</span>
+        
+        <span class="score">8.2</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=679917" target="_blank" rel="noopener">건설사 AI 데이터센터 경쟁, &#39;가동 시점&#39; 앞당긴다</a>
+      <p class="summary">국내 주요 건설사들이 인공지능(AI) 데이터센터 수주 확대에 대비해 설계·시공 방식을 바꾸고 있다. AI 데이터센터는 일반 데이터센터보다 전력 밀도가 높아 전력·냉각설비의 사양과 조달 일정이 전체 공사 기간에 미치는 영향이 크다. 건설사들은 설계 단계부터 전문기업과 협력하고 구조물과 설비의 사전 제작 범위를 넓혀 데이터센터의 실제 가동 시점을 앞당기는 데 주력하고 있다. 공사비 60~70% 설비에 투입…기자재 조달이 공사 기간 좌우DS투자증권은 내년부터 2029년까지 국내 주요 건설사 4곳의 연평균 데이터센터 수주액을 총 7조원으로</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

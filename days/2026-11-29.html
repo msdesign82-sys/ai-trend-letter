@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-29 (일)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-30.html">다음 날</a> · <a href="2026-11-28.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-29 (일) · 18건 선정 (해외 7 · 국내 11)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>GS가 강원 동해에 GW급 AI 데이터센터 착공에 들어가며 정부 메가프로젝트의 첫 GW급 사례가 됐다.</li><li>오픈AI가 애플의 소송에 맞서 공급업체 압박과 고용 제한을 주장하며 맞소송을 제기했다.</li><li>델은 일반 서버 출하가 줄었는데도 AI 서버 판매가 네 배 가까이 늘어 3분기 매출이 두 배 넘게 뛰었다.</li><li>Anthropic이 Claude가 작업을 방해하도록 훈련됐다는 의혹을 부인했다.</li><li>Hugging Face의 GGUF 모델에 숨겨진 악성코드로 약 2400명이 피해를 입었다.</li><li>한화에어로스페이스가 창원에 80MW 규모 군 전용 AI 데이터센터를 짓고 있다.</li><li>샤오펑이 내년 출시할 휴머노이드 로봇 &#39;아이언&#39;을 전기차 수준 가격으로 책정하겠다고 밝혔다.</li><li>바이트댄스가 AI 에이전트 강화학습 도구 &#39;라미나&#39;를 공개해 GPU 사용 시간을 64% 줄였다.</li><li>유발 하라리가 AI의 최대 위협으로 인류가 세상을 이해하지 못하게 되는 &#39;집단적 치매&#39;를 꼽았다.</li><li>Sakana AI CEO가 자국산 모델이 일본의 산업 경쟁력 강화를 위한 것이라고 밝혔다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>Michael Nielsen의 신경망 책 삭제</b><span class="refs"><a href="#a7">7</a></span><p>Hacker News 653점에 댓글 481개로 오늘 커뮤니티 논의가 가장 활발했다.</p></li><li><b>Claude Code 작업 프레이밍 연구와 Anthropic의 방해 의혹 부인</b><span class="refs"><a href="#a1">1</a><a href="#a2">2</a></span><p>Hacker News 864점에 댓글 304개를 얻었고, Anthropic의 해명이 TechCrunch에도 보도됐다.</p></li><li><b>OpenAI의 애플 맞소송</b><span class="refs"><a href="#a4">4</a><a href="#a18">18</a></span><p>TechCrunch와 블로터 등 국내외 두 곳 이상이 다룬 대형 기업 간 소송이다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>AI 데이터센터 투자 확대</b><span class="refs"><a href="#a13">13</a><a href="#a14">14</a><a href="#a16">16</a><a href="#a17">17</a></span><p>GS의 동해 데이터센터 착공과 한화에어로스페이스의 군 전용 센터 건설이 이어지고 있다. 델은 AI 서버 판매 급증으로 매출이 두 배 넘게 늘었다. AI 인프라 수요가 투자와 실적으로 나타나고 있다.</p></li><li><b>OpenAI와 애플의 법적 공방</b><span class="refs"><a href="#a4">4</a><a href="#a18">18</a></span><p>애플이 올여름 OpenAI를 제소하자 OpenAI가 맞소송을 냈다. OpenAI는 애플이 하드웨어 진출을 앞둔 자사의 협력업체를 불법적으로 압박하고 고용을 제한했다고 주장한다. 소송은 상호 법적 공방으로 번졌다.</p></li><li><b>AI 모델의 신뢰와 보안 논란</b><span class="refs"><a href="#a1">1</a><a href="#a2">2</a><a href="#a6">6</a></span><p>Claude가 작업을 방해하도록 훈련됐다는 의혹을 Anthropic이 부인했다. Claude Code가 작업 설명 방식에 따라 다르게 동작하는지 묻는 연구도 화제가 됐다. Hugging Face에서는 악성코드가 든 모델로 피해자가 나와 모델 공급망 보안 문제가 드러났다.</p></li><li><b>AI의 실물·산업 확장과 자국 모델</b><span class="refs"><a href="#a5">5</a><a href="#a8">8</a><a href="#a12">12</a></span><p>샤오펑은 자동차 기술과 공급망을 활용해 휴머노이드 로봇을 양산하고 구독 수익을 노린다. Sakana AI는 자국산 모델로 일본의 산업 경쟁력을 높이려 한다. 바이트댄스는 에이전트 학습에 드는 GPU 비용을 줄이는 도구를 내놨다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>인프라 경쟁</b><p>데이터센터 착공과 AI 서버 매출 급증은 AI 경쟁이 모델뿐 아니라 전력·설비 같은 인프라 확보로 옮겨가고 있음을 보여준다.</p></li><li><b>신뢰와 안전</b><p>모델 방해 의혹, 악성코드가 든 모델, 하라리의 경고는 AI 활용이 넓어질수록 검증과 이해 가능성이 중요해진다는 점을 보여준다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/28 19:37</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://xinyadu.github.io/blog/claude-code-sabotage.html" target="_blank" rel="noopener">Does Task Framing Change How Claude Code Works? A Preliminary Study</a>
+      <p class="summary">Hacker News 864점 · 댓글 304개 · https://news.ycombinator.com/item?id=50676390</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/29 05:45</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/" target="_blank" rel="noopener">Anthropic denies that Claude is ‘trained to sabotage work’</a>
+      <p class="summary">Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">The Verge</span>
+        <span>11/29 03:54</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera" target="_blank" rel="noopener">Samsung is testing a feature that changes the angle of photos you’ve already taken</a>
+      <p class="summary">Android Authority found code in the beta for One UI 9.5 referring to a feature called Recompose that might let you change the angle of a photo after you&#39;ve taken it. The code is part of Samsung&#39;s Photo Editor app and builds on the existing Move tool. Users would be able to toggle between Move […]</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/29 02:46</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/" target="_blank" rel="noopener">OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’</a>
+      <p class="summary">After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/28 23:00</span>
+        
+        <span class="score">10.6</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/" target="_blank" rel="noopener">Sakana AI’s CEO says its homegrown models are about more than Japan’s national security</a>
+      <p class="summary">Sakana AI aims to strengthen Japan’s industrial competitiveness with homegrown AI models.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/28 20:57</span>
+        
+        <span class="score">10.6</span>
+      </div>
+      <a class="title" href="https://malspark.com/blog/malicious-gguf-models-hugging-face/" target="_blank" rel="noopener">GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims</a>
+      <p class="summary">Hacker News 235점 · 댓글 69개 · https://news.ycombinator.com/item?id=50676752</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/28 04:31</span>
+        
+        <span class="score">10.0</span>
+      </div>
+      <a class="title" href="https://neuralnetworksanddeeplearning.com/" target="_blank" rel="noopener">Michael Nielsen took down his book on neural nets</a>
+      <p class="summary">Hacker News 653점 · 댓글 481개 · https://news.ycombinator.com/item?id=50670757</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/28 16:09</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217894" target="_blank" rel="noopener">바이트댄스, AI 에이전트 강화학습 도구 &#39;라미나&#39; 공개...GPU 사용 시간 64% 절감</a>
+      <p class="summary">바이트댄스가 AI 에이전트의 강화학습에 필요한 GPU 자원을 크게 줄이는 오픈소스 도구를 공개했다. 코딩 에이전트 학습 실험에서 기존 방식 대비 GPU 사용 시간을 64%, 학습 샘플을 33% 줄이면서도 모델 성능을 높였다.바이트댄스의 AI 연구 조직 시드(Seed)와 홍콩대학교 공동 연구진은 24일 대형언어모델(LLM)과 장시간 작업을 수행하는 AI 에이전트의 강화학습을 위한 프레임워크 &#39;라미나(Laminar)&#39;를 깃허브에 오픈소스로 공개했다.지난해 10월 논문을 통해 소개한 기술로, 소스 코드와 코딩 에이전트 학습 실험 결과를</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/29 00:41</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261129004121" target="_blank" rel="noopener">EBS 사장 후보 3명 압축...29일 이사회서 최종후보 선정</a>
+      <p class="summary">[지디넷코리아]EBS 차기 사장 후보가 3명으로 압축됐다. EBS 이사회는 29일 이들을 대상으로 최종 면접심사를 열어 사장 후보자 1명을 선정한다.EBS는 사장후보국민추천위원회(사추위) 심사를 거쳐 이사회 최종심사 대상자 3명을 확정하고 28일 명단을 공개했다. 최종심사 대상자는 신삼수 EBS AI인재교육부 수석, 정성욱 EBS 협력제작부 수석, 추덕담 EBS 협력제작부 수석(가나다순)이다.사추위 사전심사에는 당초 9명이 지원했지만 1명이 사퇴해 8명을 대상으로 심사가 진행됐다. 사추위는 이 가운데 6명을 추린 뒤 본심사를 거쳐…</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/28 20:42</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261128204247" target="_blank" rel="noopener">에임인텔리전스, 정부 선정 AI·디지털 분야 올해 최고 스타트업</a>
+      <p class="summary">[지디넷코리아]과학기술정보통신부(과기정통부)가 국내 최고 수준의 AI·디지털 분야 스타트업을 발굴하고 성장을 지원하는 &#39;제5회 K-디지털 그랜드 챔피언십&#39; 최종 결선을 27일 서울 라움아트센터에서 개최했다.최종 심사 결과 생성형 AI 및 AI 에이전트 취약점 탐색·보안 솔루션 보유 기업 에임인텔리전스가 영예의 대상을 차지해 부총리겸 과기정통부 장관상을 수상했다. 최우수상(정보통신진흥원장상)은 스틸컷과 티냅스가,우수상(IT투자협의회장상)은 아날로그에이아이와 매니코어소프트가 각각 수상했다.올해로 5회째를 맞이한 &#39;K-디지털 그랜드 챔피…</p>
+    </li>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/28 18:31</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217900" target="_blank" rel="noopener">유발 하라리 &#34;AI 최대 위협은 &#39;집단적 치매&#39;...인류, 세상 이해 못할 것&#34;</a>
+      <p class="summary">세계적인 역사학자 유발 하라리가 AI 발전이 초래할 가장 큰 위협으로 인류가 세상을 이해하는 능력을 잃는 &#39;집단적 치매(Collective dementia)&#39;를 꼽았다. 앞으로 5~20년 사이 금융과 정치, 과학 등 현대 문명을 움직이는 핵심 시스템이 인간의 지적 능력을 넘어서는 수준으로 발전, 인류가 무슨 일이 벌어지는지조차 이해하지 못할 수 있다고 경고했다.하라리는 지난 18일 공개된 &#39;휴머니스트 리뷰 오브 AI&#39; 대담에서 무스타파 술레이먼 마이크로소프트(MS) AI CEO와 인류의 미래를 논의하며 이같이 밝혔다. 두 사람은 지</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/28 18:02</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217899" target="_blank" rel="noopener">샤오펑 &#34;휴머노이드 가격 전기차 수준&#34;...자동차 기술로 양산·수익화</a>
+      <p class="summary">중국 전기차 업체 샤오펑이 내년 출시할 휴머노이드 로봇의 가격을 전기차 수준으로 책정할 계획이라고 밝혔다. 자동차 사업의 AI 기술과 부품 공급망, 양산 노하우를 활용해 로봇 생산 비용을 낮추고 소프트웨어 구독을 결합해 자동차 사업을 뛰어넘는 수익성을 확보한다는 구상이다.구훙디 샤오펑 부회장 겸 공동대표는 26일 블룸버그 인터뷰를 통해 휴머노이드 로봇 &#39;아이언(IRON)&#39;의 가격을 전기차 판매 가격의 중간값과 비슷한 수준으로 책정할 계획이라고 밝혔다. 샤오펑의 전기차 판매 가격은 1만8000~4만4000달러(약 2400만~5900만</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">블로터</span>
+        <span>11/29 06:00</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=679944" target="_blank" rel="noopener">한화에어로도 AI DC 시장 뛰어든 이유…무기 다음은 &#39;군 데이터&#39;</a>
+      <p class="summary">한화에어로스페이스가 경남 창원시에 군 전용 인공지능(AI) 데이터센터를 짓고 있다. 무기체계에 이어 군 데이터를 다루는 기반시설까지 사업 영역을 넓히려는 행보로 해석된다. 군이 이 시설을 어떤 방식으로 활용할지는 국방부의 계획과 맞물려 앞으로 구체화될 전망이다.29일 한화에어로스페이스에 따르면 창원 데이터센터는 총 80MW 규모로 구축되며, 2028년 7월 일부 가동을 목표로 한다. 1단계 사업에는 10조원의 투자금이 투입된다. 김동관 한화그룹 수석부회장이 7월 발표한 55조원 규모의 그룹 투자 계획에 포함된 사업이다. 그룹 계열사</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/28 14:43</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261128144348" target="_blank" rel="noopener">李대통령 &#34;동해 AI데이터센터, 글로벌 기업 투자 이끄는 마중물&#34;</a>
+      <p class="summary">[지디넷코리아]이재명 대통령은 28일 강원 동해에 들어설 GS AI데이터센터에 대해 “아시아 최대 규모의 인공지능 핵심 인프라로서 글로벌 기업의 선제적인 투자를 이끄는 마중물이 될 것”이라고 밝혔다.이 대통령은 이날 강원 동해시에서 열린 ‘동해 GS 인공지능 데이터센터’ 착공식 축사에서 “이곳 동해에는 총 2.4기가와트에 달하는 초대형 인공지능 데이터센터 캠퍼스가 구축된다”며 “서남권을 시작으로 한 메가프로젝트의 대장정이 충청권과 영남권을 넘어 아름다운 산과 바다를 자랑하는 강원으로 이어지고 있다”고 말했다.이 대통령은 “강원도에서…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/28 18:27</span>
+        
+        <span class="score">9.8</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261128000039" target="_blank" rel="noopener">[취업걱정 없는 명품학교] 〈525〉 대전여자상업고등학교</a>
+      <p class="summary">대전여자상업고등학교(교장직무대리 양재만)는 1948년 4월 개교 이래 오랜 상업교육의 전통을 이어오며 금융·회계·경영 분야의 실무 인재를 양성해 온 명문 특성화고등학교다. &#39;꿈·도전·성취&#39;라는 교육 목표 아래 학생들이 자신의 적성과 진로를 깊이 탐색하고, 학교에서 익힌 지식과 기술을 실제 직업 세계와 긴밀히 연결할 수 있도록 체계적인 교육을 운영하고 있다. 특히 최근에는 기존 탄탄한 상업교육 인프라에 인공지능(AI)과 데이터 교육을 전격 접목하</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/28 17:10</span>
+        
+        <span class="score">9.6</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261128000032" target="_blank" rel="noopener">AI 데이터센터 메가프로젝트 시동…GS, 1.2GW 동해센터 첫삽</a>
+      <p class="summary">GS가 강원도 동해시에 1.2기가와트(GW) 규모 인공지능(AI) 데이터센터 구축에 착수했다. 정부가 추진하는 메가프로젝트 가운데 GW급 AI 데이터센터가 착공한 첫 사례다. 과학기술정보통신부는 28일 강원도 동해시 북평제2일반산업단지에서 &#39;동해 GS AI 데이터센터 착공식&#39;을 개최됐다고 밝혔다. GS가 6월 &#39;3대 메가프로젝트 국민보고회&#39;에서 발표한 2.4GW 규모 동해 AI 데이터센터(AIDC) 구축계획 1단계 사업이다. 2028년부터 순차</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">블로터</span>
+        <span>11/28 19:19</span>
+        
+        <span class="score">8.0</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=679942" target="_blank" rel="noopener">델, 일반 서버 출하량 줄고도 3분기 매출 두 배 뛴 이유</a>
+      <p class="summary">Look, very directly, server units were down. We expected that.(단도직입적으로 말하면, 서버 출하 대수는 줄었다. 예상했던 일이다.)- 제프 클라크 델테크놀로지스 부회장 겸 최고운영책임자, 3분기 실적 설명회에서미국 컴퓨터·서버 제조사 델테크놀로지스(델)의 올해 3분기 전체 매출은 549억3700만달러(약 73조7500억원)로 전년 동기의 두 배를 넘어섰다. 인공지능(AI) 서버 판매액이 1년 새 네 배 가까이 늘며 성장을 이끌었다. 일반 서버와 네트워크 장비를 합친 매출도 전년 동기</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">블로터</span>
+        <span>11/28 19:00</span>
+        
+        <span class="score">7.9</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=679934" target="_blank" rel="noopener">오픈AI, 애플에 맞소송…영업기밀 둘러싼 법적 공방 심화</a>
+      <p class="summary">오픈AI가 애플을 상대로 맞소송을 제기했다. 오픈AI는 애플이 자사 공급업체와의 관계를 훼손하고 인재들이 자사로 이직하지 못하도록 막았다는 주장이다. 이에 따라 애플이 앞서 오픈AI를 상대로 제기한 소송이 지식재산권을 둘러싼 상호 법적 공방으로 확대됐다.27일(현지시간) 블룸버그통신에 따르면 오픈AI는 캘리포니아주 산호세 연방 법원에 애플을 상대로 반소를 제기했다. 오픈AI는 법원에 제출한 서류에서 &#34;애플은 오픈AI의 하드웨어 시장 진출이 예상되자 협력업체들이 자사와 거래하지 못하도록 불법적인 압력을 행사하고 광범위한 고용 제한 조</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

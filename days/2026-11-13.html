@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-13 (금)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-14.html">다음 날</a> · <a href="2026-11-12.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-13 (금) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>젠슨 황 엔비디아 CEO가 사임해 리더십 전환기에 들어서면서 오픈소스 AI 지원과 규제 방향에 대한 의문이 커졌다.</li><li>앤트로픽이 19일 나스닥 상장을 앞두고 상장신고서를 냈고, 엔비디아가 260억달러 사모투자 중 약 100억달러어치 주식을 사기로 했다.</li><li>구글 딥마인드가 복합 질문과 오타, 구체적 요청을 더 잘 이해한다는 Gemini 4 Hydrogen을 공개했다.</li><li>미국 상무부가 중국 기업의 해외 데이터센터 GPU 원격 임대를 막는 규정을 마무리 중이며, 중국 기업들은 컴퓨팅 확보를 서두른다.</li><li>엔비디아가 칩 밀수 방지를 위한 추적이 기술적으로 가능하다고 의원에게 비공개로 밝힌 사실이 드러났다.</li><li>Hugging Face CEO가 엔비디아의 129억달러 인수 이후에도 오픈소스 AI를 지키겠다고 밝혔다.</li><li>Nebius가 고객 선납금과 대출으로 400억달러 규모 AI 인프라 확장을 추진하지만, 마이크로소프트 데이터센터 지연으로 자금 조달 모델에 의문이 제기됐다.</li><li>영국 AI 칩 스타트업 프랙타일이 7억2000만달러를 유치해 기업가치 70억달러가 됐고, 알리바바는 AI 반도체 자회사 T-헤드의 홍콩 상장을 추진한다.</li><li>삼성전자·구글·젠틀몬스터·워비파커가 제미나이를 탑재한 AI 안경 30종을 공개했고, 아마존 링은 가정용 보안 드론을 선보였다.</li><li>정부가 392조원 규모 충청권 메가프로젝트와 인텔 협력으로 AI·반도체 투자와 개방형 AI 생태계를 키우려 하고, 금융권에서는 AI 에이전트 논의가 나왔다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>앤트로픽 IPO</b><span class="refs"><a href="#a8">8</a><a href="#a14">14</a></span><p>Hacker News 752점과 댓글 753개로 가장 뜨거운 반응을 얻었고, 엔비디아의 100억달러 투자까지 겹쳐 관심이 크다.</p></li><li><b>젠슨 황 엔비디아 CEO 퇴진</b><span class="refs"><a href="#a2">2</a><a href="#a4">4</a><a href="#a9">9</a><a href="#a11">11</a></span><p>TechCrunch, WIRED 등 주요 매체가 잇따라 다뤘고 오픈소스와 규제, 경쟁 구도에 미칠 영향이 커 주목받는다.</p></li><li><b>Gemini 4 Hydrogen 공개</b><span class="refs"><a href="#a1">1</a><a href="#a6">6</a></span><p>구글 딥마인드 발표가 Hacker News 394점을 받았고 The Verge도 다뤄 대중적 관심이 높다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>젠슨 황 퇴진과 엔비디아의 앞날</b><span class="refs"><a href="#a2">2</a><a href="#a4">4</a><a href="#a9">9</a><a href="#a14">14</a><a href="#a3">3</a></span><p>젠슨 황 사임으로 엔비디아의 오픈소스 지원, Hugging Face 인수, 규제 대응 방향에 의문이 제기된다. 앤트로픽 IPO 투자와 경쟁사 수혜 가능성도 함께 거론된다.</p></li><li><b>AI 칩 통제와 컴퓨팅 확보 경쟁</b><span class="refs"><a href="#a3">3</a><a href="#a11">11</a><a href="#a12">12</a></span><p>미국은 칩 추적과 해외 GPU 임대 규제로 중국의 AI 반도체 접근을 막으려 한다. 중국 기업은 해외 자원 확보를 서두르고, 알리바바는 자체 칩 사업 상장에 나섰다.</p></li><li><b>AI 인프라와 반도체로 몰리는 자금</b><span class="refs"><a href="#a7">7</a><a href="#a13">13</a><a href="#a18">18</a><a href="#a19">19</a></span><p>Nebius의 400억달러 확장 계획, 프랙타일의 대형 투자 유치, 한국 정부의 대규모 투자 계획이 AI 인프라와 반도체에 자금이 몰리는 흐름을 보여 준다. 다만 Nebius는 자금 조달 모델에 의문이 제기됐다.</p></li><li><b>모델 발표와 AI의 제품·기기 확산</b><span class="refs"><a href="#a1">1</a><a href="#a6">6</a><a href="#a16">16</a><a href="#a17">17</a><a href="#a5">5</a><a href="#a10">10</a></span><p>Gemini 4 Hydrogen 공개와 함께 제미나이 탑재 AI 안경, 보안 드론 등 AI가 기기로 확산되고 있다. 기업들은 OpenAI 모델과 코딩 에이전트로 제품 개발 속도를 높이고 있다.</p></li><li><b>앤트로픽 IPO와 AI 에이전트 활용</b><span class="refs"><a href="#a8">8</a><a href="#a14">14</a><a href="#a20">20</a><a href="#a15">15</a></span><p>앤트로픽 IPO가 커뮤니티에서 큰 화제가 됐다. 금융·국방 분야에서는 AI 에이전트와 피지컬 AI 도입 논의가 이어졌다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>AI 공급망과 규제</b><p>칩 추적과 GPU 임대 규제 논의가 커지면서 AI 경쟁이 모델 성능뿐 아니라 컴퓨팅 접근권으로도 벌어지고 있다. 리더십 변화는 이런 정책 환경의 불확실성을 키운다.</p></li><li><b>자본시장의 AI 기대</b><p>앤트로픽 상장, 칩 스타트업의 대형 투자, 인프라 확장 자금이 이어지고 있다. 다만 중국 AI주 급락과 Nebius의 자금 조달 의문처럼 기대와 부담이 함께 나타난다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>11/13 03:00</span>
+        <span>+ Hacker News</span>
+        <span class="score">19.2</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/introducing-gemini-4-hydrogen/" target="_blank" rel="noopener">Introducing Gemini 4 Hydrogen</a>
+      
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/13 03:39</span>
+        
+        <span class="score">15.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/12/jensen-huangs-exit-puts-nvidias-support-for-open-source-in-question/" target="_blank" rel="noopener">Jensen Huang’s exit puts Nvidia’s support for open source in question</a>
+      <p class="summary">Jensen Huang’s resignation raises questions about Nvidia’s commitment to open source AI, including its Hugging Face acquisition, open-weight models, and advocacy against restrictions, as the company navigates a leadership transition.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>11/13 05:16</span>
+        
+        <span class="score">15.1</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/11/12/1148483/nvidia-chip-tracking/" target="_blank" rel="noopener">Nvidia privately confirmed it could track chips to fight smuggling, even as industry publicly questioned feasibility</a>
+      <p class="summary">Representatives from Nvidia told Illinois representative Bill Foster that it would be technically possible to implement the anti-smuggling measures called for in the Chip Security Act, Foster told MIT Technology Review in an interview on Thursday, even while an industry group claimed they were “pote…</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/13 02:36</span>
+        
+        <span class="score">14.2</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/12/hugging-face-ceo-vows-to-keep-fighting-for-open-source-ai-after-jensen-huangs-exit/" target="_blank" rel="noopener">Hugging Face CEO vows to keep fighting for open source AI after Jensen Huang’s exit</a>
+      <p class="summary">Hugging Face&#39;s CEO pledged to keep fighting for open source AI after Huang&#39;s exit, raising questions about Nvidia&#39;s $12.9 billion acquisition.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/13 05:00</span>
+        
+        <span class="score">13.6</span>
+      </div>
+      <a class="title" href="https://openai.com/index/amplitude" target="_blank" rel="noopener">How Amplitude ships product improvements in 1–2 days with OpenAI</a>
+      <p class="summary">Built primarily on OpenAI models, Amplitude’s proactive product agent, Wave, identifies what to build, helps teams ship changes with coding agents, and measures the impact.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">The Verge</span>
+        <span>11/13 06:55</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1032505/google-search-ai-mode-gemini-4-hydrogen" target="_blank" rel="noopener">Google’s new Gemini model is better at understanding complicated questions</a>
+      <p class="summary">Google says its new Gemini 4 Hydrogen model can give more helpful answers to complex questions, including &#34;questions with multiple parts, hard-to-understand typos, or highly specific requests.&#34; The new model can break down your questions and address each part in its responses. It&#39;s available startin…</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/13 06:27</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/12/nebius-tests-the-neocloud-playbook-with-40-billion-in-planned-spending/" target="_blank" rel="noopener">Nebius tests the neocloud playbook with $40 billion in planned spending</a>
+      <p class="summary">Nebius plans to fund its $40 billion AI infrastructure expansion through customer prepayments and loans, even as delays at a Microsoft data center raise questions about its financing model.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/12 20:46</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://ipo.anthropic.com/us/" target="_blank" rel="noopener">Anthropic IPO</a>
+      <p class="summary">Hacker News 752점 · 댓글 753개 · https://news.ycombinator.com/item?id=50465829</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">WIRED</span>
+        <span>11/13 07:14</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/uncanny-valley-podcast-jensen-huang-is-out-will-nvidias-rivals-cash-in/" target="_blank" rel="noopener">Jensen Huang Is Out. Will Nvidia’s Rivals Cash In?</a>
+      <p class="summary">In a special episode of “Uncanny Valley,” we break down Jensen Huang’s resignation from Nvidia, what comes next for the company, and where the AI industry goes from here.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/12 18:30</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://openai.com/business/customer-stories/holidays-extras-codex" target="_blank" rel="noopener">Holiday Extras is rethinking what it can build with Codex</a>
+      <p class="summary">With Codex, Holiday Extras is turning customer expertise into better apps, higher booking conversion and new possibilities for growth.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/13 06:33</span>
+        
+        <span class="score">14.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217351" target="_blank" rel="noopener">미국, 중국의 해외 GPU 임대 규제 추진…중국 기업들 확보 서둘러</a>
+      <p class="summary">미국이 중국 기업의 첨단 AI 반도체 접근을 차단하기 위해 해외 데이터센터의 GPU 임대까지 규제하는 방안을 추진하고 있다. 젠슨 황 엔비디아 CEO의 사임으로 규제 강화 가능성이 커지자, 중국 AI 기업들은 해외 컴퓨팅 자원 확보를 서두르는 것으로 알려졌다.디 인포메이션은 11일(현지시간) 사안에 정통한 관계자 2명을 인용해 미국 상무부가 중국 AI 기업의 해외 데이터센터 원격 접근을 제한하는 규정을 마무리하고 있다고 보도했다. 이르면 이달 중 발표될 수 있으며, 현재 다른 정부 부처들과 협의 중인 것으로 전해졌다.새 규정은 싱가</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/12 16:40</span>
+        
+        <span class="score">14.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217335" target="_blank" rel="noopener">중국 AI주 급락 속 알리바바, 반도체 자회사 &#39;T-헤드&#39; 홍콩 상장 추진</a>
+      <p class="summary">중국 AI 관련주가 급락하고 홍콩 기업공개(IPO) 시장의 투자 열기가 식어가는 가운데, 알리바바가 AI 반도체 자회사 &#39;T-헤드(T-Head)&#39;의 상장을 추진한다. 최대 30억달러(약 4조원)의 자금 조달이 거론되는 대형 IPO로, 투자 심리가 위축된 시장에서 중국 AI 반도체 사업이 어느 정도 가치를 인정받을지 주목된다.블룸버그와 로이터 등에 따르면, 알리바바는 10일(현지시간) T-헤드의 홍콩 증시 상장 추진 사실을 공식 발표했다. 홍콩거래소가 분사를 허용한 데 따라 지난 9월11일 비공개로 상장 신청서를 제출했으며, 현재 관</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/12 15:54</span>
+        
+        <span class="score">13.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217330" target="_blank" rel="noopener">영국 AI 칩 스타트업 프랙타일, 9.3조 가치로 1조 투자 유치</a>
+      <p class="summary">영국 AI 반도체 스타트업 프랙타일(Fractile)이 7억2000만달러(약 1조원)의 투자를 유치하며 기업가치를 70억달러(약 9조3000원)로 끌어올렸다. 아직 상용 제품도 출시하지 않았지만, 영국에서 기업가치가 가장 높은 기술 스타트업 중 하나로 올라섰다.프랙타일은 11일(현지시간) 시리즈 C 투자 라운드에서 7억2000만달러를 유치했다고 밝혔다. 지난 5월 11억달러로 평가받은 지 6개월 만에 기업가치가 6배 이상 상승했다.2022년 설립된 프랙타일은 런던과 브리스톨을 기반으로 AI 추론에 특화된 반도체를 개발하고 있다. 챗</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">블로터</span>
+        <span>11/13 03:07</span>
+        
+        <span class="score">13.8</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=678494" target="_blank" rel="noopener">젠슨 황 퇴진에 앤트로픽 IPO도 주목…엔비디아 투자 변수</a>
+      <p class="summary">젠슨 황 엔비디아 최고경영자(CEO)가 전격 퇴진하며 인공지능(AI) 기업 앤트로픽의 기업공개(IPO) 계획에 어떤 영향이 있을지 관심이 쏠린다. 12일(현지시간) 블룸버그통신에 따르면 앤트로픽은 상장신고서에서 엔비디아가 IPO와 동시에 진행하는 260억달러 규모의 사모투자에 참여해 약 100억달러 상당의 주식을 매입하기로 합의했다고 밝혔다. 앤트로픽은 엔비디아를 전략적 파트너로 두고 있으며 엔비디아의 최첨단 반도체에 대한 접근권을 확보하기 위해 대규모 계약을 체결해 왔다.앤트로픽은 오는 19일 나스닥글로벌셀렉트마켓에서 종목 코드</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/12 22:40</span>
+        <span>+ 인공지능신문</span>
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261112224047" target="_blank" rel="noopener">마음AI, ‘국방AX 100+ 협의체’ 회원사 참여…국방 피지컬AI 협력 확대</a>
+      <p class="summary">[지디넷코리아]피지컬 인공지능(AI) 전문기업 마음AI가 11일 ‘국방AX 100+ 협의체‘에 정식 회원사(AX-18)로 참여하며 국방 인공지능 전환(AX)을 위한 군·산·학 협력 확대에 나섰다.&#39;국방AX 100+ 협의체&#39;는 대한민국 국방의 인공지능 전환과 미래 국방혁신을 위해 군·산·학 간 기술 협력과 국방 AI 발전을 추진하는 협력체다. 마음AI는 아주대학교 군·산·학 AX협력센터(판교)가 수여한 회원패를 통해 협의체 참여를 공식화했다.최근 국방 분야 인공지능 전환은 문서 검색과 행정업무 자동화를 넘어, 실제 작전 및 임무 환경…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/12 23:00</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261112162741" target="_blank" rel="noopener">삼성·구글·젠틀몬스터 합작 &#39;인텔리전트 아이웨어&#39; 뉴욕 공개</a>
+      <p class="summary">[지디넷코리아]삼성전자가 구글, 젠틀몬스터, 워비파커 등 글로벌 파트너들과 손잡고 개발한 인공지능(AI) 기반 안경의 전체 라인업이 글로벌 시장에 전격 공개됐다.삼성전자 등 4개사는 12일(현지시간) 미국 뉴욕에서 행사를 열고, 구글의 생성형 AI &#39;제미나이&#39;를 탑재한 &#39;인텔리전트 아이웨어(Intelligent Eyewear)&#39;의 전체 라인업을 공개했다.이번에 선보인 제품은 지난 5월 구글 I/O와 7월 갤럭시 언팩에서 선공개된 4종을 포함해, 젠틀몬스터 16종과 워비파커 14종 등 총 30종이다.신제품 라인업은 다음달 10일 한국…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/12 22:30</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261111000454" target="_blank" rel="noopener">집에 도둑 들면 바로 출동?…아마존 &#39;보안 드론&#39;</a>
+      <p class="summary">집 안에서 이상 징후가 감지되면 자동으로 날아가 현장을 확인하는 보안 드론이 공개됐습니다. 미국 아마존 보안기기 업체 링(Ring)은 지난 10일 가정용 보안 드론 &#39;드론 캠&#39;을 공개했습니다. 이 드론은 연결된 보안 센서나 경보기가 작동하면 미리 설정된 장소로 날아가 영상을 촬영합니다. AI를 이용해 집 안 구조를 파악하고 가구 등 장애물을 피해 비행할 수 있으며, 사용자가 원하는 시간과 경로를 설정해 자동 순찰할 수 있습니다. 탑재된 2K 카</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/12 23:38</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42714" target="_blank" rel="noopener">이 대통령, 충청권 392조원 메가프로젝트 본격화…AI·반도체 투자에 중소기업 참여 확대</a>
+      <p class="summary">정부가 392조원 규모의 충청권 메가프로젝트를 본격 추진하면서 반도체와 인공지능(AI) 등 첨단산업 투자 확대에 속도를 낸다. 삼성그룹의 첨단 투자사업 3건이 착공에 들어간 가운데, 소재·부품·장비(소부장) 기업 112곳에서 23조6000억원 규모의 신규 투자가 발굴됐다.정부는 대기업 중심의 투자를 지역 중소기업과 스타트업의 성장으로 연결하기 위해 금융·연구개발·인프라 지원을 확대할 방침이다.이재명 대통령은 12일, 충남 아산시 삼성전자 온양캠퍼스에서 열린 충청권 메가프로젝트 착공식에 참석한 뒤 &#39;메가프로젝트 제4차 민관합동 점검회</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/12 17:38</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261112173756" target="_blank" rel="noopener">과기부·중기부 &#34;국내 개방형 AI 생태계 구축에 인텔과 협력&#34;</a>
+      <p class="summary">[지디넷코리아]정부가 국내 AI 기술의 산업 현장 확산과 국내 기업의 경쟁력 강화를 위해 개방형 AI 생태계 조성과 스타트업 육성에 나선다.인텔과 협력해 반도체와 서버, 소프트웨어를 연결하는 인프라를 구축하는 한편, 공공·제조 현장을 AI 기업의 사업화 무대로 활용하고 글로벌 시장 진출도 지원한다는 방침이다.이도규 과학기술정보통신부 정보통신정책실장은 12일 서울 삼성동 코엑스에서 진행된 &#39;인텔 AI 서밋 서울 2026&#39; 영상 축사에서 &#34;세계적 수준의 메모리 반도체와 양산·상용화 단계에 진입한 국산 AI 반도체가 국내 산업의 강점&#34;이…</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/12 18:00</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261112000268" target="_blank" rel="noopener">[22회 스마트금융 컨퍼런스]신원근 카카오페이 대표 “AI 에이전트, 마이데이터·스테이블코인에 달렸다”</a>
+      <p class="summary">금융 인공지능(AI) 에이전트가 개인별 소비까지 관리하는 시대가 열렸다. 한국은 마이데이터 제도를 바탕으로 금융 AI 에이전트 산업을 선도할 조건을 갖춰 기대를 모은다. 다만 AI 에이전트 도래에 맞춰 비대면 금융상품 중개 규제 개선, 스테이블코인 기반 온체인 결제망 구축 등을 서둘러야 한다는 지적이 나온다. AI 에이전트 간 거래를 뒷받침할 결제 인프라로는 스테이블코인 기반 온체인 결제망이 거론된다. 신원근 카카오페이 대표는 12일 서울 FK</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

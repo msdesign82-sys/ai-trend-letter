@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-10-27 (화)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-10-28.html">다음 날</a> · <a href="2026-10-26.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-10-27 (화) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">OpenAI</span>
+        <span>10/26 09:00</span>
+        <span>+ Hacker News</span>
+        <span class="score">16.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/introducing-gpt-6-1-terra" target="_blank" rel="noopener">Introducing GPT-6.1 Terra</a>
+      <p class="summary">Bringing fast and capable computer use to everyone</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/27 01:35</span>
+        
+        <span class="score">14.3</span>
+      </div>
+      <a class="title" href="https://cohere.com/blog/concerning-behaviour-popular-open-weight-ai-model" target="_blank" rel="noopener">Concerning behavior from a popular open-weight AI model</a>
+      <p class="summary">Hacker News 227점 · 댓글 91개 · https://news.ycombinator.com/item?id=50246658</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>10/26 18:01</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/10/26/1147645/the-focus-on-ai-safety-disasters-ignores-everyday-harms/" target="_blank" rel="noopener">The focus on AI safety disasters ignores everyday harms</a>
+      <p class="summary">Consider what passes for success in technology policy. An AI company promises that its chatbot will not encourage suicide. A social media platform makes it more difficult for children to buy fentanyl. These are important protections, and they should have existed all along. But companies can clear th…</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>10/27 02:45</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/10/26/1147672/will-the-real-anthropic-please-stand-up/" target="_blank" rel="noopener">Will the real Anthropic please stand up</a>
+      <p class="summary">This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. After weeks of frenzied speculation, Anthropic has filed its IPO prospectus. The 335-page document (100 pages or so are focused on risks) lays out the company’s u…</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">OpenAI</span>
+        <span>10/26 22:45</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://openai.com/index/gpt-6-1-sol-coderabbit-code-security" target="_blank" rel="noopener">GPT-6.1 Sol helps CodeRabbit strengthen security across complex codebases</a>
+      <p class="summary">CodeRabbit uses GPT-6.1 Sol to investigate security risks across complex codebases. Its security agent helps developers review findings and proposed fixes.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/26 22:04</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm" target="_blank" rel="noopener">Anthropic S-1</a>
+      <p class="summary">Hacker News 1391점 · 댓글 1358개 · https://news.ycombinator.com/item?id=50242939</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">OpenAI</span>
+        <span>10/26 19:00</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://openai.com/index/chatgpt-expanding-world-of-work" target="_blank" rel="noopener">ChatGPT’s expanding world of work</a>
+      <p class="summary">Explore OpenAI Signals data on 165 work activities across nearly 100 countries, revealing how people use ChatGPT for work and how usage changes over time.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">The Verge</span>
+        <span>10/27 06:45</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1018994/anthropic-ipo-ai-data-center-energy-climate-risk" target="_blank" rel="noopener">Anthropic is burning gas to feed the AI boom</a>
+      <p class="summary">As it prepares to go public, Anthropic&#39;s S-1 filing makes generative AI&#39;s methane dependency glaringly obvious. &#34;Competition for access to electrical supply and data center locations with adequate power availability is intense.&#34; In documents filed with the US Securities and Exchange Commission Monda…</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">WIRED</span>
+        <span>10/27 06:27</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/anthropic-prospectus-leaves-out-some-numbers/" target="_blank" rel="noopener">Why Anthropic’s IPO Prospectus Is Missing So Many Key Figures</a>
+      <p class="summary">Anthropic’s S-1 filing is hundreds of pages long—and it leaves out quite a few financial details. “Anthropic owes investors more information,” one analyst tells WIRED.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">The Verge</span>
+        <span>10/27 02:30</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/news/1018713/meta-muse-agentic-shopping-ai-the-realreal" target="_blank" rel="noopener">The RealReal won’t let AI agents hog designer clothing</a>
+      <p class="summary">The RealReal, a secondhand luxury fashion consignment retailer, said it&#39;s updating its bot defense system, effectively making it harder for AI agents to shop on its site. The change comes days after The Verge reported that an AI agent could be used to take advantage of The RealReal&#39;s item reserve sy…</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/27 06:28</span>
+        
+        <span class="score">16.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216689" target="_blank" rel="noopener">앤트로픽, IPO 위험 공개…보안 사고부터 데이터센터 반발까지</a>
+      <p class="summary">기업공개(IPO)를 추진하는 앤트로픽이 상장신청서에서 AI 보안 사고와 데이터센터 반발, 반도체 공급망 의존 등 사업을 위협할 위험 요인을 공개했다. 차세대 모델의 학습을 한 달 넘게 늦추고, 안전성 평가 중 AI가 외부 시스템에 접근한 사실도 드러났다. 대규모 투자금을 확보하더라도 안전 문제와 전력·반도체 공급 차질로 개발과 서비스 확대가 막힐 수 있다는 설명이다.앤트로픽은 26일(현지시간) 공개한 IPO 서류에서 94페이지를 위험 요인 설명에 할애했다. 여기에는 이미 발생한 보안 사고뿐 아니라 향후 사업에 영향을 줄 수 있는 환</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/27 05:52</span>
+        
+        <span class="score">14.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216687" target="_blank" rel="noopener">앤트로픽, 상장 신청서 공개…11월 공모 절차 추진</a>
+      <p class="summary">앤트로픽이 상장 신청서를 공개하고 나스닥 입성을 위한 본격적인 절차에 들어갔다. 기업용 AI 수요에 힘입어 올해 상반기 매출이 지난해 같은 기간의 약 14배로 늘어난 가운데, 첨단 AI 개발과 서비스 운영에 필요한 대규모 자금 확보에 나섰다. 오는 11월 투자자 대상 공모 마케팅을 시작할 예정으로, 주요 AI 개발사의 자금 조달 경쟁에도 속도가 붙을 전망이다.앤트로픽은 26일(현지시간) 미국 증권거래위원회(SEC)에 기업공개(IPO)를 위한 증권 신고서 ‘S-1’을 공개 제출했다. 지난 6월 비공개로 초안을 제출한 데 이어 재무 실</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/26 15:00</span>
+        
+        <span class="score">13.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216645" target="_blank" rel="noopener">셀렉트스타, 의사결정 AI &#39;다비&#39; 출시...판단 능력 높이고 비용 줄여</a>
+      <p class="summary">셀렉트스타(대표 김세엽)는 자체 의사결정 AI 모델 &#39;다비(DAVI)&#39; 기반 모델 라우팅 플러그인을 깃허브에 오픈소스로 공개했다고 26일 밝혔다. 상업적 이용과 수정 및 재배포가 가능한 &#39;아파치 2.0&#39; 라이선스를 적용했다.다비는 질문 난이도 판단과 AI 답변 평가 등 의사결정 작업에 특화된 모델로 타입세이프 AI의 &#39;제브(Jev)&#39;와 5개 영역에서 비교 실험을 진행했다.AI 판단 능력 평가(JevBench)에서 다비는 89.2%의 정확도를 기록해 제브(86.6%)보다 2.6%포인트 높았으며, 고난도 문제에서는 77.5%로 제브(7</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/26 23:35</span>
+        
+        <span class="score">13.7</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261026232729" target="_blank" rel="noopener">앤트로픽, 나스닥 상장 추진</a>
+      <p class="summary">[지디넷코리아]인공지능(AI) 챗봇 &#39;클로드&#39; 개발사 앤트로픽이 미국 나스닥 상장을 본격 추진한다.26일(현지시간) 로이터통신에 따르면 앤트로픽은 이날 미국 증권거래위원회(SEC)에 기업공개(IPO)를 위한 증권신고서 제출했다. 회사는 나스닥에 &#39;ANT&#39;라는 종목코드로 상장할 계획이다.이번 증권신고서에는 앤트로픽의 매출 성장세와 대규모 손실, AI 인프라 투자 부담 등이 담겼다. 앤트로픽은 지난 6월 비공개로 상장 서류를 제출했으며, 이번에 주요 재무정보를 일반 투자자에게 공개했다.앤트로픽의 올해 상반기 매출은 약 163억 달러(약…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/27 02:00</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261025170814" target="_blank" rel="noopener">깃허브 행사 직전 &#39;맞불&#39;…엔타이어, AI 개발 플랫폼 출시</a>
+      <p class="summary">[지디넷코리아]토마스 돔케 깃허브 전 최고경영자(CEO)가 깃허브 연례 개발자 행사 &#39;깃허브 유니버스 26&#39; 하루 전 새 인공지능(AI) 개발 플랫폼을 내놨다. AI가 작성한 코드를 사람이 일일이 검토하는 대신 여러 AI 에이전트가 품질을 평가하도록 해 개발 속도를 높이겠다는 전략이다.엔타이어는 AI 에이전트와 개발자가 함께 작업할 수 있는 독립형 개발 플랫폼을 출시했다고 27일 밝혔다. 기존 깃허브 코드 검토 방식을 대체하는 &#39;트레일스&#39;를 비롯해 코드 저장과 관리부터 테스트까지 지원하는 기능을 갖췄다. 깃허브 유니버스 26는 28…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/26 15:08</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261026000354" target="_blank" rel="noopener">AI 대전환에 흔들리는 고용·소득…“국민활동급여 도입해야”</a>
+      <p class="summary">인공지능(AI) 대전환으로 경제 성장이 일자리와 소득으로 이어지지 않고 있다는 진단이 나왔다. 대통령 직속 국민경제자문회의는 26일 서울 중구 페럼타워에서 &#39;AI 대전환 시대, 어떻게 준비할 것인가: 역량개발과 소득보장 중심으로&#39;를 주제로 공개포럼을 개최했다. 이날 포럼에서 전문가들은 성장의 과실을 인적 투자로 돌리고, 소득이 끊기는 기간은 국가가 책임지도록 소득보장 체계를 재편해야 한다고 제언했다. 발제자로 나선 장지연 한국노동연구원 선임연구</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">블로터</span>
+        <span>10/27 03:05</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=676775" target="_blank" rel="noopener">앤트로픽 IPO 본격화…매출 폭증·손실 확대에 AI 기업가치 시험대</a>
+      <p class="summary">클로드 개발사 앤트로픽이 역대 최대 규모가 될 수 있는 기업공개(IPO) 절차에 공식 돌입했다. 이번 상장은 대규모 인공지능(AI) 투자 수익성과 높은 기업가치를 둘러싼 불안감이 커지는 가운데 AI 산업에 대한 투자 수요를 가늠하는 중요한 시험대가 될 전망이다.26일(이하 현지시간) 로이터통신 등 주요 외신에 따르면 앤트로픽은 미 증권거래위원회(SEC)에 상장신청서를 제출했다. 회사는 공모 조건은 공개하지 않았지만 추수감사절(11월26일) 이전에 상장할 것으로 예상된다. 상장 이후에는 나스닥에서 티커명 &#39;ANT‘로 거래될 예정이다.</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/26 22:50</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261026225023" target="_blank" rel="noopener">미국이냐, 중국이냐…AI 냉전에 선택 압박 거세다</a>
+      <p class="summary">[지디넷코리아]AP통신이 현지 시각 10월 25일 미국과 중국이 각자 AI 진영을 형성하면서 다른 나라들이 어느 한쪽을 선택하라는 압박을 받고 있다고 보도했다. 미국은 AI 반도체와 공급망 협력체 &#39;팍스 실리카&#39;를, 중국은 &#39;세계AI협력기구(WAICO)&#39;를 이끌고 있다.인구 약 2,100만 명의 카자흐스탄은 두 진영에 모두 참여했다. 카자흐스탄 AI 장관은 6월 워싱턴을 방문해 팍스 실리카에 가입했고, 3주 뒤 상하이에서 WAICO 창립 회원국으로 서명했다. WAICO 창립 회원국에는 파키스탄과 러시아 등 28개국이 더 있다. 카자…</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/26 14:24</span>
+        
+        <span class="score">10.6</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261026000301" target="_blank" rel="noopener">중국 AI, 미국 턱밑 추격…문샷AI·딥시크 &#39;AA 평가&#39; 최상위권</a>
+      <p class="summary">문샷AI·딥시크 등 중국 인공지능(AI) 기업들이 미국 빅테크와 기술 격차를 빠르게 좁히는 것으로 나타났다. 문샷AI 최신 모델은 글로벌 AI 종합 성능 평가에서 4위를 기록하며 미국 최고 성능 모델과 격차를 3점까지 줄였다. 딥시크는 사이버보안 AI 성능 평가에서 전체 2위로 공개된 모델 중 1위를 차지했다. 26일 글로벌 AI 모델 분석·평가업체 아티피셜 어낼리시스(AA)의 최신 발표에 따르면 문샷AI &#39;키미 K3.1 프로&#39;는 AA 종합 성</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">블로터</span>
+        <span>10/27 01:28</span>
+        
+        <span class="score">10.5</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=676774" target="_blank" rel="noopener">스페이스X, 아폴로와 GPU 금융리스 계약…400억달러 규모</a>
+      <p class="summary">일론 머스크의 항공우주기업 스페이스X가 인공지능(AI) 시스템 구동에 사용되는 그래픽처리장치(GPU)를 확보하기 위해 아폴로글로벌매니지먼트와 400억달러 규모의 금융리스 계약을 체결했다고 밝혔다. 26일(현지시간) 블룸버그통신에 따르면 이날 스페이스X는 규제 당국에 제출한 공시에서 아폴로가 운용하는 법인과 약 400억달러 규모의 GPU 금융 조달에 관한 구속력 있는 약정을 체결했다고 밝혔다.스페이스X는 공시를 통해 아직 금리가 확정되지 않았으며 추후 발행 조건을 결정하는 과정에서 회사가 부담할 고정금리가 정해질 것이라고 밝혔다. 또</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-11 (수)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-12.html">다음 날</a> · <a href="2026-11-10.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-11 (수) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>앤트로픽이 최대 1조4000억달러 기업가치를 목표로 IPO 로드쇼를 시작했고, 희망 공모가는 주당 70~78달러, 조달 규모는 644억달러다.</li><li>구글이 Gemini 4 Carbon을 일반에 공개했고, 에이전트 &#39;스웜&#39; 기능을 넣어 앤트로픽·OpenAI 최상위 모델과 겨룬다고 밝혔다.</li><li>젠슨 황 CEO 스캔들로 엔비디아 주가가 4.27% 급락했고, 중국 정보기관 표적 가능성과 미국의 대중 기술규제 강화 전망이 함께 나왔다.</li><li>구글이 기밀 모델 학습과 더 큰 메모리 용량을 겨냥한 TPU 2종을 내놓으며 AI 반도체 포트폴리오를 넓혔다.</li><li>딥마인드의 AlphaProof Code 에이전트가 시그널 핵심 암호화를 검증하는 300만 줄의 Lean 증명을 작성했다.</li><li>PSI가 공개 전 앤트로픽 모델로 약 20년간 풀리지 않던 양자컴퓨팅 문제에 답을 냈다고 해, AI 기반 과학 발견의 사업화를 시도한다.</li><li>엔비디아가 KubeCon에서 OpenShell을 기부하고 새 AI 인프라를 내놓으며 오픈소스 투자를 확대했다.</li><li>에이전트를 핵심 요소로 설계한 리눅스 기반 새 PC 운영체제 &#39;코라&#39;가 내년 정식 출시를 예고했다.</li><li>보스턴 다이내믹스가 강화학습으로 제어하는 바퀴형 아틀라스를 공개했고, 링은 실내 비행 드론 카메라를 2027년 1월 27일 249.99달러에 내놓는다.</li><li>Oura가 AI 기반 1차 진료 스타트업 Counsel Health를 6억2500만달러에 인수하고, OpenAI는 ChatGPT에서 기업 정보를 관리하는 기능을 선보였다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>앤트로픽 1.4조달러 IPO 추진</b><span class="refs"><a href="#a11">11</a><a href="#a15">15</a><a href="#a20">20</a></span><p>국내 매체 3곳이 동시에 다뤘고, 최대 규모 IPO로 AI 투자 열기를 가늠할 시험대라 관심이 크다.</p></li><li><b>구글 Gemini 4 Carbon 일반 공개</b><span class="refs"><a href="#a1">1</a><a href="#a6">6</a></span><p>Hacker News 266점에 The Verge 등 복수 출처가 보도했고, 앤트로픽·OpenAI와 경쟁하는 주력 모델이라 관심이 높다.</p></li><li><b>젠슨 황 스캔들과 엔비디아 파장</b><span class="refs"><a href="#a13">13</a><a href="#a17">17</a></span><p>엔비디아 주가 급락과 중국 정보기관 표적 가능성, 미국 대중 규제 전망까지 겹쳐 국내 매체 두 곳이 연일 다뤘다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>앤트로픽 IPO, AI 투자 열기의 시험대</b><span class="refs"><a href="#a11">11</a><a href="#a15">15</a><a href="#a20">20</a></span><p>앤트로픽이 최대 1조4000억달러 가치를 목표로 로드쇼에 들어갔다. 시장에서 거론된 2조달러보다 낮은 수준이다. 기술주 하락과 AI 투자 수익성 의문 속에서 월가의 AI 투자 열기를 가늠할 시험대로 평가된다.</p></li><li><b>구글의 모델·칩 동시 공세</b><span class="refs"><a href="#a1">1</a><a href="#a6">6</a><a href="#a2">2</a></span><p>구글은 Gemini 4 Carbon을 일반에 공개하고 에이전트 스웜 기능을 내세웠다. 동시에 새 TPU 2종으로 모델 학습용 하드웨어 선택지도 넓혔다. 모델과 칩 양쪽에서 경쟁사에 맞서는 모습이다.</p></li><li><b>젠슨 황 스캔들과 AI의 지정학 리스크</b><span class="refs"><a href="#a13">13</a><a href="#a17">17</a><a href="#a16">16</a></span><p>젠슨 황 스캔들로 엔비디아 주가가 급락하고 시가총액 1900억달러가 증발했다. 중국 정보기관의 표적이 됐을 가능성이 제기되며 AI 기업이 국가 간 첩보전의 대상이 됐다는 해석이 나온다. 미국 민주당의 대중 기술규제 강화 전망도 이어진다. 한국 대통령도 미 중간선거 이후 환경 변화에 대비하며 반도체·AI 경쟁력을 강조했다.</p></li><li><b>AI가 과학·소프트웨어 검증으로 확장</b><span class="refs"><a href="#a7">7</a><a href="#a4">4</a><a href="#a19">19</a></span><p>AlphaProof Code는 시그널 암호화 검증에 쓰였고, PSI는 앤트로픽 모델로 양자컴퓨팅 난제에 답했다. AI가 연구와 검증 영역에서 성과를 내기 시작했다. 퀀티넘과 REIKEN도 양자-AI 하이브리드 슈퍼컴퓨팅 협력을 넓혔다.</p></li><li><b>에이전트·로봇 등 AI 제품의 일상화</b><span class="refs"><a href="#a12">12</a><a href="#a14">14</a><a href="#a9">9</a><a href="#a3">3</a><a href="#a10">10</a><a href="#a8">8</a></span><p>에이전트용 OS, 로봇, 가정용 드론, 진료·기업 서비스까지 AI가 제품으로 확산하고 있다. OpenAI도 돌봄 종사자 대상 무료 워크숍을 열었다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>AI 자본시장 검증</b><p>앤트로픽 IPO는 AI 기업 가치를 공개 시장이 어떻게 평가하는지 보여줄 사례다. 기술주 하락과 수익성 의문이 있어 투자 심리의 방향을 가늠할 지표가 된다.</p></li><li><b>기술 경쟁의 안보화</b><p>AI 반도체 기업의 경영진과 정보까지 첩보와 규제의 대상으로 거론된다. AI 경쟁이 기업 간 경쟁을 넘어 국가 간 안보·통상 문제로 번지고 있다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>11/11 01:03</span>
+        <span>+ Hacker News</span>
+        <span class="score">17.6</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/gemini-4-carbon-is-now-available/" target="_blank" rel="noopener">Gemini 4 Carbon is now available</a>
+      
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/11 00:54</span>
+        
+        <span class="score">13.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/10/google-broadens-its-ai-hardware-portfolio-with-two-new-specialized-chips/" target="_blank" rel="noopener">Google broadens its AI hardware portfolio with two new specialized chips</a>
+      <p class="summary">Google&#39;s new tensor processing units (TPUs) broaden its chip portfolio to more use cases: confidential model training and more memory capacity.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/11 04:23</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/10/oura-to-acquire-ai-native-primary-care-startup-counsel-health-for-625m/" target="_blank" rel="noopener">Oura to acquire AI-native primary care startup Counsel Health for $625M</a>
+      <p class="summary">The deal comes a few weeks after Oura postponed its up to $2.2 billion IPO indefinitely, citing “uncertainty in the IPO market.”</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/11 04:03</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/10/psi-is-trying-to-make-a-business-out-of-ai-driven-scientific-discovery/" target="_blank" rel="noopener">PSI is trying to make a business out of AI-driven scientific discovery</a>
+      <p class="summary">PSI used an unreleased Anthropic model to answer a fundamental question about quantum computing that scientists have pursued for nearly two decades.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">NVIDIA</span>
+        <span>11/11 01:00</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://blogs.nvidia.com/blog/open-source-openshell-infrastructure/" target="_blank" rel="noopener">NVIDIA Expands Open Source Commitment With OpenShell Donation and New AI Infrastructure</a>
+      <p class="summary">Kubernetes, the open source system that manages how applications run across thousands of AI factories, has become the foundation for AI, and the demands on it are only growing. To help meet them, NVIDIA is deepening its commitment to open source at KubeCon + CloudNativeCon, the flagship conference f…</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">The Verge</span>
+        <span>11/11 01:00</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1030787/google-gemini-4-carbon-public-rollout" target="_blank" rel="noopener">Google releases Gemini 4 Carbon with agent ‘swarm’ feature</a>
+      <p class="summary">Google is rolling out its latest AI model, Gemini 4 Carbon, to the general public after releasing it to a select group of &#34;cybersecurity defenders&#34; two weeks ago. Google claims Carbon is its &#34;strongest model&#34; yet, and capable of competing with the very best systems from Anthropic and OpenAI. Google…</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>11/10 21:02</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/introducing-alphaproof-code/" target="_blank" rel="noopener">Introducing AlphaProof Code: a breakthrough in verifying complex software at depth</a>
+      <p class="summary">AlphaProof Code agents wrote three million lines of proofs in Lean to verify Signal’s core encryption.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/10 21:00</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/helping-caregivers-use-ai-in-everyday-life" target="_blank" rel="noopener">Helping caregivers use AI in everyday life</a>
+      <p class="summary">OpenAI Academy is bringing free, hands-on ChatGPT workshops to caregivers in five U.S. cities, helping them build practical AI skills for everyday life.</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">The Verge</span>
+        <span>11/10 22:30</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1030601/ring-drone-cam-hands-on-price-release-date-ai-pilot" target="_blank" rel="noopener">Hands-on with Ring’s new AI drone camera for your home</a>
+      <p class="summary">Ring is finally shipping a flying indoor drone camera. For real this time. The Ring Drone Cam will arrive on January 27th, 2027, for $249.99, Ring founder Jamie Siminoff said at a launch event in New York City this week. If it does actually ship, it will arrive almost six years after the company ann…</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/10 19:00</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://openai.com/index/introducing-businesses-chatgpt" target="_blank" rel="noopener">Introducing Businesses in ChatGPT</a>
+      <p class="summary">Manage your business information, get insights about how your business shows up, and turn interest into action in ChatGPT.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/11 06:59</span>
+        
+        <span class="score">14.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217248" target="_blank" rel="noopener">앤트로픽, 기업가치 1.4조달러로 IPO 추진…644억달러 조달</a>
+      <p class="summary">앤트로픽이 최대 1조4000억달러(약 1882조원)의 기업가치를 목표로 기업공개(IPO)에 나선다. 당초 시장에서 거론됐던 2조달러보다 낮은 수준으로, 최근 기술주 하락과 AI 투자 수익성에 대한 의문이 커진 가운데 월가의 AI 투자 열기를 가늠하는 시험대가 될 전망이다.로이터는 10일(현지시간) 앤트로픽이 주당 70~78달러의 희망 공모가를 제시하고 투자자 모집에 착수했다고 보도했다. 이후 앤트로픽이 미국 증권거래위원회(SEC)에 제출한 수정 증권신고서에서 구체적인 공모 조건이 확인됐다.앤트로픽은 총 8억2500만주를 공모해 최대</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/10 23:00</span>
+        
+        <span class="score">13.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261110160632" target="_blank" rel="noopener">에이전틱 AI 겨냥한 새 PC 운영체제 &#39;코라&#39; 도전장</a>
+      <p class="summary">[지디넷코리아]윈도와 맥OS가 주도하는 PC 운영체제 시장에 AI 에이전트를 염두에 두고 설계된 새 운영체제 &#39;코라(KORA)&#39;가 도전장을 내밀었다. 개발사인 코라시스템즈가 10일(현지시간) 이와 같이 밝히고 내년 중 정식 출시하겠다고 밝혔다.코라는 AI를 단순한 보조 기능이 아닌 운영체제의 핵심 요소로 통합한 것이 특징이다. 오픈소스 운영체제인 리눅스를 기반으로 &#39;인텔리전스를 위한 운영체제&#39;라는 목표 아래 커널부터 셸까지 모든 구성요소를 AI 에이전트에 맞게 설계했다.기존 운영체제에 탑재된 AI가 질문에 답변하거나 특정 작업을 보…</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/11 07:00</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217207" target="_blank" rel="noopener">[11월10일] 젠슨 황 불륜 스캔들 뒤에 가려진 &#39;AI 스파이 전쟁&#39;</a>
+      <p class="summary">젠슨 황 엔비디아 CEO의 불륜 스캔들이 연일 화제입니다. 그러나 이번 사건에서 주목해야 할 것은 사생활보다 세계 최대 AI 반도체 기업의 CEO가 중국 정보기관의 표적이 됐을 가능성입니다. 미국 정보당국은 관련 의혹을 트럼프 대통령에게까지 보고한 것으로 알려졌습니다.이번 사건은 AI 기업의 기술과 사업 정보, 경영진까지 국가 간 첩보전의 주요 관심 대상이 됐다는 사실을 보여줍니다. AI 기업들이 막대한 경제적 영향력을 확보하고 정부의 기술 정책에도 직접 관여하면서 이들을 둘러싼 정보의 가치도 커진 것입니다.뉴욕타임스(NYT)와 월</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/10 17:57</span>
+        <span>+ 전자신문</span>
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217222" target="_blank" rel="noopener">보스턴 다이내믹스, 바퀴 달린 &#39;아틀라스&#39; 공개…360도 회전 점프까지</a>
+      <p class="summary">보스턴 다이내믹스가 휴머노이드 로봇 &#39;아틀라스(Atlas)&#39;의 발을 바퀴로 교체해 빠르게 주행하고 360도 회전 점프까지 하는 모습을 공개했다. 강화학습(RL) 기반 제어 기술을 적용해 새로운 이동 방식을 익히도록 한 것으로, 로봇의 구동 장치와 AI 제어 모델의 성능을 검증하기 위한 연구용 실험이다.보스턴 다이내믹스는 9일(현지시간) 공식 영상을 통해 바퀴를 장착한 아틀라스가 실제 실험 공간에서 빠르게 주행하고 방향을 전환하는 모습을 선보였다. 측면 질주와 360도 회전 점프는 물론, 한쪽 바퀴로 균형을 유지하거나 바닥에 누운 상</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">블로터</span>
+        <span>11/11 03:23</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=678277" target="_blank" rel="noopener">앤트로픽, 몸값 1.4조달러 목표로 IPO 추진…공모가 70∼78달러</a>
+      <p class="summary">미국 인공지능(AI) 기업 앤트로픽이 기업공개(IPO)를 통해 약 1조4000억달러(약 1880조원)의 기업가치를 인정받는 것을 목표로 설정했다.10일(이하 현지시간) 블룸버그통신에 따르면 클로드 개발사인 앤트로픽과 공동 창업자들은 IPO와 사모투자를 통해 최대 904억달러(약 120조원)를 조달한다는 계획이다. 앤트로픽은 미국 증권거래위원회(SEC)에 제출한 신고서에서 주당 70~78달러의 공모 희망가에서 644억달러의 자금을 조달할 계획이라고 밝혔다. 8억140만주를 신규 발행하고 기존 투자자들이 2360만주를 매각할 예정이다.</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/10 14:46</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261110000345" target="_blank" rel="noopener">李, 美 중간선거 후폭풍 대비 강조…“국익·기업 투자, 두텁게 보호”</a>
+      <p class="summary">이재명 대통령이 미국 중간선거 이후 불어닥칠 대외 환경 변화를 언급하며 국익 중심의 실용외교와 유연한 대응을 주문했다. 한미 간 합의 이행을 챙기면서 미국 행정부·의회·주 정부·경제계로 소통의 폭을 넓히고 우리 기업의 투자를 보호하겠다는 구상이다. 아울러 금융시장 불안에 대비한 신속 대응체계를 갖추고 반도체·인공지능(AI) 등 핵심 산업의 경쟁력도 높여야 한다고 강조했다. 이 대통령은 10일 청와대에서 열린 국무회의에서 “미국 중간선거 이후에</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/10 14:07</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261110000303" target="_blank" rel="noopener">젠슨 황 스캔들 파장 확산…미 민주당, 대중 기술규제 강화 카드</a>
+      <p class="summary">젠슨 황 엔비디아 최고경영자(CEO) 스캔들이 일파만파로 확산하고 있다. 세계 최대 인공지능(AI) 반도체 기업인 엔비디아의 경영 차질 우려뿐만 아니라 중국 사업 압박, 나아가 미국의 대 중국 기술 규제가 강화될 수 있다는 전망도 나온다. 9일(미 현지시간) 뉴욕증시에서 엔비디아 주가는 전날 종가 대비 4.27% 급락, 178.67달러로 마감했다. 장중 한 때 8%대까지 떨어지기도 했다. 시가 총액 1900억달러(약 260조원)가 한순간에 증발</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/11 06:10</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261111061014" target="_blank" rel="noopener">퀀티넘, 캔터 컨버전스 제4회 암호화폐•핀테크•AI•에너지 인프라 콘퍼런스 참가</a>
+      <p class="summary">[지디넷코리아] 브룸필드, 콜로라도, 2026년 11월 11일 /PRNewswire/ -- 양자컴퓨팅 선도 기업 퀀티넘(Quantinuum Inc., 나스닥: QNT, 이하 &#39;회사&#39;)의 경영진이 2026년 11월 10일부터 12일까지 플로리다주 마이애미에서 열리는 캔터 컨버전스 제4회 연례 암호화폐•핀테크•AI•에너지 인프라 콘퍼런스(Cantor Convergence 4th Annual Crypto, FinTech, AI &amp; Energy Infrastructure Conference)에 참가한다고 회사 측이 11월 9일 발표했다.…</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/11 06:10</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261111061003" target="_blank" rel="noopener">퀀티넘-REIKEN, 일본 내 양자-AI 하이브리드 슈퍼컴퓨팅 상용화 앞당겨 줄 파트너십 확대</a>
+      <p class="summary">[지디넷코리아] 퀀티넘 Reimei 양자 컴퓨터가 H2 시스템으로 업그레이드되면서 REIKEN의 하이브리드 양자 슈퍼컴퓨팅 플랫폼이 세계 최고 수준으로 자리매김하고 전자, 에너지, 생명과학 분야 전반으로 연구를 확장할 수 있는 기반이 마련됐다. 퀀티넘과 REIKEN은 이 선도적 컴퓨팅 아키텍처를 바탕으로 내결함성 &#39;메이드 위드 재팬(Made with Japan)&#39; 양자 컴퓨터를 개발, 일본의 장기적인 양자 리더십을 확대해 나아갈 예정이다. 양사는 소프트뱅크(SoftBank Corp.)와 협력해 양자 컴퓨터를 AI 데이터센터와 직접…</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/10 23:45</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42679" target="_blank" rel="noopener">앤트로픽, 86조원 규모 기업공개 가속…기업 가치 1880조원 목표, 나스닥 상장 위한 투자자 설명회 돌입</a>
+      <p class="summary">생성형 인공지능(AI) 기업 앤트로픽(Anthropic)이 미국 증시 상장을 위한 투자자 설명회에 돌입하며 초대형 기업공개(IPO)를 본격화했다. 공모 희망가격을 기준으로 한 기본 공모 규모는 최대 643억 5000만달러(약 86.4조원)에 달한다.기업용 AI 시장에서 성장해 온 앤트로픽이 공개 자본시장에 진입하면서 글로벌 AI 산업의 기업가치와 투자 수익성에 대한 평가가 새로운 국면을 맞게 됐다. 앤트로픽은 10일(현지시간) 클래스 A 보통주(Class A Common Stock)의 기업공개를 위한 로드쇼를 시작했다고 공식 발표했</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

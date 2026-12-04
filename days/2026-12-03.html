@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-03 (목)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-05.html">다음 날</a> · <a href="2026-12-02.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-03 (목) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>젠슨 황 엔비디아 CEO가 12시간 비공개 청문회에서 중국으로의 칩 유출을 인정하고, JD 밴스가 이사회에 복직을 압박했다고 증언했다.</li><li>트럼프 대통령이 인텔에 이어 엔비디아 지분 인수를 검토 중이라는 보도가 나와 정부의 반도체 산업 개입 범위가 주목된다.</li><li>버니 샌더스 상원의원이 AI를 &#39;국가 비상사태&#39;로 규정하고 의회에 대응을 촉구했다.</li><li>Perplexity가 오픈소스 도구 Cairn을 쓴 자율 AI 해커의 토큰 탈취 시도를 적발했다.</li><li>구글이 이전 세대보다 3배 빠른 음성 모델 Gemini 4 Live를 내놓고, 개발자용 &#39;프로액티브 비디오&#39; 옵션을 도입한다.</li><li>OpenAI 경제연구팀이 기업의 프론티어 추론 모델 사용이 늘고 있으며 직무와 역량별로 사용 양상이 다르다고 분석했다.</li><li>아마존이 두 종류의 AI 반도체를 결합한 추론 시스템 트레이니엄3SR을 공개하고, 2027년 출시할 트레이니엄4의 개발 성과도 발표했다.</li><li>삼성전자는 온디바이스용 &#39;zNAND-O&#39;, SK하이닉스는 데이터센터·에이전틱 AI용 &#39;HBF&#39;를 앞세워 포스트 HBM 낸드 경쟁에 들어갔다.</li><li>메타의 AI 에이전트 서비스 &#39;뮤즈&#39;가 이르면 이달 한국에 출시될 예정이어서, 네이버·카카오와 에이전트 시장 선점 경쟁이 예상된다.</li><li>EU의 금지 조치에도 딥페이크 &#39;누디파이&#39; 앱이 여전히 유통되고 있다고 WIRED가 지적했다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>젠슨 황 청문회와 엔비디아 정치 리스크</b><span class="refs"><a href="#a6">6</a><a href="#a15">15</a><a href="#a14">14</a></span><p>세계 최대 AI 칩 기업 CEO의 12시간 증언에 지분 인수 검토 보도까지 겹쳐 여러 매체가 다루며 대중의 관심이 높다.</p></li><li><b>샌더스의 &#39;AI 국가 비상사태&#39; 선언</b><span class="refs"><a href="#a8">8</a></span><p>유력 상원의원이 AI를 인류의 재앙 가능성으로 규정한 발언이라 대중적 파장이 크다.</p></li><li><b>AI 반대 논쟁과 내부 모델 공개 요구</b><span class="refs"><a href="#a5">5</a><a href="#a1">1</a></span><p>Hacker News에서 &#39;Objections to AI&#39;는 459점에 댓글 670개, 내부 모델 공개 요구는 311점을 얻어 개발자 사이에서 논쟁이 뜨겁다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>엔비디아를 둘러싼 정치·규제 압박</b><span class="refs"><a href="#a6">6</a><a href="#a8">8</a><a href="#a14">14</a><a href="#a15">15</a></span><p>젠슨 황 CEO가 청문회에서 중국 칩 유출을 인정했고, 트럼프 대통령은 엔비디아 지분 인수를 검토 중이다. 샌더스 의원은 AI를 국가 비상사태라고 규정했다. AI 반도체와 AI 자체를 보는 워싱턴의 시선이 빠르게 강경해지고 있다.</p></li><li><b>AI 악용과 안전 우려 확산</b><span class="refs"><a href="#a5">5</a><a href="#a9">9</a><a href="#a10">10</a><a href="#a11">11</a><a href="#a7">7</a></span><p>자율 AI 해커의 공격 시도가 적발됐고, EU 금지에도 딥페이크 누디파이 앱이 유통된다. 커뮤니티에서는 AI에 대한 반대 의견이 활발히 오가고 있다. 기술이 빨라지는 만큼 악용과 통제 문제도 함께 커지고 있다.</p></li><li><b>AI 반도체·메모리 인프라 경쟁</b><span class="refs"><a href="#a19">19</a><a href="#a20">20</a><a href="#a12">12</a><a href="#a13">13</a></span><p>아마존은 자체 칩 전략을 강화하고 있고, 삼성전자와 SK하이닉스는 낸드 기반 차세대 AI 메모리에서 맞붙는다. 추론 속도, 에너지 효율, 토큰당 비용이 핵심 과제다. 스마트폰에서 AI를 돌리는 온디바이스 사례도 나오고 있다.</p></li><li><b>AI 에이전트·모델 확산과 기업 도입</b><span class="refs"><a href="#a2">2</a><a href="#a4">4</a><a href="#a16">16</a><a href="#a18">18</a><a href="#a3">3</a></span><p>기업의 프론티어 모델 사용이 늘고, 구글은 더 빠른 음성 모델을 내놓았다. 메타 뮤즈의 한국 출시로 에이전트 시장 경쟁도 예고됐다. 델타항공과 콕스는 데이터와 보안 기반을 먼저 갖춰 오히려 도입 속도를 높였다.</p></li><li><b>최첨단 모델 공개와 AI 정책 논쟁</b><span class="refs"><a href="#a1">1</a><a href="#a7">7</a><a href="#a17">17</a></span><p>Anthropic과 OpenAI가 내부 모델을 공개해야 한다는 주장이 Hacker News에서 큰 호응을 얻었다. GameMaker는 Godot의 AI 정책을 채택해 일관성을 꾀했다. 모델 공개와 AI 사용 규범을 두고 개발자 커뮤니티의 관심이 높다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>기술 경쟁과 규제</b><p>AI 반도체는 기업 간 경쟁을 넘어 정부 지분 검토와 청문회 같은 정치·안보 사안이 되고 있다. 기업은 공급망과 수출 관리, 정부 관계를 더 신중하게 다뤄야 한다.</p></li><li><b>신뢰와 안전이 속도를 좌우</b><p>기업 현장에서는 데이터·보안 기반을 먼저 다진 쪽이 더 빨리 성과를 냈다. 한편 자율 AI 공격과 딥페이크 사례는 안전 대책이 도입 속도만큼 중요해졌음을 보여 준다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/03 05:28</span>
+        
+        <span class="score">14.3</span>
+      </div>
+      <a class="title" href="https://www.dwarkesh.com/p/no-internal-external-gap" target="_blank" rel="noopener">Anthropic and OpenAI should release their secret internal models</a>
+      <p class="summary">Hacker News 311점 · 댓글 146개 · https://news.ycombinator.com/item?id=50735572</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/03 05:00</span>
+        
+        <span class="score">13.6</span>
+      </div>
+      <a class="title" href="https://openai.com/index/the-demand-for-frontier-intelligence" target="_blank" rel="noopener">The demand for frontier intelligence</a>
+      <p class="summary">OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">WIRED</span>
+        <span>12/03 04:38</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/dont-panic-ai-is-still-too-lazy-to-improve-itself-for-now/" target="_blank" rel="noopener">Don’t Panic: AI Is Still Too Lazy to Improve Itself (For Now)</a>
+      <p class="summary">A new benchmark exposes some surprising weaknesses in the abilities of today’s most advanced models</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">The Verge</span>
+        <span>12/03 04:01</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1048977/google-gemini-4-live-launch" target="_blank" rel="noopener">Google says its new Gemini 4 voice model is faster — and can speak before you do</a>
+      <p class="summary">Google is launching Gemini 4 Live, the latest version of its voice AI model that the company says can respond three times faster than the previous generation. As part of this update, Google is rolling out a &#34;proactive video&#34; option to developers, which allows the AI chatbot to analyze a live camera…</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/02 23:34</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://eugenrochko.com/robots" target="_blank" rel="noopener">Objections to &#34;AI&#34;</a>
+      <p class="summary">Hacker News 459점 · 댓글 670개 · https://news.ycombinator.com/item?id=50729515</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/03 01:55</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/" target="_blank" rel="noopener">Nvidia CEO Jensen Huang’s hearing in a word: Yikes</a>
+      <p class="summary">In his 12-hour closed-door testimony, Huang admitted to chip diversion to China. He also testified that JD Vance had pressured Nvidia&#39;s board to reinstate him.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/02 23:48</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://gamemaker.io/en/blog/gamemaker-ai-contributions" target="_blank" rel="noopener">GameMaker adopts Godot&#39;s AI policy, hoping to establish consistency</a>
+      <p class="summary">Hacker News 182점 · 댓글 177개 · https://news.ycombinator.com/item?id=50729675</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/03 05:46</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/" target="_blank" rel="noopener">Bernie Sanders declares AI a ‘national emergency’ and calls upon Congress to ‘prevent a catastrophe for humanity’</a>
+      <p class="summary">The Senator&#39;s warning comes at a time when AI is front-of-mind on Capitol Hill as Nvidia CEO Jensen Huang testifies before various legislators.</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/03 04:29</span>
+        
+        <span class="score">11.5</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/" target="_blank" rel="noopener">Perplexity caught an autonomous AI hacker trying to steal tokens</a>
+      <p class="summary">The cyberattack targeting Perplexity was carried out using an open-source harness called Cairn, similar to the widely used Artex hacking tool.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">WIRED</span>
+        <span>12/03 01:53</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/deepfake-nude-ban-in-europe-not-working/" target="_blank" rel="noopener">Popular Deepfake ‘Nudify’ Apps Are Still Available in Europe Despite Ban</a>
+      <p class="summary">Despite a new prohibition, apps that remove people’s clothing using AI are still readily available from within the EU.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/03 05:50</span>
+        
+        <span class="score">14.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218043" target="_blank" rel="noopener">&#39;투자의 전설&#39; 워렌 버핏 별세...AI 잠재력·위험 경고 재조명</a>
+      <p class="summary">&#39;오마하의 현인&#39;으로 불리는 세계적인 투자자 워렌 버핏 버크셔 해서웨이 명예회장이 96세를 일기로 별세했다. 세계 정·재계 인사들의 추모가 이어지는 가운데, AI의 막대한 잠재력을 인정하면서도 기술이 인간의 통제를 벗어날 위험과 빅테크의 투자 경쟁을 경계했던 그의 발언이 재조명받고 있다.버크셔 해서웨이는 1일(현지시간) 공식 성명을 통해 버핏 명예회장이 평화롭게 세상을 떠났다고 발표했다.1930년 미국 네브래스카주 오마하에서 태어난 그는 1965년 경영난에 빠진 섬유업체 버크셔 해서웨이를 인수, 60년간 보험과 철도, 에너지 등을</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/03 04:28</span>
+        
+        <span class="score">14.5</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261203042822" target="_blank" rel="noopener">노트북 한 대로 30억 행 데이터 분석…AWS가 주목한 &#39;덕DB&#39;의 힘</a>
+      <p class="summary">[지디넷코리아][라스베이거스(미국)=한정호 기자] 아마존웹서비스(AWS)가 인수한 덕랩스의 오픈소스 데이터 분석 엔진 &#39;덕DB&#39;가 노트북 한 대로 30억 행 규모 데이터를 분석하는 기술력을 선보였다.컴퓨팅 자원 활용 효율을 높인 덕DB는 인공지능(AI) 에이전트 시대 데이터 분석 기술로 주목받고 있다.한네스 뮐라이젠 덕DB 공동창업자는 2일(현지시간) 미국 라스베이거스 베네시안에서 열린 &#39;AWS 리인벤트 2026&#39; 데이터·AI 기조연설에서 덕DB의 기술적 특징을 소개하고 대규모 데이터 분석을 직접 시연했다.뮐라이젠 공동창업자는 &#34;덕…</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/02 21:54</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261202215423" target="_blank" rel="noopener">&#34;스마트폰으로 번호판 0.1초내 판독&#34;...네오와인, &#39;누구차&#39; 앱 개발</a>
+      <p class="summary">[지디넷코리아]인공지능(AI)을 돌리려면 GPU 서버가 있어야 한다는 통념과 달리, 스마트폰 한 대만으로 번호판을 0.1초 안에 읽어내는 앱이 나왔다.네오와인(대표 이효승)은 온디바이스 인공지능(AI) 번호판 인식·주차 관리 앱 &#39;누구차&#39;를 구글 플레이스토어에 정식 출시했다고 2일 밝혔다. 이 앱은 2022년 출시돼 상대적으로 구형인 갤럭시 S22에서도 원활하게 돌아간다. 서버도, 인터넷 연결도, 촬영 버튼도 필요 없다. 시속 20km 이상으로 달리는 차 안에서 창밖 차량을 비춰도 작동한다.네오와인은 AI 전용 반도체(NPU)와 A…</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/03 06:31</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218044" target="_blank" rel="noopener">젠슨 황, GTC 깜짝 등장에 관객 환호...&#34;2주간 엔비디아가 그리웠다&#34;</a>
+      <p class="summary">젠슨 황 엔비디아 CEO가 불참 예정이었던 개발자 컨퍼런스 &#39;GTC DC&#39;에 깜짝 등장해 관객들의 환호를 받았다. 시그니처인 검은색 가죽 재킷 대신 파란색 재킷을 입고 무대에 오른 그는 자신의 퇴진 사태를 농담 소재로 삼아 웃음을 끌어냈으며, 신제품을 소개하면서 한결 편안한 모습을 보였다.황 CEO는 2일(현지시간) 미국 워싱턴에서 열린 GTC 행사 이틀째에 예고 없이 모습을 드러냈다. 엔비디아가 공개한 영상에는 그의 등장에 관객들이 박수와 환호를 보내는 모습이 담겼다.엔비디아는 이날 오전 9시30분 GTC 공식 앱을 통해 눈 모양</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/02 11:59</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218008" target="_blank" rel="noopener">트럼프, 인텔 이어 엔비디아 지분도 인수 검토</a>
+      <p class="summary">도널드 트럼프 미국 대통령이 연방정부 차원에서 엔비디아 지분을 확보하는 방안을 검토 중인 것으로 알려졌다. 지난해 인텔에 이어 세계 최대 AI 반도체 기업에도 직접 투자할 가능성이 제기되면서 미국 정부의 반도체 산업 개입이 어디까지 이어질지 주목된다.세마포는 1일(현지시간) 백악관 고위 관계자와 참모들을 인용, 엔비디아 지분 인수에 관한 트럼프 대통령의 최근 발언을 진지하게 받아들여야 한다고 보도했다. 아직 트럼프 대통령은 엔비디아 측에 이 문제를 제기하지는 않은 것으로 알려졌다.트럼프 대통령은 지난달 24일 뉴욕포스트와의 인터뷰에</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/03 04:18</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261203041548" target="_blank" rel="noopener">AI 도입 서두르지 않았더니 더 빨라졌다…델타항공·콕스의 역발상</a>
+      <p class="summary">[지디넷코리아][라스베이거스(미국)=한정호 기자] 글로벌 항공·자동차 기업들이 인공지능(AI) 에이전트 도입 과정에서 속도보다 신뢰성 확보를 우선하며 성과를 내고 있다.AI 에이전트 개발에 앞서 데이터 관리와 보안, 접근 권한 등 공통 기반을 구축해 오히려 서비스 출시 속도를 높이고 임직원 업무 생산성까지 끌어올린 모습이다.프란체스카 바스케즈 아마존웹서비스(AWS) 프론티어 AI 엔지니어링 및 서비스 담당 부사장은 2일(현지시간) 미국 라스베이거스에서 열린 &#39;AWS 리인벤트 2026&#39; 데이터·AI 기조연설에서 &#34;빠르게 만드는 것은…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/02 17:00</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261202000243" target="_blank" rel="noopener">[소프트웨이브 2026] SW R&amp;D 우수과제 선정…리벨리온·엘비에스테크 등 장관상</a>
+      <p class="summary">국산 인공지능(AI) 반도체를 구동하는 소프트웨어(SW), 휠체어 이용자의 안전한 이동을 돕는 내비게이션 등 올해의 SW 연구개발(R&amp;D) 우수성과 7건이 선정됐다. 2일 과학기술정보통신부와 정보통신기획평가원(IITP)은 서울 삼성동 코엑스에서 &#39;2026년도 SW R&amp;D 우수성과 시상식 및 기술성과 교류회&#39;를 열었다. 이번 행사는 SW 분야에서 성과를 낸 연구자와 연구개발 업무에 기여한 유공자를 격려하고, 연구진이 개발한 기술을 공유하는 자리다</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/02 14:53</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261202000353" target="_blank" rel="noopener">메타 뮤즈, 이달 韓 상륙 …국내 AI 에이전트 시장 지각변동 예고</a>
+      <p class="summary">메타의 인공지능(AI) 에이전트 서비스 &#39;뮤즈&#39;가 이르면 이달 한국에서 서비스를 시작한다. 몇몇 국내 기업과 서비스 제휴 등을 논의하고 있는 것으로 파악된다. 네이버와 카카오가 연내 AI 에이전트 서비스를 시작할 예정인 만큼 국내 AI 에이전트 시장 선점 경쟁이 가열될 전망이다. 2일 업계에 따르면 메타는 한국에서 이달 내 뮤즈 서비스를 출시하기 위해 국내 일부 플랫폼사들과 연동 서비스를 준비하고 있다. 일각에서는 기술적 문제로 출시가 지연될</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>12/02 08:42</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42983" target="_blank" rel="noopener">아마존, 초당 2200개 토큰 생성하는 AI 추론 시스템 ‘트레이니엄3SR’ 공개……차세대 트레이니엄4 연산 성능 10배 높인다</a>
+      <p class="summary">아마존이 인공지능(AI) 추론 과정에서 발생하는 메모리 병목현상을 해결하기 위해 서로 다른 두 종류의 AI 반도체를 결합한 새로운 컴퓨팅 시스템을 선보였다. AI 모델 학습에 이어 추론 속도와 에너지 효율, 토큰당 비용까지 최적화하는 자체 반도체 전략을 강화하고 있다.아마존은 1일(현지시간) 새로운 AI 추론 시스템 ‘트레이니엄3SR(Trainium3SR)’을 공개하고, 2027년 출시 예정인 차세대 AI 반도체 ‘트레이니엄4(Trainium4)’의 개발 성과를 발표했다. 범용 컴퓨팅 프로세서 ‘그래비톤5(Graviton5)’와 보</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/02 13:40</span>
+        
+        <span class="score">10.5</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261202000269" target="_blank" rel="noopener">HBM 이은 &#39;낸드 전쟁&#39;…삼성 &#39;zNAND-O&#39; vs SK &#39;HBF&#39; 격돌</a>
+      <p class="summary">삼성전자와 SK하이닉스가 &#39;포스트 HBM(Beyond HBM)&#39; 시대를 겨냥해 낸드플래시 기반 차세대 인공지능(AI) 메모리 전선에서 맞붙는다. 각각 온디바이스용 &#39;zNAND-O&#39;와 데이터센터·에이전틱 AI 중심의 &#39;고대역폭플래시(HBF)&#39;를 전면에 내세우며 뚜렷한 전략적 노선 차이를 드러냈다. 대한전자공학회 반도체소사이어티는 2일 서울 한국반도체산업협회에서 &#39;제7회 메모리 중심 컴퓨팅의 미래와 도전 워크샵&#39;을 개최했다. 이날 양사는 포스트 H</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

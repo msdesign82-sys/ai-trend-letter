@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-15 (일)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-16.html">다음 날</a> · <a href="2026-11-14.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-15 (일) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>젠슨 황이 엔비디아 CEO에서 갑작스럽게 퇴진하면서 엔비디아 주가가 6주 연속 하락해 2012년 이후 가장 긴 하락세를 기록했다.</li><li>CFO 콜레트 크레스가 임시 CEO에 올랐고, 황의 공격적 AI 투자와 고객사 금융 지원을 둘러싼 갈등이 드러나 투자 전략 변화가 주목된다.</li><li>엔비디아가 AI 스타트업에 자금을 대 자사 GPU를 사게 하며 희소성을 만들어냈다는 의혹이 해커뉴스에서 1010점으로 크게 논의됐다.</li><li>일론 머스크 등 기술계 인사들이 황 복직을 요구하는 청원에 서명했고, 서명은 11만 5천 건을 넘었다.</li><li>말레이시아가 메가스피드 계열사의 엔비디아 AI 칩 재수출 의혹 조사에 착수했고, 아시아 각국 정부도 칩 공급 약속을 확인하거나 영향을 점검하고 있다.</li><li>로이터 집계로 엔비디아 칩에 의존하는 중국 AI 프로젝트가 230억위안 이상이며, 미국의 수출 규제 강화 우려가 커졌다.</li><li>앤트로픽이 19일 나스닥 상장을 추진하며 목표 기업가치는 최대 1조4000억달러로, AI 거품론을 가늠할 시험대로 꼽힌다.</li><li>미국 ITAR 규정 등을 이유로 중국·홍콩 기관투자자는 앤트로픽 공모주 배정을 받기 어려워졌다.</li><li>AI를 이용한 랜섬웨어 공격이 늘고 있어, 숙련도가 낮은 공격자도 AI 도구로 큰 피해를 낼 수 있게 됐다.</li><li>해상 AI 데이터센터 스타트업 드로그가 2000만달러를 조달했고, JVP는 거대 모델보다 보안·특화 AI에 투자하겠다고 밝혔다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>젠슨 황 엔비디아 CEO 퇴진 파문</b><span class="refs"><a href="#a2">2</a><a href="#a5">5</a><a href="#a7">7</a><a href="#a13">13</a><a href="#a18">18</a></span><p>주가 급락, 복직 청원, CFO와의 갈등, 아시아 정부 대응까지 여러 매체가 다뤄 가장 큰 관심을 받는다.</p></li><li><b>엔비디아의 GPU 희소성 조작 의혹</b><span class="refs"><a href="#a4">4</a></span><p>해커뉴스에서 1010점과 댓글 608개를 얻어 커뮤니티 반응이 가장 뜨거웠다.</p></li><li><b>앤트로픽 나스닥 IPO</b><span class="refs"><a href="#a12">12</a><a href="#a16">16</a><a href="#a18">18</a></span><p>1조4000억달러 규모의 상장이 AI 거품론의 시험대로 여러 국내 매체에서 다뤄졌다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>젠슨 황 퇴진과 엔비디아 흔들림</b><span class="refs"><a href="#a5">5</a><a href="#a7">7</a><a href="#a13">13</a><a href="#a18">18</a><a href="#a4">4</a><a href="#a2">2</a></span><p>황의 갑작스러운 퇴진으로 주가가 급락했고, 임시 CEO가 된 CFO와의 투자 갈등이 드러났다. 복직 청원과 퇴진 이후 평가 기사도 이어지며 엔비디아의 방향에 관심이 쏠리고 있다. 다음 주 실적 발표가 시험대로 거론된다.</p></li><li><b>엔비디아 칩 수출 통제와 아시아 파장</b><span class="refs"><a href="#a2">2</a><a href="#a14">14</a><a href="#a19">19</a></span><p>황과 관련된 메가스피드 의혹 이후 칩 재수출 조사와 대중국 규제 강화 우려가 나왔다. 말레이시아는 직접 조사에 나섰고, 중국은 엔비디아 의존 프로젝트 규모가 부각됐다. 아시아 각국 정부가 공급 약속 확인과 영향 점검에 나선 상황이다.</p></li><li><b>앤트로픽 IPO와 AI 투자 열기 점검</b><span class="refs"><a href="#a12">12</a><a href="#a16">16</a><a href="#a18">18</a></span><p>앤트로픽의 초대형 IPO는 AI 수익성 의구심 속에서 거품론을 가를 사건으로 주목받는다. 미국 안보 규제로 중국계 투자자 배정이 제한되는 등 미중 기술 경쟁이 자본시장에도 번지고 있다. 엔비디아 실적과 함께 투자 수요를 가늠할 분수령이다.</p></li><li><b>AI 사업 모델과 인프라의 새 시도</b><span class="refs"><a href="#a1">1</a><a href="#a9">9</a><a href="#a11">11</a><a href="#a15">15</a><a href="#a20">20</a></span><p>해상 데이터센터, 전 세계 상품 데이터를 모으는 아마존의 계획 등 인프라와 데이터 확보 경쟁이 이어진다. 벤처투자자들은 거대 모델 대신 규제 산업용·보안 AI에 주목한다. 한편 실패·기대 미달 사례를 정리한 기사도 나왔다.</p></li><li><b>AI의 위험과 신뢰 문제</b><span class="refs"><a href="#a3">3</a><a href="#a6">6</a><a href="#a8">8</a><a href="#a10">10</a><a href="#a17">17</a></span><p>AI 기반 랜섬웨어, 항공 분야의 AI 도입, AI 기업 CEO에 대한 불신 등 AI 확산의 위험이 다뤄졌다. &#39;AI 슬롭&#39; 반대 선언과 AI 생성물 논란도 AI 콘텐츠에 대한 경계심을 보여준다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>AI 공급망의 인물·정책 의존</b><p>엔비디아 CEO 한 사람의 퇴진이 주가, 각국 정부 대응, 중국 프로젝트까지 흔들었다. AI 인프라가 소수 기업과 수출 규제에 얼마나 기대는지 드러난다.</p></li><li><b>AI 투자 검증의 시기</b><p>엔비디아 투자 방식 논란과 앤트로픽 IPO가 맞물리며 AI 투자 열기가 실제로 지속될지 시장이 확인하려 한다. 동시에 안보 규제는 투자 접근 자체를 가르고 있다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/15 02:30</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/" target="_blank" rel="noopener">The AI graveyard: a running list of projects and startups that didn’t make it</a>
+      <p class="summary">From Apple&#39;s repeatedly delayed Siri AI to OpenAI&#39;s messy &#34;super app&#34; launch, here&#39;s a look at the AI projects that shut down or missed expectations.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/15 01:34</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/14/asian-governments-react-to-nvidia-ceo-jensen-huangs-exit/" target="_blank" rel="noopener">Asian governments react to Nvidia CEO Jensen Huang’s exit</a>
+      <p class="summary">Some governments moved to confirm chip supply commitments, while others are monitoring the impact on local projects or addressing ongoing investigations.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">The Verge</span>
+        <span>11/15 00:00</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/podcast/1032907/helen-toner-openai-cset-ai-safety-policy-interview" target="_blank" rel="noopener">The OpenAI board member who fired Sam Altman says we still can’t trust AI CEOs</a>
+      <p class="summary">Today, I’m talking with Helen Toner, the executive director of the Center for Security and Emerging Technology at Georgetown University. This episode is part two of our series on AI in real life. Helen is a well-known figure in the AI safety and policy community, though she is perhaps best known for…</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/14 11:52</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://www.techpowerup.com/354814/nvidia-allegedly-engineered-scarcity-by-funding-ai-startups-to-buy-its-gpus" target="_blank" rel="noopener">Nvidia allegedly engineered scarcity by funding AI startups to buy its GPUs</a>
+      <p class="summary">Hacker News 1010점 · 댓글 608개 · https://news.ycombinator.com/item?id=50493251</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/15 06:41</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/14/elon-musk-other-tech-execs-sign-petition-calling-on-nvidia-to-reinstate-jensen-huang/" target="_blank" rel="noopener">Elon Musk, other tech execs sign petition calling on Nvidia to reinstate Jensen Huang</a>
+      <p class="summary">The petition had attracted more than 115,000 signatures as of Saturday afternoon.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">WIRED</span>
+        <span>11/14 22:00</span>
+        
+        <span class="score">10.4</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/beware-the-new-ai-fueled-ransomware-boom/" target="_blank" rel="noopener">Beware the New AI-Fueled Ransomware Boom</a>
+      <p class="summary">Fully automated ransomware hasn’t arrived—yet. But seemingly unsophisticated attackers are using AI tools to wreak havoc.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">The Verge</span>
+        <span>11/14 21:00</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1033781/nvidia-jensen-huang-last-visionary-showman-founder-ceo" target="_blank" rel="noopener">Jensen Huang and the decline of the visionary showman founder CEO</a>
+      <p class="summary">On January 6th, 2025, Nvidia CEO Jensen Huang got his rockstar moment at last. He strode triumphantly onstage, hand raised in the air, to the claps and cheers of a 14,000-person arena absolutely packed with influencers and fans, their faces awash in blue glow, as he made his entrance in a black leat…</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">WIRED</span>
+        <span>11/14 20:00</span>
+        
+        <span class="score">10.1</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/no-pilots-few-air-traffic-controllers-what-could-go-wrong/" target="_blank" rel="noopener">No Pilots. Few Air Traffic Controllers. What Could Go Wrong?</a>
+      <p class="summary">Normally, aviation is slow to embrace new technology—but AI has come for the skies.</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">The Verge</span>
+        <span>11/14 08:49</span>
+        
+        <span class="score">8.2</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1033697/amazon-world-product-graph-ai-search" target="_blank" rel="noopener">Amazon has a plan to index the world’s online shopping data</a>
+      <p class="summary">Amazon has plans to build a vault of data on every product sold anywhere on the internet, even products Amazon doesn&#39;t sell, and make the information available through its own site, according to Reuters. The project, called the &#34;World Product Graph,&#34; is meant to make it less likely that shoppers lea…</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/14 04:51</span>
+        
+        <span class="score">8.2</span>
+      </div>
+      <a class="title" href="https://www.slopmanifesto.com/" target="_blank" rel="noopener">No AI Slop: A Manifesto</a>
+      <p class="summary">Hacker News 216점 · 댓글 129개 · https://news.ycombinator.com/item?id=50488769</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/15 06:00</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261114222214" target="_blank" rel="noopener">바닷물로 전기 만들고 열 식힌다...해상 AI 데이터센터 나온다</a>
+      <p class="summary">[지디넷코리아]스타트업 드로그(Drogue)가 바다의 열로 전력을 생산하고 해수로 냉각하는 해상 AI 데이터센터 개발에 나섰다. 육상 전력망에 의존하지 않고 AI 추론에 필요한 전력과 냉각 수요를 바다에서 해결한다는 구상이다.14일 씨넷재팬에 따르면 드로그가 2000만달러를 조달했으며, 2028년 초 시제품 선박을 가동할 계획이다. 도요타자동차의 벤처캐피털인 도요타벤처스 드로그에 투자했다.도요타벤처스의 투자기업 소개에 따르면 드로그는 해양 열에너지를 활용해 해상에서 전력을 생산하는 시스템을 개발하고 있다. 육상 송전망 연결을 기다리…</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/14 10:53</span>
+        
+        <span class="score">13.1</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217402" target="_blank" rel="noopener">앤트로픽 IPO, 중국·홍콩 투자자 공모주 배정 제한…미국 안보 규제 영향</a>
+      <p class="summary">앤트로픽의 기업공개(IPO)에서 중국 본토와 홍콩 기관투자자들이 공모주를 배정받기 어려운 것으로 알려졌다. 미국의 방산 기술 수출 통제 규정이 제한 근거로 거론되면서, 미국과 중국의 AI 기술 경쟁이 첨단 AI 기업의 투자 시장에도 영향을 미치고 있다.블룸버그는 13일(현지시간) 소식통들을 인용해 일부 투자은행이 앤트로픽 IPO에 참여하려는 중국과 홍콩 기관투자자의 주문을 거절하거나 실제 주식을 배정받기 어려울 것이라고 안내했다고 보도했다. 미국의 국제무기거래규정(ITAR)이 이러한 제한의 근거 중 하나로 거론됐다.ITAR는 미국의</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/14 16:49</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217406" target="_blank" rel="noopener">젠슨 황 투자에 제동 걸었던 CFO가 후임으로…엔비디아 전략 바뀌나</a>
+      <p class="summary">젠슨 황 전 엔비디아 CEO가 대규모 AI 투자에 제동을 걸었던 콜레트 크레스 최고재무책임자(CFO)를 회의에서 공개적으로 깎아내렸던 사실이 드러났다. 황의 공격적인 투자 전략을 견제해 온 크레스가 임시 CEO에 오르면서, 엔비디아의 AI 산업 투자 방식에도 변화가 생길지 주목된다.월스트리트저널(WSJ)과 로이터는 13일(현지시간) 복수의 소식통을 인용, 황 전 CEO와 크레스 임시 CEO가 엔비디아의 대규모 AI 투자와 고객사 금융 지원 문제를 놓고 여러 차례 충돌했다고 보도했다.이에 따르면, 황 전 CEO는 지난 8월 주요 재무</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/14 15:53</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217405" target="_blank" rel="noopener">말레이시아, 메가스피드 AI 칩 재수출 의혹 조사 착수</a>
+      <p class="summary">말레이시아 정부가 싱가포르 클라우드 컴퓨팅 기업 메가스피드의 현지 계열사가 수입한 엔비디아 AI 칩의 재수출 여부를 조사하고 있다. 젠슨 황 전 엔비디아 CEO와 관련된 의혹으로 주목받은 메가스피드가 미국의 반도체 수출 통제를 우회하는 데 활용됐을 가능성이 제기되자, 말레이시아 정부도 직접 칩 유통 경로 확인에 나선 것이다.말레이시아 투자통상산업부는 13일(현지시간) 세관 당국과 함께 메가스피드 계열사인 스피드매트릭스(Speedmatrix)가 수입한 AI 칩과 서버가 다른 국가로 재수출됐는지, 관련 거래가 자국 법률을 준수했는지 조</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/14 14:59</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261112171732" target="_blank" rel="noopener">이스라엘 JVP &#34;AI 모델 대신 보안·특화AI에 투자 집중&#34;</a>
+      <p class="summary">[지디넷코리아][텔아비브(이스라엘)=박광하 기자] 이스라엘 벤처캐피털인 예루살렘벤처파트너스(JVP)는 유행을 따르지 않는다. 예를 들자면 챗GPT 같은 거대 인공지능(AI) 모델을 만드는 회사에는 투자하지 않는다. 이들의 눈은 보험, 금융처럼 규제가 많은 산업에 AI를 접목한 곳, 사람 대신 일을 처리하는 &#39;AI 에이전트&#39;를 지키는 보안 회사를 주시하고 있다.JVP는 12일(현지시간) 이스라엘 외교부가 초청한 해외 기자단과 만나 지금까지의 활동과 앞으로의 계획을 소개했다.JVP는 1993년 에렐 마갈릿이 세웠다. 지금까지 160곳…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/14 15:00</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261113000193" target="_blank" rel="noopener">[ET시선] 1.4조달러 앤트로픽 IPO 뒤에 놓인 거대한 청구서</a>
+      <p class="summary">오픈AI와 함께 생성형 인공지능(AI) 시장 양대 축으로 꼽히는 앤트로픽의 초대형 기업공개(IPO)를 앞두고 시장의 시선이 쏠리고 있다. AI 산업 수익성에 의구심이 커지는 상황에서 앤트로픽이 기대만큼 높은 가치를 인정받고 흥행에 성공한다면 그동안 불거진 거품론을 불식시킬 수 있다. 나아가 AI 투자 열풍과 생태계 지속가능성을 보여주는 근거가 될 수 있다. 앤트로픽은 오는 19일 미국 나스닥 상장을 추진하고 있다. 목표 기업가치는 최대 1조40</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/14 22:30</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261113000179" target="_blank" rel="noopener">“이게 게임이라고?”…실사 같은 &#39;GTA 6&#39; 영상</a>
+      <p class="summary">전 세계 게이머들의 기대를 모으고 있는 &#39;GTA6&#39;의 새로운 게임 영상이 화제입니다. 지난 11일 SNS에 공개된 영상에는 미국 마이애미를 배경으로 한 게임 속 가상 도시 &#39;바이스 시티&#39;의 모습이 담겼습니다. 마치 실제 촬영 영상처럼 보이는 이 장면은 지난 10월 마이애미에서 진행된 GTA 6 자동차 홍보 행사 당시의 모습을 게임 속에 재현한 것으로 보입니다. 영상을 본 일부 누리꾼들은 실제 촬영 영상이거나 AI로 생성한 영상이 아니냐는 반응을</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">블로터</span>
+        <span>11/14 16:00</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=678625" target="_blank" rel="noopener">엔비디아 실적·앤트로픽 IPO, AI 투자 열기 가늠할 분수령</a>
+      <p class="summary">다음 주 시장의 기대를 모으고 있는 앤트로픽의 기업공개(IPO)와 위기에 직면한 반도체기업 엔비디아의 분기 실적 발표가 예정돼있어 인공지능(AI) 투자 수요가 시험대에 오르게 됐다. 13일(이하 현지시간) 블룸버그통신에 따르면 엔비디아 주가는 전날 젠슨 황 전 최고경영자(CEO)의 갑작스러운 퇴진 이후 하락세를 이어갔다. 이에 지난해 4월 도널드 트럼프 미국 대통령의 대규모 관세 정책 발표 이후 18개월여 만에 최악의 주간 낙폭을 기록했다. 또한 엔비디아 주가는 6주 연속 떨어져 2012년 이후 가장 긴 하락세를 기록했다. 이번 주</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/14 11:20</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261114000015" target="_blank" rel="noopener">로이터 “엔비디아 의존 中 AI 프로젝트 규모 4조6000억원 이상”</a>
+      <p class="summary">중국 내 인공지능(AI) 프로젝트 중 엔비디아 칩에 의존하는 규모가 230억위안(약 4조6000억원) 이상이라는 외신 집계가 나왔다. 젠슨 황 엔비디아 전 최고경영자(CEO) 스캔들 이후 미국의 대(對) 중국 수출 규제가 강화될 수 있다는 우려가 나오고 있어, 중국 내 AI 프로젝트 영향에 이목이 집중된다. 로이터통신은 13일(현지시간) 중국 내 조달공고·투자계획·건설계약·기업공시 등 150여건 자료를 토대로 엔비디아 칩에 기반을 둔 AI 프로</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/14 19:10</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261114191001" target="_blank" rel="noopener">VKAISS 2026, 베트남과 한국의 AI 및 반도체 협력 강화</a>
+      <p class="summary">[지디넷코리아]하노이, 베트남 2026년 11월 14일 /PRNewswire/ -- 제1회 베트남-한국 AI-반도체 서밋(Vietnam – Korea AI – Semiconductor Summit, VKAISS 2026)에 50개가 넘는 양국의 반도체 기업과 연구기관, 대학, 지방정부를 대표하는 400명 이상의 관계자가 참석했다. 베트남 과학기술부(Ministry of Science and Technology), 주베트남 대한민국대사관, 박닌시, 한국팹리스산업협회(Korea AI Semiconductor Fabless Industr…</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-02 (월)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-03.html">다음 날</a> · <a href="2026-11-01.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-02 (월) · 20건 선정 (해외 6 · 국내 14)</p>
+  </header>
+
+  
+  
+
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/02 06:55</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/01/openai-might-rebrand-its-data-centers-as-ai-compute-campuses/" target="_blank" rel="noopener">OpenAI might rebrand its data centers as ‘AI compute campuses’</a>
+      <p class="summary">Data centers are deeply unpopular. But what if we called them something else?</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/02 05:57</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/01/ai-can-make-tech-ceos-lives-easier-what-about-everyone-else/" target="_blank" rel="noopener">AI can make tech CEOs’ lives easier. What about everyone else?</a>
+      <p class="summary">On Equity, we discuss why tech CEO statements can seem so tone deaf.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">WIRED</span>
+        <span>11/01 19:30</span>
+        
+        <span class="score">10.0</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/chatbots-are-leading-hikers-astray-with-dangerous-consequences/" target="_blank" rel="noopener">Chatbots Are Leading Hikers Astray, With Dangerous Consequences</a>
+      <p class="summary">Outsourcing planning to AI can lead people to surrender their own critical thinking, which can have potentially deadly results in places like the backcountry.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/01 15:06</span>
+        
+        <span class="score">10.0</span>
+      </div>
+      <a class="title" href="https://nolanlawson.com/2026/10/28/the-ai-cost-of-javascript-frameworks/" target="_blank" rel="noopener">The AI cost of JavaScript frameworks</a>
+      <p class="summary">Hacker News 269점 · 댓글 206개 · https://news.ycombinator.com/item?id=50323088</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/01 06:49</span>
+        
+        <span class="score">8.1</span>
+      </div>
+      <a class="title" href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits" target="_blank" rel="noopener">ChatGPT and Codex usage limits merging</a>
+      <p class="summary">Hacker News 212점 · 댓글 159개 · https://news.ycombinator.com/item?id=50320588</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/01 06:07</span>
+        
+        <span class="score">7.8</span>
+      </div>
+      <a class="title" href="https://mashable.com/tech/anthropic-takes-steps-to-block-video-game-cloning-and-reverse-engineering" target="_blank" rel="noopener">Anthropic takes steps to block Claude from reverse-engineering video games</a>
+      <p class="summary">Hacker News 179점 · 댓글 112개 · https://news.ycombinator.com/item?id=50320255</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/01 20:11</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216865" target="_blank" rel="noopener">딥시크, 코딩 &#39;슈퍼 에이전트&#39; 공개…6개월 만에 추격 기반 구축</a>
+      <p class="summary">딥시크가 여러 코딩 작업을 자동으로 관리하는 &#39;슈퍼 에이전트&#39;를 공개하며 앤트로픽의 &#39;클로드 코드&#39;와 오픈AI의 &#39;코덱스&#39; 추격에 나섰다. 지난 5월 전담팀 구성 이후 약 6개월 만에 자체 개발 도구와 팀 단위 업무 자동화 기술까지 선보였지만, 아직 연구용 프로토타입으로 실제 제품 경쟁력은 검증되지 않았다.딥시크 하네스 개발팀은 31일(현지시간) 공식 위챗 계정을 통해 &#39;슈퍼 에이전트 설계 탐구: 더 자율적인 에이전트 시스템을 향해&#39;라는 기술 문서를 발표했다. 이와 함께 새로운 구조를 구현한 &#39;DSH 슈퍼에이전트(dsh-supera</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/01 17:01</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216864" target="_blank" rel="noopener">핀란드, 구글 데이터센터 환경 훼손 의혹 수사…나무 40만그루 벌채 논란</a>
+      <p class="summary">핀란드 경찰이 구글의 AI 데이터센터 건설 과정에서 환경영향평가를 마치기 전에 대규모 산림을 벌채한 의혹에 대해 형사 수사에 착수했다. 구글이 핀란드에 150억달러(약 21조원)를 투자하겠다고 발표한 지 두 달도 지나지 않아 대규모 산림 훼손과 전력 소비를 둘러싼 논란이 커지고 있다.로이터와 가디언 등은 29일(현지시간) 핀란드 경찰이 북부 무호스(Muhos)에 건설 중인 구글 데이터센터 부지에서 환경법 위반 혐의를 조사하기 시작했다고 보도했다. 수사 대상은 구글의 현지 자회사 투이케 핀란드(Tuike Finland)로, 경찰은 환</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/01 17:00</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261030000211" target="_blank" rel="noopener">국방으로 넓어지는 로봇 시장…주파수·실증·표준화 등 과제</a>
+      <p class="summary">로봇 산업이 제조·물류를 넘어 국방 분야로 확대되면서 국내 기업에 새로운 시장이 열리고 있다. 군의 로봇 도입이 본격화하는 가운데 기술 표준화와 현장 실증, 중소기업의 공급망 진입이 주요 과제로 떠올랐다. 1일 업계에 따르면 국방 분야에서는 무인지상차량(UGV)과 무인수상정 등에 AI 기반 자율제어와 통합 지휘통제 기술을 적용하는 연구개발이 활발하다. LIG넥스원과 한화에어로스페이스 등 주요 방산기업은 무인체계의 자율주행과 다수 로봇의 통합 운</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/01 16:05</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216856" target="_blank" rel="noopener">오픈AI, 투자 유치 300억달러에서 200억달러로 축소...기업가치도 하향</a>
+      <p class="summary">오픈AI가 최근 기술주 하락과 AI 투자 열기 둔화 속에 신규 투자 유치 목표를 기존 300억달러(약 40조원)에서 200억달러(약 26조원)로 낮췄다. 목표 기업가치도 1조4000억달러(약 1866조원)에서 1조2500억달러(약 1666조원)로 하향 조정했다. 일부 투자자가 출자 규모를 줄이고 투자에 신중한 태도를 보이면서 당초 계획했던 자금 조달에 어려움을 겪는 모습이다.파이낸셜타임스(FT)는 31일(현지시간) 복수의 소식통을 인용, 오픈AI가 신규 투자 라운드의 목표액을 100억달러 줄인 200억달러로 조정했다고 보도했다. 이</p>
+    </li>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/01 16:08</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261101160859" target="_blank" rel="noopener">이재용, 日서 AI 반도체 승부처 점검…첨단 패키징 협력 강화</a>
+      <p class="summary">[지디넷코리아]이재용 삼성전자 회장이 일본 첨단 패키징 연구거점을 찾아 인공지능(AI) 반도체 경쟁력 확보를 위한 소재·공정 기술 개발과 현지 기업 협력 현황을 점검했다.삼성전자는 이 회장이 1일 일본 요코하마에 있는 &#39;어드밴스트 패키지랩(APL)&#39;을 방문했다고 밝혔다. 지난 9월 8일 공식 개소한 이후 약 두 달 만에 이뤄진 첫 현장 점검이다.이 회장은 연구진과 첨단 패키지 소재·공정 요소기술의 개발 상황을 살펴보고 일본 소재·부품·장비 업체들과의 협력 방안을 논의했다. AI 시대 반도체 경쟁력의 핵심으로 떠오른 첨단 패키징 기술…</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/01 16:10</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261101000090" target="_blank" rel="noopener">日 APL 찾은 이재용, AI승부처 &#39;첨단 패키징&#39; 챙겼다…소부장 협력 논의</a>
+      <p class="summary">이재용 삼성전자 회장이 일본 요코하마 첨단 반도체 패키징 연구거점을 직접 찾았다. AI 반도체 경쟁 승부처로 떠오른 첨단 패키징 기술 확보 상황을 챙기고, 일본 소재·부품·장비(소부장) 생태계와 협력 확대를 모색하기 위한 행보다. 삼성전자는 이 회장이 1일 요코하마 &#39;어드밴스트 패키지 랩(APL)&#39;을 방문해 차세대 패키징 요소기술 연구 현황을 점검했다고 밝혔다. 9월 8일 공식 개소한 이후 약 두 달 만에 이뤄진 첫 현장 경영이다. 이 회장은</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/01 15:36</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261101000098" target="_blank" rel="noopener">&#39;아이폰 듀오&#39; 악재에도 주가는 달랐다… 애플, 엔비디아 제치고 시총 세계 1위 탈환</a>
+      <p class="summary">애플이 엔비디아를 제치고 세계 시가총액 1위 기업 자리를 되찾았다. 인공지능(AI) 투자에 막대한 자금을 쏟아붓는 빅테크 기업들의 수익성에 대한 우려가 커지면서, 상대적으로 AI 투자 지출을 억제해 온 애플이 투자자들의 주목을 받은 것으로 풀이된다. 지난달 31일(현지시간) 블룸버그통신에 따르면 애플의 주가는 전날 뉴욕증시에서 1.2% 하락했지만 시가총액은 5조300억달러(약 6719조원)를 기록했다. 반면 엔비디아는 주가가 4.2% 급락하면서</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/01 12:33</span>
+        
+        <span class="score">10.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261101120650" target="_blank" rel="noopener">AI 투자 열풍의 그늘…빅테크 곳간에 경고등</a>
+      <p class="summary">[지디넷코리아]알파벳, 아마존, 메타 등 주요 빅테크가 인공지능(AI) 데이터센터에 막대한 자금을 투입하면서 현금흐름이 악화하고 있다. 클라우드 사업은 빠르게 성장하고 있지만 일부 기업은 영업활동으로 벌어들인 현금보다 설비투자에 더 많은 자금을 사용하면서 투자비 회수와 수익성에 대한 우려가 커지고 있다.주요 하이퍼스케일러 4곳 중 3곳이 3분기 잉여현금흐름(FCF) 적자를 기록하면서 시장의 관심도 AI 투자 규모와 매출 성장률에서 실제 투자 성과와 현금 창출 능력으로 이동하는 모습이다.지난달 31일(현지시간) 블룸버그통신에 따르면…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/01 14:54</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42530" target="_blank" rel="noopener">AI가 과거 대화의 의미까지 찾아낸다…카카오, 한국어 특화 임베딩 모델 2종 오픈소스 공개</a>
+      <p class="summary">카카오가 이용자의 질문과 과거 정보 사이의 의미적 연관성을 분석하는 인공지능(AI) 임베딩 모델 2종을 오픈소스로 공개했다. 단어가 정확히 일치하지 않아도 관련 정보를 찾아내는 기술로, 개인화 AI 에이전트가 이전 대화와 이용자 정보를 필요한 순간에 검색하고 활용하도록 지원하는 것이 핵심이다.카카오는 30억 파라미터 규모의 &#39;카나나-2-3B-임베딩(Kanana-2-3b-embedding)&#39;과 13억 파라미터 규모의 &#39;카나나-2-1.3B-임베딩(Kanana-2-1.3b-embedding)&#39;을 허깅페이스(Hugging Face)에 지난</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/01 13:37</span>
+        
+        <span class="score">10.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42527" target="_blank" rel="noopener">&#34;13억 AI가 문서 읽고, 20억 파라미터 AI가 오류 잡는다&#34;…中 모델베스트, 검증형 문서 AI 오픈소스 공개</a>
+      <p class="summary">중국 AI 기업 모델베스트(ModelBest)와 오픈소스 연구 커뮤니티 오픈BMB(OpenBMB)는 지난 31일 문서 내용을 인식하는 AI 모델 ‘미니CPM-OCR 1.0(MiniCPM-OCR 1.0)’과 인식 결과를 원본과 비교해 오류를 검증하는 ‘미니CPM-OCR 제브(MiniCPM-OCR Jev)’를 오픈소스로 공개했다.이를 통해 문서 자동화의 정확성과 신뢰성을 높이는 새로운 접근법을 제시했으며, 두 모델은 각각 13억 개와 20억 개의 파라미터를 사용한다. 개발진은 상대적으로 작은 모델을 활용하면서도 복잡한 문서 인식과 오류</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/01 17:08</span>
+        
+        <span class="score">9.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261101160224" target="_blank" rel="noopener">AI 시대 개인정보 미래는…&#34;수집·제공 체계 &#39;처리&#39;로 묶자&#34;</a>
+      <p class="summary">[지디넷코리아]인공지능(AI) 시대에 개인정보 활용 동의 중심 체계라는 한계를 극복하기 위해서는 법적 근거와 보호조치를 손질해야 한다는 의견이 쏟아졌다. 수집, 제공을 따로 규율하는 체계를 하나로 통합하고, 이용자의 거부권을 바탕으로 &#39;정당한 이익&#39;을 폭넓게 인정하자는 이야기다. 정당한 이익이란 개인정보처리자가 동의 없이 개인정보를 처리할 수 있는 법적 근거다. 처리자의 이익 달성에 필요하고 정보주체의 권리보다 명백히 우선하며 합리적 범위를 넘지 않을 때 인정된다.행정안전부와 개인정보보호위원회가 1일 서울 서대문구 연세대 백양누리에…</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">블로터</span>
+        <span>11/01 18:00</span>
+        
+        <span class="score">9.2</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=677351" target="_blank" rel="noopener">약국 플랫폼 바로팜, 기업가치 2000억 평가…내달 코스닥 입성</a>
+      <p class="summary">약국 통합 플랫폼 기업 바로팜이 기관투자자 수요예측을 거쳐 최종 공모가를 1만6400원으로 확정했다고 1일 밝혔다. 바로팜은 약 2000억원 규모의 기업가치로 코스닥 시장에 진출한다.2019년 현직 약사인 김슬기 대표가 약국 현장의 비효율을 해소하기 위해 설립한 바로팜은 국내 최초 의약품 주문통합 솔루션을 시작으로 결제·반품·개국 지원·AI 의약품 식별까지 아우르는 약국 필수 인프라로 자리 잡았다.현재 전국 약국의 약 90%인 24787곳이 가입했으며, 누적 통합주문연결액(TGMV) 7.2조원, 재주문율 86%의 압도적인 네트워크를</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">블로터</span>
+        <span>11/01 17:54</span>
+        
+        <span class="score">7.7</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=677402" target="_blank" rel="noopener">AI로 문제 풀고 성과 공유…AX J커브 넘는 SKT 비결은 [현장+]</a>
+      <p class="summary">&#34;일찍 일어나는 새가 벌레를 잡는다&#34; 부지런한 사람이 기회를 먼저 잡고 좋은 결과를 얻는다는 의미의 격언이다. 일찍 일어나는 새처럼 SK텔레콤(SKT) 임직원들은 매주 수요일 아침 인공지능(AI) 관련 문제를 풀면서 서로의 노하우를 공유하는 등 전사 인공지능 전환(AX)에 속도를 내고 있다. 몇 시간 걸릴 심사·보고서도 &#39;뚝딱&#39;…AI 에이전트 미션 해보니지난달 30일 서울에서 약 1시간 30분을 달려 경기도 이천에 위치한 SKT 인재개발원에 도착했다. 이날 현장에선 국내 미디어를 대상으로 &#39;SKT AX Camp&#39;가 열려 사내 프로그</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/01 14:33</span>
+        
+        <span class="score">7.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42529" target="_blank" rel="noopener">서울시·서울대, 피지컬 AI 생활로봇 실증 본격화…서울 AI 허브에 전용 거점 구축</a>
+      <p class="summary">서울시가 서울대학교와 협력해 돌봄과 이동 보조 등 시민 생활에 필요한 피지컬 인공지능(Physical AI) 기술을 실제 환경에서 검증하고 사업화하는 전용 거점을 구축한다. 대학의 로봇 원천기술을 스타트업의 제품 개발과 현장 실증으로 연결해 연구 성과가 실제 생활서비스로 이어지는 산업생태계를 조성한다는 계획이다.서울시는 지난달 30일 서울대학교와 피지컬 AI 산업 육성을 위한 업무협약을 체결하고, 서울 AI 허브에 &#39;피지컬 AX 센터&#39;를 조성한다고 1일 밝혔다. 이번 협력의 핵심은 서울 AI 허브에 실제 주거환경을 재현한 생활로봇</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

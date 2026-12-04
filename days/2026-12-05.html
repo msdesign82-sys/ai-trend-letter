@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-05 (토)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-03.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-05 (토) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>젠슨 황 엔비디아 CEO가 상원 청문회에서 칩 밀수 의혹을 부인했지만 오히려 논란이 커졌고, 트럼프는 &#34;범죄는 없었다&#34;며 일단 옹호했다.</li><li>코스피가 5.01% 급락해 5,241.55로 마감했고, 차익실현과 AI 투자심리 악화가 겹치면서 삼성전자·SK하이닉스 등 반도체 대형주가 크게 떨어졌다.</li><li>TSMC가 미국 애리조나 공장에 1000억 달러를 추가 투자한다.</li><li>미니맥스가 중국산 AI 칩에 최적화한 2조7400억 매개변수 모델 M4를 공개했고, 미국 수출 규제 속에서도 엔비디아 GPU 기반 경쟁 모델을 넘는 효율을 냈다고 밝혔다.</li><li>인텔이 AI 반도체용 첨단 패키징 EMIB-T를 내년 본격 양산하며, 삼성전자·SK하이닉스·마이크론과 HBM 검증을 마쳤고 AWS·시스코·MS가 인텔 패키징을 채택했다.</li><li>EY 조사에서 기업 41%가 AI 에이전트에 중대한 의사결정을 맡겼고 99%가 문제나 아차사고를 겪었지만, 통제 체계를 갖춘 곳은 6%에 그쳤다.</li><li>OpenAI가 독립 평가기관의 자사 연구소 내 평가를 제한한다는 Apollo Research 임원의 문제 제기가 나왔다.</li><li>DoorDash가 &#34;자동화된 AI 도구&#34;를 쓴 해커에게 시스템을 뚫려 이용자 주소와 연락처 정보가 유출됐다고 밝혔다.</li><li>신세계그룹이 베이조스의 피지컬 AI 스타트업 프로메테우스에 투자했고, 취리히연방공대·애플의 AI 로봇견이 알프스 10km를 완주하는 등 피지컬 AI 움직임이 이어졌다.</li><li>MS는 1시간 음성을 6초 만에 변환하는 MAI Transcribe 2.5를, 카카오는 오디오 인코더 2종을 공개하는 등 음성 AI 모델 경쟁이 이어졌다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>젠슨 황 상원 청문회와 엔비디아 칩 밀수 논란</b><span class="refs"><a href="#a3">3</a><a href="#a8">8</a></span><p>TechCrunch와 The Verge 등 주요 매체가 다뤘고 대통령 발언까지 나오면서 엔비디아와 AI 칩 정책에 대한 관심을 끌었다.</p></li><li><b>AI가 NSA가 알던 암호 공격을 재발견했나</b><span class="refs"><a href="#a4">4</a></span><p>Hacker News에서 641점, 댓글 452개로 오늘 가장 뜨거운 반응을 얻었다.</p></li><li><b>GCP AI 알림 10시간 지연과 7만6천 달러 청구</b><span class="refs"><a href="#a5">5</a></span><p>Hacker News 540점, 댓글 307개로 클라우드 비용과 책임을 둘러싼 개발자들의 공감을 얻었다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>엔비디아 청문회와 칩 밀수 논란</b><span class="refs"><a href="#a3">3</a><a href="#a8">8</a></span><p>젠슨 황이 상원 은행위원회에서 칩 밀수 의혹을 해명하려 했지만 오히려 논란이 커졌다. 트럼프는 &#34;범죄는 없었다&#34;고 했으나 하루 전 입장과 엇갈려 엔비디아를 둘러싼 불확실성이 이어지고 있다.</p></li><li><b>AI 반도체 공급망 투자와 기술 경쟁</b><span class="refs"><a href="#a1">1</a><a href="#a11">11</a><a href="#a14">14</a><a href="#a16">16</a><a href="#a17">17</a></span><p>TSMC는 애리조나에 1000억 달러를 추가로 투자하고, 인텔은 EMIB-T 패키징 양산을 준비한다. 미니맥스는 수출 규제 속에서 중국산 칩에 최적화한 모델을 내놨다. 한국에서도 AIDC 세액공제를 반도체 수준으로 높이자는 주장이 나왔다.</p></li><li><b>AI 투자심리 흔들림과 증시 급락</b><span class="refs"><a href="#a12">12</a></span><p>한국 증시는 단기 급등 뒤 차익실현과 AI 투자심리 악화가 겹쳐 하루 5% 넘게 급락했다. 외국인 순매도와 반도체 대형주 약세로 매도 사이드카가 발동됐다.</p></li><li><b>AI 에이전트·보안·안전성 관리 문제</b><span class="refs"><a href="#a5">5</a><a href="#a6">6</a><a href="#a9">9</a><a href="#a18">18</a></span><p>기업들은 AI 에이전트에 중요한 결정을 맡기고 있지만 통제 체계를 갖춘 곳은 드물다. 해커의 AI 도구 악용, OpenAI 외부 평가 제한 논란, GCP 알림 지연 청구 사례도 AI 시대의 관리와 감독 문제를 보여 준다.</p></li><li><b>피지컬 AI와 음성 모델 등 AI 응용 확산</b><span class="refs"><a href="#a2">2</a><a href="#a10">10</a><a href="#a13">13</a><a href="#a15">15</a><a href="#a19">19</a><a href="#a20">20</a></span><p>베이조스의 프로메테우스 투자, AI 로봇견, 엣지용 피지컬 AI 모델이 나오며 AI가 현실 세계로 확장되고 있다. MS와 카카오는 음성 인식 모델 성능을 앞세워 경쟁하고, OpenAI는 캘리포니아 공공기관에 ChatGPT Enterprise 할인 제공을 내놨다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>기술 경쟁과 규제</b><p>AI 칩은 수출 규제와 밀수 논란, 대규모 현지 투자가 얽힌 정치·안보 사안이 됐다. 규제 환경이 기업의 투자와 모델 설계 방식까지 바꾸고 있다.</p></li><li><b>AI 도입과 통제</b><p>AI 에이전트 도입은 빠르지만 감독 체계는 뒤처져 있다. 에이전트 통제와 외부 평가의 독립성이 AI를 쓰는 조직의 핵심 과제로 떠올랐다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/05 07:07</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/" target="_blank" rel="noopener">TSMC adds $100B to Arizona factory because everyone is thirsty for chips</a>
+      <p class="summary">You want chips? TSMC is going to pour another $100 billion into its new Arizona chip factory.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/05 01:00</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://openai.com/index/expanding-ai-access-california-government" target="_blank" rel="noopener">Expanding AI access for California’s public servants</a>
+      <p class="summary">Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/05 03:52</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/" target="_blank" rel="noopener">Jensen Huang’s testimony has made Nvidia’s mess a lot bigger</a>
+      <p class="summary">Jensen Huang went to Capitol Hill to shut down a chip-smuggling story and it had the opposite effect.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/05 01:00</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://an.dywa.ng/ecc.html" target="_blank" rel="noopener">Did AI rediscover a cryptographic attack NSA had known since 2015?</a>
+      <p class="summary">Hacker News 641점 · 댓글 452개 · https://news.ycombinator.com/item?id=50762585</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/04 22:35</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/" target="_blank" rel="noopener">Google sent me to collections: GCP&#39;s 20-min AI alert fired 10h late ($76K bill)</a>
+      <p class="summary">Hacker News 540점 · 댓글 307개 · https://news.ycombinator.com/item?id=50760520</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/05 06:02</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/" target="_blank" rel="noopener">OpenAI is restricting its independent evaluators, Apollo Research exec says</a>
+      <p class="summary">OpenAI&#39;s pilot for hosting independent evaluators in its lab is already running into complaints.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/04 16:24</span>
+        
+        <span class="score">11.5</span>
+      </div>
+      <a class="title" href="https://www.noemamag.com/intellectual-debt-after-generative-ai/" target="_blank" rel="noopener">Intellectual Debt After Generative AI</a>
+      <p class="summary">Hacker News 418점 · 댓글 309개 · https://news.ycombinator.com/item?id=50757517</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">The Verge</span>
+        <span>12/05 03:45</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth" target="_blank" rel="noopener">Trump is flip-flopping on Jensen Huang — or is he?</a>
+      <p class="summary">President Donald Trump is sticking by embattled Nvidia CEO Jensen Huang - for now. Friday morning, after Huang&#39;s two-day grilling before the Senate Banking Committee, Trump told reporters that he came away from the hearings thinking there had been &#34;nothing criminal, certainly.&#34; Just one day earlier,…</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">The Verge</span>
+        <span>12/04 22:57</span>
+        
+        <span class="score">10.6</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach" target="_blank" rel="noopener">DoorDash systems were hacked using ‘automated AI tools’</a>
+      <p class="summary">DoorDash has revealed a data breach that exposed the address and contact information of its users after being hit by a cyberattack in November. According to the notice released by DoorDash, hackers accessed its systems using &#34;automated AI tools,&#34; and users who have had their information exposed have…</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">Hugging Face</span>
+        <span>12/05 00:30</span>
+        
+        <span class="score">10.3</span>
+      </div>
+      <a class="title" href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" target="_blank" rel="noopener">Ash: a leading Physical AI model built for the edge</a>
+      
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/04 17:21</span>
+        
+        <span class="score">14.1</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218100" target="_blank" rel="noopener">미니맥스, 중국산 AI 칩에 최적화한 &#39;M4&#39; 공개...2조7400억 매개변수</a>
+      <p class="summary">미니맥스가 중국산 AI 반도체에 최적화한 2조7400억개 매개변수 규모의 초대형 모델을 선보였다. 미국의 반도체 수출 규제로 첨단 AI 칩 확보가 어려운 상황에서도 모델 아키텍처와 추론 기술 개선을 통해 엔비디아 GPU를 사용하는 경쟁 모델을 뛰어넘는 처리 효율을 구현했다고 밝혔다.미니맥스는 3일(현지시간) 공식 블로그를 통해 차세대 멀티모달 모델 &#39;M4&#39;를 공개했다.M4는 전체 매개변수 2조7400억개, 토큰당 활성 매개변수 660억개의 전문가 혼합(MoE) 모델로, 최대 100만 토큰의 컨텍스트 창을 지원한다. 장시간 코딩과 에</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/04 21:03</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261204000340" target="_blank" rel="noopener">6일 동안 꿈을 꾼건가, 깨고 보니 악몽…“아침에 팔 걸” 코스피 희망고문에 팔지도 못했다</a>
+      <p class="summary">한국 증시가 단기 급등에 따른 차익실현과 인공지능(AI) 산업에 대한 투자심리 악화가 겹치면서 급락했다. 외국인 투자자들이 순매도로 돌아선 가운데 삼성전자와 SK하이닉스 등 반도체 대형주가 큰 폭으로 하락하면서 코스피와 코스닥 시장에 매도 사이드카가 잇따라 발동됐다. 4일 한국거래소에 따르면 코스피는 전 거래일보다 276.72포인트(5.01%) 하락한 5,241.55에 거래를 마쳤다. 지수는 1.83% 상승한 5,619.51로 출발해 장중 5,</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/04 11:28</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218094" target="_blank" rel="noopener">신세계그룹, 베이조스의 피지컬 AI 스타트업 프로메테우스에 투자</a>
+      <p class="summary">신세계그룹이 제프 베이조스 아마존 창업자의 미국 피지컬 AI 스타트업 &#39;프로메테우스&#39; 지분 투자에 참여했다.3일 신세계그룹 및 외신에 따르면 이마트 산하 미국 벤처투자 법인 퍼시픽얼라이언스벤처스(PAV)는 지난 6월 자기자본과 운용 펀드 자금을 투입해 프로메테우스의 지분을 확보했다. 투자 금액과 지분율은 공개되지 않았다.프로메테우스는 베이조스와 구글 생명과학 자회사 베릴리의 공동 창업자인 빅 바자즈가 세운 회사로, 두 사람이 공동 최고경영자(CEO)를 맡고 있다. 자동차·반도체 등 실물 제품의 설계와 제조를 자동화하는 AI 소프트웨</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/04 18:12</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261204172653" target="_blank" rel="noopener">&#34;AIDC 세액공제, 반도체 수준으로 높여야&#34;</a>
+      <p class="summary">[지디넷코리아]AI 데이터센터(AIDC) 구축 경쟁이 본격화하는 가운데 한국이 투자를 유치하려면 세액공제율을 반도체 수준으로 높이고, 코로케이션 AIDC에도 지원을 확대해야 한다는 주장이 나왔다. 대규모 AIDC에 전력을 안정적으로 공급할 수 있도록 전력망 접속·운영 기준인 그리드코드를 마련해야 한다는 의견도 제기됐다.조영임 가천대 교수는 4일 국회에서 열린 ‘AIDC 투자 활성화를 위한 제도 개선과 정책지원 실효성 토론회’에서 “세계적으로 AIDC를 유치하려는 돈이 움직이고 있다”며 “한국이 AIDC 투자를 유치하기 위해 세액공제…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/04 17:08</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218121" target="_blank" rel="noopener">MS, 1시간 음성을 6초 만에 텍스트로...&#39;MAI 트랜스크라이브 2.5&#39; 공개</a>
+      <p class="summary">마이크로소프트(MS)가 1시간 분량의 음성을 6초 이내에 텍스트로 변환하는 자체 AI 모델을 공개했다. 처리 속도는 경쟁 모델의 최대 8.7배에 달하며, 다국어 음성 인식 정확도 평가에서도 구글과 오픈AI 등의 모델을 앞섰다.MS는 3일(현지시간) 차세대 음성 인식 모델 &#39;MAI 트랜스크라이브 2.5(MAI Transcribe 2.5)&#39;를 출시했다고 밝혔다.기존 모델이 지원하던 60개 언어에서 단어 오류율(WER)을 23% 줄였으며, 지원 언어도 65개로 확대했다.여러 사람이 대화하는 복잡한 환경에서 발언자를 잘못 구분하는 비율도</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/04 17:00</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261204143035" target="_blank" rel="noopener">인텔, &#39;EMIB-T&#39; 내년 양산 본격화...메모리 빅3와 검증 완료</a>
+      <p class="summary">[지디넷코리아]인텔이 대면적 인공지능(AI) 반도체를 위한 최첨단 패키징 &#39;EMIB-T&#39;의 첫 고객사 설계를 마치고, 내년 본격적인 양산에 나선다. 삼성전자·SK하이닉스·마이크론 등 메모리 3사와의 고대역폭메모리(HBM) 검증도 이미 완료한 상황이다.인텔은 4일 &#39;첨단 패키징 라운드테이블’을 열고 EMIB-T(임베디드 멀티 다이 인터커넥트 브릿지-실리콘관통전극)의 핵심 기술력 및 개발 전략을 공개했다.인텔 파운드리 사업부에서 첨단 패키징 사업 개발 부문을 총괄하는 마크 P. 가드너 부사장은 &#34;EMIB-T의 첫 고객사 테이프 아웃(T…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/04 17:01</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261204000307" target="_blank" rel="noopener">인텔, AI 대응 첨단 패키징 강화 “내년 EMIB-T 대량 생산 전환”</a>
+      <p class="summary">인텔이 인공지능(AI) 반도체 시장의 핵심 경쟁력으로 떠오른 첨단 패키징 역량 강화에 속도를 내고 있다. 대형 빅테크 수주 성과를 공식화하는 한편, 초대형 패키지 로드맵과 글로벌 생산 거점 가동을 통해 파운드리 시장 내 입지를 굳힌다는 전략이다. 인텔 파운드리는 4일 아시아태평양·일본 미디어 라운드테이블에서 첨단 패키징 주요 성과와 향후 전략을 공개했다. 인텔은 아마존웹서비스(AWS), 시스코, 마이크로소프트(MS)가 인텔 첨단 패키징을 채택한</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/04 23:10</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261204231003" target="_blank" rel="noopener">EY 설문조사: 연결된 AI 에이전트 통제 체인을 갖춘 조직에서 비용 절감과 성장 재투자 보고 가능성 높아</a>
+      <p class="summary">[지디넷코리아] 조사 대상 조직 10곳 중 4곳 이상(41%)이 AI 에이전트에 중대한 비즈니스 의사결정 또는 승인 허용 거의 모든 조직(99%)이 지난 1년간 개입이나 시정 조치가 필요한 AI 에이전트 문제 또는 아차사고를 한 차례 이상 경험 에이전트의 작동을 모니터링하고 오류를 탐지 및 복구할 수 있다고 답한 조직은 6%로, 이러한 조직은 더 많은 권한을 위임하고 오류의 영향을 더 효과적으로 차단했으며 시간이나 비용 절감 성과도 더 크다고 보고 런던, 2026년 12월 3일 /PRNewswire/ -- EY가 오늘 제1회 에이전…</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/05 06:00</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261203000433" target="_blank" rel="noopener">스스로 길 찾는 AI 로봇견…알프스산맥 10km 완주</a>
+      <p class="summary">인공지능(AI)을 이용해 스스로 길을 판단하며 알프스산맥의 험준한 산길을 10km 이상 이동한 로봇견이 등장했습니다. 스위스 취리히연방공대와 애플 공동 연구진이 개발한 자율주행 기술 &#39;로암(ROAM)&#39;은 오픈AI의 GPT-4와 강화학습을 기반으로 한 로봇 제어 기술을 결합한 것입니다. 기존 로봇이 지형의 높낮이와 형태를 중심으로 이동 가능 여부를 판단했다면, 로암은 AI를 이용해 주변 상황과 잠재적인 위험 요소까지 파악합니다. 카메라로 촬영한</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>12/04 20:00</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=43049" target="_blank" rel="noopener">카카오, 멀티모달 AI의 ‘귀’ 오디오 인코더 2종 오픈소스 공개…한국어 음성 인식 오류율 68% 낮춰</a>
+      <p class="summary">카카오(대표 정신아)가 외부 오디오 인코더의 구조나 사전학습 가중치에 의존하지 않고 자체 개발한 음성 이해 기술을 공개하며 멀티모달 인공지능(AI) 생태계 확장에 나섰다.카카오는 자체 오디오 인코더 ‘카나나2 오디오 인코더(Kanana-2-audio-encoder)’ 2종을 허깅페이스(Hugging Face)에 오픈소스로 공개했다고 4일 밝혔다. 모델은 약 6억 파라미터 규모의 ‘미디엄 플러스(Medium Plus)’와 약 1억2000만 파라미터 규모의 ‘타이니(Tiny)’로, 자체 옴니 모델 ‘카나나-o(Kanana-o)’의 음성</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

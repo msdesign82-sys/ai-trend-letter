@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-10-26 (월)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-10-27.html">다음 날</a> · <a href="2026-10-25.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-10-26 (월) · 20건 선정 (해외 9 · 국내 11)</p>
+  </header>
+
+  
+  
+
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/26 06:31</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/25/grok-releases-the-first-seven-minutes-of-its-ai-generated-odyssey/" target="_blank" rel="noopener">Grok releases the first seven minutes of its AI-generated ‘Odyssey’</a>
+      <p class="summary">The footage looks okay, as long as you&#39;re not seeking artistry, inspiration, or human interest.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/26 01:57</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/25/ai-delivers-zero-financial-payoff-to-most-companies-according-to-apollo-economist/" target="_blank" rel="noopener">AI delivers ‘zero financial payoff’ to most companies, Apollo economist says</a>
+      <p class="summary">&#34;Despite massive investments and widespread hype around artificial intelligence, the technology has delivered zero financial payoff to corporate America outside of tech.&#34;</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/26 01:28</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://www.dailycal.org/news/campus/academics/ai-use-leads-uc-berkeley-math-professor-to-see-no-point-in-grading-homework/article_bdf1eae2-c08b-491f-b9f1-81a7cea177de.html" target="_blank" rel="noopener">AI use leads UC Berkeley math professor to see &#39;no point&#39; in grading homework</a>
+      <p class="summary">Hacker News 167점 · 댓글 251개 · https://news.ycombinator.com/item?id=50233304</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/25 23:10</span>
+        
+        <span class="score">10.6</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/25/the-hottest-ai-wearables-and-gadgets-you-should-know-about/" target="_blank" rel="noopener">The hottest AI wearables and gadgets you should know about</a>
+      <p class="summary">We compiled a list of all the hottest AI wearables, including Muse Charm, Bee, Friend, Plaud, and more.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">The Verge</span>
+        <span>10/25 22:25</span>
+        
+        <span class="score">10.5</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1018217/reddit-opensource-ai-ban" target="_blank" rel="noopener">r/opensource just banned AI, non-English speakers, and more</a>
+      <p class="summary">The mods at r/opensource posted new submission rules that, among other things, banned projects that use AI. The post made Saturday evening opens by saying, &#34;If your project uses AI, is made by AI, or is intended for AI, it&#39;s not welcome on r/opensource. AI, as it exists today, is incongruent to this…</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">The Verge</span>
+        <span>10/25 21:00</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/column/1017983/google-ai-search-online-publishing" target="_blank" rel="noopener">Google’s AI search changes upended online publishing</a>
+      <p class="summary">This is The Stepback, a weekly newsletter breaking down one essential story from the tech world. For more about AI&#39;s impact on the web, follow Emma Roth. The Stepback arrives in our subscribers&#39; inboxes on Sunday at 8AM ET. Opt in for The Stepback here. How it started The digital publishing industry…</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/25 08:11</span>
+        
+        <span class="score">10.1</span>
+      </div>
+      <a class="title" href="https://www.apricitas.io/p/ai-and-the-fall-of-the-creative-class" target="_blank" rel="noopener">America has lost 200k of jobs in media, film and the arts. How much is AI?</a>
+      <p class="summary">Hacker News 493점 · 댓글 532개 · https://news.ycombinator.com/item?id=50226419</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/25 10:33</span>
+        
+        <span class="score">10.0</span>
+      </div>
+      <a class="title" href="https://www.cerebras.ai/blog/how-we-deploy-trillion-parameter-frontier-models-on-cerebras" target="_blank" rel="noopener">Cerebras Deploys Trillion-Parameter AI Models</a>
+      <p class="summary">Hacker News 344점 · 댓글 125개 · https://news.ycombinator.com/item?id=50227356</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">WIRED</span>
+        <span>10/25 19:00</span>
+        
+        <span class="score">9.9</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/what-the-us-anti-data-center-movement-can-learn-from-everywhere-else/" target="_blank" rel="noopener">What the US Movement Against Data Centers Can Learn From Abroad</a>
+      <p class="summary">Paris Marx, author of Hyperscale, has been tracking global data center development for years. The US has a lot to learn from what’s happened everywhere from Ireland to New Zealand.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/25 16:50</span>
+        
+        <span class="score">14.1</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216625" target="_blank" rel="noopener">엔비디아, 로컬 에이전트·로봇 겨냥 4GB 모델 &#39;네모트론 3.5 볼트&#39; 출시</a>
+      <p class="summary">엔비디아가 로컬에서 적은 메모리로 자연스러운 대화와 작업 수행이 가능한 경량 온디바이스 AI 모델을 선보였다. 이번 모델은 음성·비전 모델과 함께 구동되는 기기 내 AI 시스템과 게임, 로봇 분야의 개발자가 성능과 메모리 사용량 사이의 균형을 맞추는 데 초점을 맞췄다.엔비디아는 23일(현지시간) 약 4GB의 메모리 환경에서 실행할 수 있도록 설계한 오픈소스 경량 언어모델 ‘네모트론 3.5 볼트 E4B 4GB(Nemotron 3.5 Bolt E4B 4GB)’를 공개했다. 특히 이번 모델은 윈도우 PC는 물론 엣지 컴퓨팅과 로보틱스 개</p>
+    </li>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/25 16:32</span>
+        
+        <span class="score">14.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216627" target="_blank" rel="noopener">리퀴드 AI, 실시간 추론 엔진 ‘RIPL’ 출시...AI 응답 지연 50ms 미만 겨냥</a>
+      <p class="summary">리퀴드 AI가 AI를 검색과 결제 등 실시간 업무에 적용할 수 있도록 추론 속도를 높인 엔진을 공개했다. 기존 대형언어모델(LLM)의 응답 지연 때문에 고전적인 머신러닝 기법을 주로 사용했던 업무에 해당 엔진을 도입하는 것이 목표다.리퀴드 AI는 22일(현지시간) 실시간 추론 엔진 ‘RIPL(Real-time Inference Pipeline)’을 출시했다고 밝혔다.RIPL은 오픈소스가 아닌 기업 고객을 위한 전용 상용 제품으로 제공되며, 구체적인 도입 가격은 리퀴드 AI 영업팀을 통해 문의해야 한다.리퀴드 AI는 자체 파운데이션</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/25 18:32</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216628" target="_blank" rel="noopener">[AI 모델 신작] 텐센트 월드 모델부터 잭 도시의 음성 AI까지 9종</a>
+      <p class="summary">■ 텐센트, 명령에 따라 장면 바꾸는 월드 모델 ‘Hy-Nomas’ 오픈소스화텐센트가 텍스트 명령과 카메라 움직임에 맞춰 영상을 이어 만드는 월드 모델 ‘Hy-Nomas’를 오픈소스로 공개했다. 사용자는 영상이 생성되는 도중 사물을 추가하거나 등장인물의 행동, 배경, 화풍을 바꿀 수 있다. 카메라 시점과 이동 경로도 지정할 수 있으며, 앞서 생성한 장면의 정보를 다음 구간에 활용하도록 설계했다. 모델 가중치와 실행 코드를 제공하고, RTX 4090 한 장에서 실행하는 저메모리 설정도 마련했다. Introducing Hy-Nomas:</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/25 15:28</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261025000081" target="_blank" rel="noopener">“한국증시 세계서 가장 싸고, 금융위기 떄만큼 싸다”…주가수익률 4배로 인니 절반</a>
+      <p class="summary">한국 증시가 올해 초 반도체 랠리로 세계 투자자들의 주목을 받던 시장에서 주요 증시 가운데 가장 낮은 밸류에이션을 받는 시장으로 급변했다. 외국인 매도세와 거시경제 불확실성, 인공지능(AI) 투자에 대한 우려가 맞물리면서 코스피의 주가수익비율(PER)이 금융위기 당시를 연상시키는 수준까지 떨어졌다. 최근 블룸버그통신이 집계한 데이터에 따르면 코스피의 12개월 선행 PER은 약 4배로 하락했다. 연초 시가총액이 1조달러를 넘었던 주요 증시 가운데</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/25 22:30</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261023000345" target="_blank" rel="noopener">사람 표정 따라하는 28cm AI 로봇</a>
+      <p class="summary">사람처럼 표정을 지으며 대화하는 탁상형 AI 로봇이 등장했습니다. 홍콩 로봇기업 피규로봇이 공개한 &#39;FR-NIA&#39;는 키 약 28cm의 AI 동반자 로봇으로 눈과 눈썹, 입을 움직여 표정을 짓습니다. 얼굴과 목에 총 10개의 자유도를 적용해 50가지 이상의 표정을 구현합니다. 내장 카메라로 사용자를 추적해 움직임에 맞춰 눈과 고개를 돌릴 수도 있습니다. 스마트폰 앱에서는 로봇의 표정과 움직임을 실시간으로 조작하거나 새로운 동작을 직접 만들 수 있</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/25 12:15</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261025000066" target="_blank" rel="noopener">반도체가 끌어올린 한국 경상흑자…독일·일본 합계 첫 추월</a>
+      <p class="summary">한국의 올해 2분기 경상수지 흑자가 독일·일본의 합계를 처음 넘어섰다. 반도체 수출호조에 힘입어 연간 경상흑자도 중국에 이어 세계 2위에 오를 전망이다. 다만 인공지능(AI) 투자둔화와 반도체 공급확대에 대비한 산업경쟁력 강화가 과제로 떠올랐다. 25일 한국은행 경제통계시스템에 수록된 국제통화기금(IMF) 통계를 분석한 결과, 한국의 2분기 경상흑자는 1166억3000만달러로 집계됐다. 통계가 확인되는 주요 36개국 가운데 중국(1937억200</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/25 10:22</span>
+        
+        <span class="score">11.5</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261024143929" target="_blank" rel="noopener">&#34;GPT-6보다 코딩 잘한다&#34;…중국 문샷AI, &#39;키미 K3.1 프로&#39; 출시</a>
+      <p class="summary">[지디넷코리아]중국 문샷AI가 오픈AI 최신 모델보다 높은 코딩 성능을 내세운 인공지능(AI) 모델 &#39;키미 K3.1 프로&#39;를 출시했다.24일 문샷AI에 따르면 전날 공개한 키미 K3.1 프로는 코딩 능력 평가인 &#39;터미널 벤치 4.0&#39;에서 65.7%를 기록했다. 오픈AI &#39;GPT-6 아스트라&#39;의 58.2%를 웃돌고 앤트로픽 &#39;클로드 오퍼스 5.5&#39;의 66.4%에 근접한 수치다.이번 모델은 지난 7월 공개한 키미 K3를 추가 학습해 개발했다. 약 3조 개 매개변수를 갖춘 대형 모델로 한 번에 최대 100만 토큰을 처리한다. 기존보다 코…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>10/25 22:24</span>
+        
+        <span class="score">11.5</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42425" target="_blank" rel="noopener">중국 AI 반도체 플랫폼 &#39;쿤룬신&#39;, 미니맥스 신모델 ‘M3.1 플래시’ 즉시 구동 성공</a>
+      <p class="summary">바이두(Baidu)의 인공지능(AI) 반도체 및 아키텍처 부문을 기반으로 하는 중국 AI 반도체 기업 쿤룬신(Kunlunxin)이 자국 AI 기업 미니맥스(MiniMax)의 최신 대형언어모델(LLM)을 공개 당일 자사 AI 가속기 플랫폼에서 구동하는 데 성공했다. 새로운 AI 모델이 등장하면 즉시 대응하는 &#39;데이 제로(Day 0)&#39; 호환성 확보를 통해 중국산 AI 반도체의 활용 범위를 확대하고, 해외 컴퓨팅 플랫폼에 대한 의존도를 낮추려는 움직임이다.쿤룬신은 지난 23일(현지시간) 미니맥스가 지난 19일 공개한 차세대 AI 모델 &#39;</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/26 01:42</span>
+        
+        <span class="score">11.0</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261026014235" target="_blank" rel="noopener">무보-신보, 선진감사 시스템 구축 맞손</a>
+      <p class="summary">[지디넷코리아]한국무역보험공사는 지난 23일 신용보증기금과 감사전문성을 높이고 내부통제체계를 고도화하기 위해 감사업무 협약을 체결했다고 25일 밝혔다.무보와 신보는 중동전쟁과 보호무역주 확산으로 통상환경 불확실성이 짙어진 가운데, 효율적이고 투명한 정책금융 지원에 필요한 감사업무 전문성 강화와 내부통제체계 고도화를 위해 협약을 체결했다.두 기관은 협약에 따라 ▲우수 감사사례 벤치마킹 ▲인공지능(AI)·빅데이터 등 IT 감사 기법 역량 강화 ▲감사활동 전문분야 인력지원 등 다양한 분야에서 협력하기로 했다.박성현 무보 상임감사는 “이번…</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/25 13:48</span>
+        
+        <span class="score">10.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261025111619" target="_blank" rel="noopener">오픈AI &#39;닷츠&#39; vs 앤트로픽 &#39;듀엣&#39;…내 일 맡길 AI 비서는</a>
+      <p class="summary">[지디넷코리아]퇴근길에도 내일 할 일이 머릿속을 맴돈다면 휴대전화로 일을 시킬 수 있는 인공지능(AI) 비서를 두면 어떨까.오픈AI와 앤트로픽이 사용자가 자리를 비운 동안에도 업무를 처리하는 AI 비서를 잇달아 선보였다. 오픈AI는 지난달 29일 &#39;닷츠&#39;를 공개했고 앤트로픽은 지난 21일(현지시간) &#39;클로드 듀엣&#39;을 시험 공개했다.김경훈 오픈AI코리아 대표는 지난 22일 &#39;오픈AI 데브데이 익스체인지: 서울&#39;에서 한국이 닷츠 주간 활성 이용자 수 기준 세계 3위라고 밝혔다. 공개한 지 한 달도 지나지 않아 한국이 주요 이용 국가에…</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>10/25 21:51</span>
+        
+        <span class="score">9.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42424" target="_blank" rel="noopener">&#34;AI, 지하 4km 광산에서도 45초 만에 결핵 선별한다&#34;...구글, 의료 AI로 글로벌 진단 격차 줄여</a>
+      <p class="summary">전문의가 부족한 아프리카 오지와 지하 4km 광산에서도 인공지능(AI)이 수십 초 만에 흉부 엑스레이 영상을 분석해 결핵 의심 환자를 찾아내는 시대가 열리고 있다. 구글이 의료영상 AI를 실제 진료현장에 적용하는 데 성공한 데 이어, 오픈소스 기반 의료 파운데이션 모델과 스마트폰 기침 소리 분석 기술을 결합해 글로벌 결핵 검진 체계의 혁신에 나섰다.구글 리서치(Google Research)는 현지시간 21일부터 24일까지 미국 워싱턴 D.C.에서 열린 감염병 전문 학술행사 &#39;아이디위크 2026(IDWeek 2026)&#39;을 계기로 의료</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

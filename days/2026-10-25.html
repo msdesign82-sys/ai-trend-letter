@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-10-25 (일)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-10-26.html">다음 날</a> · <a href="2026-10-24.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-10-25 (일) · 18건 선정 (해외 9 · 국내 9)</p>
+  </header>
+
+  
+  
+
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/25 04:47</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.apollo.com/wealth/insights-news/insights/daily-spark/no-signs-of-ai-payoff-outside-the-tech-sector" target="_blank" rel="noopener">No signs of AI payoff outside the tech sector</a>
+      <p class="summary">Hacker News 373점 · 댓글 354개 · https://news.ycombinator.com/item?id=50224463</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/25 04:00</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/24/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/" target="_blank" rel="noopener">The AI graveyard: a running list of projects and startups that didn’t make it</a>
+      <p class="summary">From Apple&#39;s repeatedly delayed Siri AI to OpenAI&#39;s messy &#34;super app&#34; launch, here&#39;s a look at the AI projects that shut down or missed expectations.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/25 01:00</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/24/blocks-new-voice-model-sounds-eerily-human/" target="_blank" rel="noopener">Block’s new voice model sounds eerily human</a>
+      <p class="summary">Block said that the voice model can run locally on a MacBook M4 Max</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/25 00:00</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/24/forced-to-pick-groks-ai-model-chooses-republicans-openais-picks-democrats/" target="_blank" rel="noopener">Forced to pick, Grok’s AI model chooses Republicans. OpenAI’s picks Democrats.</a>
+      <p class="summary">A new study found Grok&#39;s AI overwhelmingly recommends Republican candidates while OpenAI&#39;s GPT favors Democrats, with the two AI models disagreeing in more than 90% of nearly 500 election races.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">The Verge</span>
+        <span>10/25 06:29</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1018205/blue-planet-iii-authentic-organic-ai" target="_blank" rel="noopener">Blue Planet III is keeping the rough edges in the age of AI</a>
+      <p class="summary">BBC&#39;s Blue Planet III is looking to prove its authenticity by leaving in the less-than-perfect shots. Previous incarnations of the nature series were defined by their gorgeous, crystal-clear footage that seemed almost too good to be real. But one dead giveaway of AI is when things look too polished…</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">The Verge</span>
+        <span>10/25 03:32</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1018187/pennsylvania-ai-deceptive-advertising-act" target="_blank" rel="noopener">Pennsylvania will require labels on AI-generated ads</a>
+      <p class="summary">On Thursday, Pennsylvania Governor Josh Shapiro signed the Artificial Intelligence Deceptive Advertising Act into law, requiring disclosures on AI-generated ads. The law requires any ad - whether it&#39;s a still image, video, audio, or text - that &#34;has been significantly modified or generated by artifi…</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">WIRED</span>
+        <span>10/24 21:00</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/kernel-panic-the-php-meltdown-shows-how-ai-makes-bugs-more-exploitable/" target="_blank" rel="noopener">The PHP Meltdown Shows How AI Makes Bugs More Exploitable</a>
+      <p class="summary">Security researchers used AI tools to help uncover years-old vulnerabilities in the PHP web scripting language. Then the AI-assisted attacks began.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/24 18:58</span>
+        
+        <span class="score">9.4</span>
+      </div>
+      <a class="title" href="https://github.com/Zagitta/gpu-unlock" target="_blank" rel="noopener">GPU-unlock: FP/BF16 instruction issue rate on Nvidia 3000&#39;s cards</a>
+      <p class="summary">Hacker News 153점 · 댓글 59개 · https://news.ycombinator.com/item?id=50219700</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">The Verge</span>
+        <span>10/24 02:00</span>
+        
+        <span class="score">8.0</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/podcast/1017447/iphone-duo-ipad-review-score-vergecast" target="_blank" rel="noopener">The iPhone Duo should have been an iPad</a>
+      <p class="summary">We gave the iPhone Duo a 7 /10. But that wasn&#39;t always the score we planned, and it might not be the right score forever. Such are the challenges of reviewing - and assessing - a big, new idea about the most popular smartphone in history. On this episode of The Vergecast, David and Nilay […]</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/24 11:43</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216606" target="_blank" rel="noopener">딥시크·미니맥스, 중국 정부 AI 모델 해외 수출 승인 획득</a>
+      <p class="summary">중국의 딥시크와 미니맥스가 오픈소스 AI 모델의 해외 공개와 라이선스 제공을 위한 수출 등록 절차를 마쳤다. 중국 정부가 AI 기술 수출 통제 강화를 추진하는 가운데, 자국 기업의 해외 사업과 AI 모델 상용화는 계속 허용하겠다는 방침을 드러낸 것으로 풀이된다.중국 관영 CCTV 계열 소셜미디어 계정인 위위안탄톈은 22일 딥시크와 미니맥스가 AI 모델의 해외 사용 승인을 받았다고 발표했다.미니맥스도 이날 성명을 통해 중국 상무부의 기술 수출 등록을 완료했다고 밝혔다. 등록 대상은 최근 출시했거나 앞으로 공개할 일부 모델로, 오픈소스</p>
+    </li>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/24 17:30</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216608" target="_blank" rel="noopener">구글 클라우드, 에이전트 전용 &#39;컴퓨팅 엔진&#39; 출시…마이크로VM으로 보안 격리</a>
+      <p class="summary">구글 클라우드가 AI 에이전트마다 독립적인 가상 실행 환경을 제공하는 전용 컴퓨팅 서비스 &#39;에이전트 컴퓨트 엔진(Agent Compute Engine)&#39;을 공개했다. 실험실을 벗어나 기업 현장으로 진입하는 AI 에이전트의 보안 및 확장성 한계를 돌파하기 위한 승부수다. 각 에이전트에 하드웨어 수준으로 격리된 마이크로 가상머신(microVM)을 할당해 코드 실행과 브라우저 조작, 기업 업무 자동화 과정에서 발생할 수 있는 보안 위험을 원천 차단하는 것이 핵심이다.구글 클라우드는 22일(현지시간) AGNTCon·MCPCon 행사에서 ‘</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/24 16:18</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216607" target="_blank" rel="noopener">구글, 터미널서 AI 에이전트 다루는 &#39;제미나이 API CLI&#39; 오픈소스 공개</a>
+      <p class="summary">구글이 터미널에서 제미나이 API의 주요 기능을 사용할 수 있는 명령줄 도구(CLI) &#39;제미나이 API CLI(Gemini API CLI)&#39;를 공개했다. AI 에이전트가 간단한 명령어만으로 이미지와 영상, 음악을 생성하고 문서 분석과 음성 전사까지 수행할 수 있도록 지원한다.구글은 23일(현지시간) 제미나이 API CLI의 실험적 프리뷰 버전을 공개했다고 밝혔다. 이 도구는 별도의 의존성 설치 없이 실행할 수 있는 바이너리 형태로 제공되며, 맥OS와 리눅스, 윈도우에서 사용할 수 있다. 소스 코드로 직접 설치하는 방식도 지원한다.이</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/24 22:00</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261024160155" target="_blank" rel="noopener">&#39;중국판 엔비디아&#39; 캠브리콘, 매출 급등…&#34;국산화 노력 수혜&#34;</a>
+      <p class="summary">[지디넷코리아]중국 인공지능(AI) 반도체 팹리스 캠브리콘 3분기 매출이 급등했다고 사우스차이나모닝포스트(SCMP) 등이 23일(현지시간) 보도했다. 캠브리콘의 3분기 매출은 35억 3000만위안(약 6900억원)으로 전년 동기 대비 105% 뛰었다. 순이익은 148% 증가한 14억위안(2700억원)이다.캠브리콘은 지난 2016년 설립된 팹리스다. &#39;중국판 엔비디아&#39;로 불린다. AI 데이터센터와 에지 AI용 프로세서 &#39;MLU&#39; 시리즈를 개발해 왔다. 화웨이와 알리바바 등 현지 대형 IT 기업이 고객사다. 캠브리콘의 매출 급등은 AI…</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/24 15:00</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261023000248" target="_blank" rel="noopener">“한국, AI &#39;모럴 리더십&#39; 잡아야”…안전·신뢰를 수출 경쟁력으로</a>
+      <p class="summary">&#39;모럴(도덕적) 리더십&#39;을 바탕으로 인공지능(AI) 안전성과 신뢰를 확보하는 것이 한국 AI 산업의 새로운 경쟁력이 될 수 있다는 분석이 나왔다. AI 안전과 신뢰를 규제 대응 차원에 머물게 하지 않고, 세계 시장 진출을 위한 차별화된 경쟁력으로 활용해야 한다는 것이다. 전자신문 창간 44주년 특별기획 &#39;AI 세이프가드&#39; 기획 마무리 좌담회 참석자들은 글로벌 AI 주도권 경쟁 속에서 한국이 차별화한 위상을 확보하기 위한 전략을 논의했다. 변순용</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/24 13:51</span>
+        
+        <span class="score">10.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261024135151" target="_blank" rel="noopener">[안광섭 AI 진테제] 대규모 LLM이 불평등 증폭</a>
+      <p class="summary">[지디넷코리아]최근 모 언론사에 AI가 만든 세계에서 소수자가 지워진다는 연구가 소개됐다. 서울대 보건대학원 김승섭 교수 연구팀의 &#39;침묵의 설계자&#39; 연구다. 11월 5일 공개 강연 포스터 제목은 더 나아간다. &#34;대규모 언어모델은 어떻게 소수자를 지우고 불평등을 증폭시키는가.&#34; 소수자의 과소재현을 관찰한 실험과 현실의 불평등을 증폭시킨다는 주장 사이에는, 제목 하나로 건너뛸 수 없는 거리가 있다.필자는 연구진이 공개한 41쪽 한국어 발표자료와 깃허브 저장소, 김 교수의 공개 게시물을 기준으로 이 주장을 검토했다. 이 글이 묻는 것은…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/24 11:40</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261024000001" target="_blank" rel="noopener">상장 첫날 32% 폭락하더니 이틀 만에 시총 1조 회복…외신도 주목한 종목, 뭔데?</a>
+      <p class="summary">인공지능(AI) 인프라 기업 엘리스가 코스닥 상장 첫날 급락 이후 반등하며 이틀 만에 시가총액 1조원을 회복했다. AI 클라우드 사업의 빠른 성장과 수익성 개선이 투자심리를 뒷받침했지만, 공공기관에 집중된 매출 구조와 대규모 설비투자에 따른 자금조달 부담은 향후 기업가치를 좌우할 변수로 꼽힌다. 23일 한국거래소에 따르면 엘리스는 이날 오전 9시22분 기준 전 거래일보다 2.56% 오른 9만6000원에 거래됐다. 전날에는 17.15% 상승한 9</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/24 09:17</span>
+        
+        <span class="score">9.8</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261023193807" target="_blank" rel="noopener">LLM &#39;명령&#39;에 두 글자 추가했더니…로봇이 한 섬뜩한 행동</a>
+      <p class="summary">[지디넷코리아]오픈AI 챗GPT, 제미나이, 클로드 등 대규모 언어모델(LLM)의 보안 취약점을 악용하면 로봇이 위험한 행동을 하도록 유도할 수 있다는 연구 결과가 나왔다.과학매체 인터레스팅엔지니어링은 미국 뉴욕주립 빙햄턴대학교 연구진이 LLM 기반 로봇 제어 시스템의 보안 취약점을 입증하기 위해 진행한 인공지능(AI) 로봇 해킹 실험 결과를 공개했다고 최근 보도했다.연구진은 LLM에 악의적으로 심어 놓은 숨겨진 트리거 단어가 로봇을 기존 작업 계획에서 벗어나 위험한 행동을 하도록 유도할 수 있다는 사실을 확인했다.연구진은 LLM…</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>10/24 20:16</span>
+        
+        <span class="score">8.1</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42418" target="_blank" rel="noopener">오픈AI, “AI 안전성, 기업 혼자서는 확보 못 한다”…폴란드와 공동 검증체계 구축</a>
+      <p class="summary">인공지능(AI)이 고도화되면서 AI 안전성 확보가 개별 기업의 내부 검증을 넘어 국가 연구기관과의 공동 검증체계로 확대되고 있다. 특히 AI 에이전트의 자율성이 높아지고 사이버보안 위험이 복잡해지는 가운데, 첨단 AI 개발기업과 공공 연구기관의 협력이 새로운 안전성 확보 전략으로 부상하고 있다.오픈AI(OpenAI)는 23일(현지시간) 폴란드 국립연구기관 NASK(National Research Institute)와 AI 안전성 및 보안 분야의 공동연구를 모색하기 위한 협약을 체결했다고 밝혔다. 이 협력은 첨단 AI 시스템의 잠재적</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

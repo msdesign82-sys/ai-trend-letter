@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-10-23 (금)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-10-24.html">다음 날</a> · <a href="2026-10-22.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-10-23 (금) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/23 01:08</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://www.modelcompare.ai/blog/ai-models-controversial-take-on-humans" target="_blank" rel="noopener">Every AI model has the same &#34;controversial&#34; take on humans</a>
+      <p class="summary">Hacker News 532점 · 댓글 524개 · https://news.ycombinator.com/item?id=50197313</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">OpenAI</span>
+        <span>10/23 09:00</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://openai.com/index/openai-nask-ai-safety-security-partnership" target="_blank" rel="noopener">OpenAI and Poland’s NASK partner to advance AI safety and security</a>
+      <p class="summary">OpenAI and Poland’s NASK are partnering on AI safety, security, and technical research to strengthen safeguards and support a more resilient digital ecosystem.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">The Verge</span>
+        <span>10/23 21:00</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1015430/ai-retro-games-decomp-recomp-port" target="_blank" rel="noopener">Retro gaming is being overrun with AI</a>
+      <p class="summary">Retro video games are everywhere lately - especially in places where they aren&#39;t supposed to be. Halo in a web browser, Wind Waker on the iPhone, Super Smash Bros. in mixed reality. Over the past month or so, these kinds of unexpected projects have gone viral with incredible frequency thanks to new…</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/23 20:39</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://www.sverigesradio.se/artikel/chat-gpt-och-claude-forbjuder-regeringskansliet" target="_blank" rel="noopener">Swedish government offices to ban ChatGPT and Claude</a>
+      <p class="summary">Hacker News 209점 · 댓글 83개 · https://news.ycombinator.com/item?id=50207405</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>10/22 17:41</span>
+        
+        <span class="score">11.5</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/10/22/1146948/ais-hidden-storage-bill-what-inference-leaves-behind/" target="_blank" rel="noopener">AI’s hidden storage bill: What inference leaves behind</a>
+      <p class="summary">Ask most executives to picture the cost of AI and they’ll likely see GPUs—racks of accelerators with gigawatts of power—and a waitlist for silicon. But that picture leaves something out: Data storage costs. What happens to data after a model responds? Much of the back-end data that’s generated—from…</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">HF Daily Papers</span>
+        <span>10/23 09:00</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://huggingface.co/papers/2610.30926" target="_blank" rel="noopener">Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation</a>
+      <p class="summary">Factor-Aware Predictive Learning enables video diffusion transformers to leverage multimodal language model representations for sparse temporal inference and factor-aware cinematic control through staged grounding and optimization.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/23 02:44</span>
+        
+        <span class="score">10.5</span>
+      </div>
+      <a class="title" href="https://github.com/NVIDIA/OpenShell" target="_blank" rel="noopener">OpenShell – A safe, private runtime for fleets of autonomous AI agents</a>
+      <p class="summary">Hacker News 449점 · 댓글 202개 · https://news.ycombinator.com/item?id=50198675</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">HF Daily Papers</span>
+        <span>10/23 09:00</span>
+        
+        <span class="score">10.5</span>
+      </div>
+      <a class="title" href="https://huggingface.co/papers/2610.30181" target="_blank" rel="noopener">Deep Search in Real-World Web Environments</a>
+      <p class="summary">OpenDS-World introduces a live-web benchmark to evaluate autonomous multi-step deep search agents, revealing significant gaps between frontier models and human performance.</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/23 13:00</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/22/uber-rival-indrive-eyes-2027-robotaxi-tests-in-central-asia-with-pony-ai-and-nvidia/" target="_blank" rel="noopener">Uber rival inDrive eyes 2027 robotaxi tests in Central Asia with Pony.ai and Nvidia</a>
+      <p class="summary">inDrive plans to begin testing Pony.ai&#39;s robotaxis in Kazakhstan&#39;s capital in the first half of 2027.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/23 04:00</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/22/canva-releases-its-first-image-generation-model/" target="_blank" rel="noopener">Canva releases its first image generation model</a>
+      <p class="summary">Canva is making its new image model available to all users, promising better, more customizable performance at lower costs.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/23 17:36</span>
+        
+        <span class="score">14.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216591" target="_blank" rel="noopener">AWS, GPU 관리 없이 맞춤형 AI 학습하는 새 기능 공개</a>
+      <p class="summary">아마존웹서비스(AWS)가 기업이 GPU 인프라를 직접 관리하지 않고도 AI 모델의 학습 과정을 세밀하게 제어할 수 있는 기능을 선보였다. AI가 어떤 방식으로 답변을 생성하고 결과를 평가해 학습할지 개발자가 직접 설계하면, GPU 자원 할당과 학습 실행은 AWS가 맡는 방식이다. 기업별 업무에 특화된 AI 에이전트 개발을 간소화하려는 목적이다.AWS는 22일(현지시간) 머신러닝 개발 플랫폼 ‘아마존 세이지메이커 AI(Amazon SageMaker AI)’의 신규 기능인 ‘트레이닝 세션(Training Sessions)’을 정식 출시</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/23 17:16</span>
+        
+        <span class="score">13.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216601" target="_blank" rel="noopener">SK하이닉스, 미국 손자회사 솔리다임 IPO 검토 중단</a>
+      <p class="summary">SK하이닉스는 미국 낸드플래시 자회사 솔리다임의 프리IPO 및 기업공개(IPO) 검토를 중단한다고 23일 밝혔다.회사 측은 성장 가능성이나 투자 필요성이 달라진 것은 아니며, 최근 자본시장 여건과 주가 흐름을 고려할 때 IPO가 SK하이닉스와 기존 주주에게 가장 유리한 선택인지 재검토할 필요가 있다고 설명했다.솔리다임은 AI 메모리 수요 증가에 대응해 미국 내 신규 생산시설 확보를 추진해 왔다. SK하이닉스는 투자재원 마련을 위해 직접투자와 IPO 등을 비교 검토해 왔으며, 앞서 일부 외신에서는 솔리다임이 골드만삭스·모건스탠리를 주</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/23 17:06</span>
+        
+        <span class="score">13.9</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261023000331" target="_blank" rel="noopener">&#39;부커상&#39; 작가 로이 “AI에 내 장기를 적출 당했다”…앤트로픽 저작권 침해 비판</a>
+      <p class="summary">부커상 수상 작가 아룬다티 로이가 인공지능(AI) 기업 앤트로픽의 저작물 무단 활용을 강하게 비판했다. 자신의 작품도 AI 학습에 무단으로 사용됐다며 이를 단순한 저작권 침해를 넘어 인간의 창작 능력과 존엄성을 훼손하는 행위라고 주장했다. 로이는 지난 19일 미국 뉴욕에서 열린 강연과 15일 공개된 잡지 기고문을 통해 앤트로픽 등 AI 기업의 저작물 활용을 &#39;인류 문명에 대한 수탈&#39;이라고 규정했다. 그는 AI 개발을 규제하는 데 그치지 않고 이</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/23 15:31</span>
+        
+        <span class="score">13.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261023151045" target="_blank" rel="noopener">나스닥 흔든 AI 투자비…오픈AI도 몸값 눈높이 낮췄다</a>
+      <p class="summary">[지디넷코리아]인공지능(AI)에 쏟아부은 막대한 투자금을 회수할 수 있느냐는 우려에 미국 기술주가 급락했다.22일(현지시간) 로이터와 파이낸셜타임스(FT)에 따르면 AI 투자비 부담과 수익성 우려가 커지면서 나스닥 종합지수는 전 거래일보다 2.60% 하락했다. 메타와 AI 클라우드 기업 코어위브 주가는 각각 약 7%, 10% 떨어졌다. 비상장 기업 오픈AI도 신규 투자 유치 목표 기업가치를 1조 4000억 달러(1856조원)에서 1조 2500억 달러(약 1657억원)로 약 10.7% 낮춘 것으로 전해졌다.주요 반도체주도 하락했다.…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/23 12:39</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216571" target="_blank" rel="noopener">딥시크, IPO 앞두고 20조 대규모 투자 유치...상하이 증시 상장 가속</a>
+      <p class="summary">딥시크가 기업공개(IPO)를 앞두고 약 150억달러(약 20조원)의 신규 투자 유치에 성공했다. 당초 목표액의 거의 두 배에 달하는 자금을 확보하면서 기업가치를 끌어올리고, 내년 초 상하이 증시 상장에도 속도를 내고 있다.22일(현지시간) 월스트리트저널(WSJ)과 블룸버그 등에 따르면, 딥시크는 지난 7월부터 이달까지 진행한 두 번째 비공개 투자 라운드에서 150억달러를 조달했다.당초 목표액은 74억달러(약 10조원)였으나, 투자 수요가 늘면서 액수를 상향 조정했다. 최종 투자 규모와 세부 조건은 변경될 수 있다.이번 투자에는 중국</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">블로터</span>
+        <span>10/23 15:00</span>
+        
+        <span class="score">13.1</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=676552" target="_blank" rel="noopener">삼성 이건희, 불모지서 꽃피운 초격차…AI·문화 강국 이끌다</a>
+      <p class="summary">고(故) 이건희 삼성 선대회장이 반도체 불모지에서 일궈낸 ‘초격차’ 집념은 오늘날 대한민국을 글로벌 AI(인공지능) 첨단기술의 핵심 기지로 이끄는 원동력이 됐다. 1974년 한국반도체 인수부터 시작된 선제적 투자와 신경영 선언으로 다진 기술 역량은 AI 시대에 메모리 시장의 주도권 확보라는 결실로 이어졌다.이 선대회장은 AI는 물론 문화 강국으로 거듭나는 든든한 토대도 구축했다. 생전 모은 ‘KH 컬렉션’은 한국을 넘어 세계 무대에서 K컬처의 위상을 알리는 유산이 됐다. 국보급 문화재와 거장들의 명작으로 채워진 그의 컬렉션은 대규모</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/23 18:29</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261023182910" target="_blank" rel="noopener">&#34;AI 경쟁력 발목 잡는 데이터 규제 과감히 개선해야”</a>
+      <p class="summary">[지디넷코리아]국가 AI 경쟁력을 높이기 위해 데이터 활용 규제를 개선하고 AI 데이터센터 구축에 필요한 전력과 네트워크 인프라를 확충해야 한다는 의견이 거듭 제기됐다. 피지컬AI와 LLM 개발에 필요한 데이터 활용을 확대하고, 해외 AI 서비스 수요까지 수용할 수 있는 기반을 마련해야 한다는 것이다.한국인공지능법학회장을 맡고 있는 최경진 가천대 교수는 23일 과학기술정보방송통신위원회 국정감사 참고인으로 출석해 “현재 데이터가 발목을 잡고 있다는 얘기들을 많이 한다”며 “데이터가 좀 더 과감하게 쓰일 수 있어야 하는데 그렇지 못하면…</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/23 18:10</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261023181014" target="_blank" rel="noopener">이노디스크, 엣지 AI 비전 도입 가속화할 올인원 GMSL2™ Camera Starter Kit 출시</a>
+      <p class="summary">[지디넷코리아]타이베이 2026년 10월 23일 /PRNewswire/ -- 선도적인 글로벌 AI 솔루션 공급업체인 이노디스크(Innodisk)가 오늘 4개의 300만 화소 GMSL2™ 카메라 모듈, 캡처 카드(capture card), FAKRA 케이블 및 기타 필수 액세서리를 하나로 구성한 올인원 비전 솔루션 Innodisk GMSL2™ Camera Starter Kit를 발표했다. Innodisk, a leading global AI solution provider, today announced the Innodisk GMSL…</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/23 17:31</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261023000340" target="_blank" rel="noopener">오픈AI “韓 &#39;닷츠&#39; 이용자 수 세계 3위…AI에 높은 관심”</a>
+      <p class="summary">한국의 오픈AI 인공지능(AI) 비서 &#39;닷츠(dots)&#39; 주간 활성 이용자 수가 세계 3위로 집계됐다. 유료 구독 서비스인 &#39;챗GPT 프로&#39; 이용자 수도 세계 5위권에 들었다. 김경훈 오픈AI 코리아 총괄 대표는 22일 서울 라움 아트센터에서 열린 &#39;오픈AI 데브데이 익스체인지 서울&#39;에서 이 같은 AI 활용 현황을 공개하며 국내 이용자들이 AI에 높은 관심을 보인다고 설명했다. 그는 국내 개발자들의 AI 활용 경험이 제품 개선에 반영되고 있다고</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/23 17:28</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261023000338" target="_blank" rel="noopener">SK하이퍼, 글로벌 투자 유치 착수…내년 첫 매출 목표</a>
+      <p class="summary">SK텔레콤 인공지능(AI) 데이터센터 사업개발 전문회사 SK하이퍼가 2035년까지 국내에 15GW(기가와트) 규모의 데이터센터를 구축하기 위해 글로벌 빅테크 기업과 투자자를 대상으로 자금 유치에 나섰다. 23일 블룸버그통신에 따르면 정석근 SK하이퍼 최고경영자(CEO)는 최근 인터뷰에서 잠재적 파트너들과 데이터센터 구축을 위한 자금 조달 방안을 논의하기 시작했다고 밝혔다. 정 CEO는 1단계인 5GW 규모의 데이터센터 구축에 장비 비용을 포함해</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

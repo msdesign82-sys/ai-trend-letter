@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-12 (목)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-13.html">다음 날</a> · <a href="2026-11-11.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-12 (목) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>앤트로픽이 IPO 로드쇼를 시작하고 42분 영상으로 1조달러 넘는 기업가치의 근거를 투자자에게 설명했다.</li><li>TSMC가 자체 칩 개발에 나선 오픈AI와 앤트로픽에 각각 최대 5억달러, 총 10억달러까지 투자하기로 했다.</li><li>AI 에이전트가 미지의 마야 유적지를 찾아냈다는 글이 해커뉴스에서 890점을 얻으며 크게 화제가 됐다.</li><li>구글이 멀티모달 의사결정용 Gemini Decisions API를 공개했다.</li><li>구글 딥마인드가 DNA 변이가 세포 유형별로 질병에 미치는 영향을 예측하는 AlphaGenome 2를 발표했다.</li><li>데이터센터 붐이 지역 반대, 인허가 지연, 전력 부족에 부딪혀 발표된 프로젝트 상당수가 건설되지 못할 수 있다.</li><li>삼성 계열사가 추진하는 미국 AI 인프라 사업에서 전력 공급사 비스트라가 자금 납입을 연기하는 등 불확실성이 커졌다.</li><li>중국 문샷AI가 수출 규제 대상인 엔비디아 B300을 중국 내에서 임대하려 했다는 금융 문서가 블룸버그 보도로 드러났다.</li><li>젠슨 황 CEO의 혼외 관계 인정과 중국 정보기관 연루 의혹으로 엔비디아 내부에서 리더십 우려가 커지고 있다.</li><li>유나이티드항공이 개인정보와 규제 문제를 이유로 개인 AI 에이전트의 항공권 예약을 허용하지 않겠다고 밝혔다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>AI 에이전트가 찾아낸 미지의 마야 유적지</b><span class="refs"><a href="#a6">6</a></span><p>해커뉴스에서 890점과 댓글 321개를 얻어 개발자 커뮤니티의 관심이 가장 뜨거웠다.</p></li><li><b>앤트로픽 IPO 로드쇼와 TSMC의 AI 기업 투자</b><span class="refs"><a href="#a11">11</a><a href="#a12">12</a></span><p>기업가치 1조달러 이상을 내세운 앤트로픽의 IPO와 TSMC의 오픈AI·앤트로픽 투자라는 굵직한 자본시장 소식이다.</p></li><li><b>Gemini Decisions API 공개</b><span class="refs"><a href="#a1">1</a></span><p>구글의 새 API 발표로 해커뉴스 166점을 얻었고 두 곳에서 다뤄졌다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>AI 기업 자본시장과 자체 칩 확보</b><span class="refs"><a href="#a11">11</a><a href="#a12">12</a></span><p>앤트로픽은 IPO 로드쇼에 나섰고, TSMC는 오픈AI와 앤트로픽 지분에 투자한다. 두 AI 기업이 엔비디아 등 외부 업체 의존을 줄이려 자체 칩을 추진하면서 칩 제조사와의 관계도 강화되고 있다.</p></li><li><b>데이터센터와 전력 인프라의 현실적 제약</b><span class="refs"><a href="#a10">10</a><a href="#a19">19</a></span><p>데이터센터 건설이 지역 반대, 인허가 지연, 전력 확보 문제에 막히고 있다. 삼성의 미국 AI 인프라 사업도 전력 공급사의 자금 납입 연기와 정치적 불확실성으로 속도가 늦춰졌다.</p></li><li><b>엔비디아를 둘러싼 규제·리더십 리스크</b><span class="refs"><a href="#a13">13</a><a href="#a18">18</a></span><p>문샷AI가 규제 대상인 B300 칩을 임대하려 했다는 정황이 보도됐다. 엔비디아는 CEO 사생활 논란과 중국 정보기관 연루 의혹까지 겹쳐 내부 분위기가 가라앉았다.</p></li><li><b>과학·바이오 분야로 넓어지는 AI</b><span class="refs"><a href="#a4">4</a><a href="#a5">5</a><a href="#a6">6</a><a href="#a7">7</a></span><p>딥마인드의 AlphaGenome 2는 DNA 변이가 세포와 질병에 미치는 영향을 예측한다. 한 스타트업은 AI로 천연·AI 설계 병원체를 식별해 AI 생물무기에 대응하겠다고 한다. AI 에이전트가 마야 유적지를 찾았다는 사례도 나왔다.</p></li><li><b>AI 에이전트와 실제 서비스의 접점</b><span class="refs"><a href="#a1">1</a><a href="#a8">8</a></span><p>구글은 Gemini Decisions API를 내놓았고, 유나이티드항공은 AI 에이전트의 예약을 막겠다고 했다. 에이전트 기술은 빠르게 나오지만 개인정보와 규제 문제로 실제 서비스 도입에는 제한이 있다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>AI 인프라의 병목</b><p>AI 경쟁의 변수가 모델 성능을 넘어 전력, 인허가, 칩 공급, 수출 규제로 옮겨가고 있다. 막대한 투자 발표가 실제 가동으로 이어질지는 이런 현실적 제약에 달려 있다.</p></li><li><b>에이전트 시대의 신뢰와 규제</b><p>AI 에이전트가 서비스를 대신 이용하는 방식에 대해 기업들이 개인정보와 규제를 이유로 선을 긋고 있다. 기술 도입 속도는 제도와 신뢰 문제에 좌우될 수 있다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Google AI</span>
+        <span>11/12 03:00</span>
+        <span>+ Hacker News</span>
+        <span class="score">16.4</span>
+      </div>
+      <a class="title" href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/" target="_blank" rel="noopener">Gemini Decisions API: Fast, calibrated multimodal decisions</a>
+      <p class="summary">Meet the Gemini Decisions API, powered by our state-of-the-art model Gemini Decision for fast, calibrated multimodal decisions.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/12 09:00</span>
+        
+        <span class="score">14.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/gilbert-tobin-sam-nickless" target="_blank" rel="noopener">Gilbert + Tobin rethinks the business of law with AI</a>
+      <p class="summary">A conversation with Sam Nickless, Partner and Chief Executive Officer at Gilbert + Tobin.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">WIRED</span>
+        <span>11/12 04:55</span>
+        
+        <span class="score">13.1</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/i-trained-a-microduck-to-be-my-cats-butler/" target="_blank" rel="noopener">I Saw the Future of Robotics in a Virtual Duck That Chases My Cat</a>
+      <p class="summary">An OpenAI model helped me teach the Microduck to waddle and moonlight as a tiny cat butler.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>11/12 00:00</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/" target="_blank" rel="noopener">AlphaGenome 2: Deciphering how cells read DNA to better understand disease</a>
+      <p class="summary">Predicting how DNA sequences and their variations impact specific human cell types and disease.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">WIRED</span>
+        <span>11/12 02:00</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/startup-fights-ai-bioweapons-with-ai/" target="_blank" rel="noopener">A Startup Wants to Fight AI Bioweapons With AI</a>
+      <p class="summary">Radical Numerics has developed a model that it says can identify natural and AI-engineered pathogens without an internet connection.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/11 21:05</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://pietromiotti.com/latest/maya-site" target="_blank" rel="noopener">My AI agents found an unmapped Maya site</a>
+      <p class="summary">Hacker News 890점 · 댓글 321개 · https://news.ycombinator.com/item?id=50452455</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">The Verge</span>
+        <span>11/12 00:00</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1031524/google-deepmind-alphagenome-2-genetic-ai-model" target="_blank" rel="noopener">Google’s AlphaGenome 2 zooms in on the cellular roots of disease</a>
+      <p class="summary">Researchers at Google DeepMind have unveiled a new AI model designed to unravel how changes in our DNA affect different cells, giving scientists a more detailed view of a notoriously difficult problem that could hold important clues to the causes of disease - and point the way to new treatments. Alp…</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">The Verge</span>
+        <span>11/12 06:54</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1031623/united-unauthorized-ai-agents" target="_blank" rel="noopener">United won’t let your AI agent book your flight</a>
+      <p class="summary">United says it won&#39;t let personal AI assistants book tickets on the airline, citing both privacy and regulatory concerns. The company says it hasn&#39;t yet seen many people try to use AI agents to book their flights, The Wall Street Journal reports, in line with observations from other businesses like…</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/11 17:00</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://openai.com/index/chatgpt-plus-for-veterans" target="_blank" rel="noopener">ChatGPT Plus for veterans and servicemembers</a>
+      <p class="summary">More than 20,000 veterans and transitioning service members have claimed a free year of ChatGPT Plus. See how they use it to prepare for civilian careers.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/12 05:15</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/video/why-the-data-center-you-dread-might-never-even-be-built/" target="_blank" rel="noopener">Why the data center you dread might never even be built</a>
+      <p class="summary">The data center boom is running into serious real-world obstacles, from widespread local opposition and permitting delays to a scramble for electricity. Before those challenges even come into play, though, there’s a more basic problem: A lot of the projects being announced may never get built in the…</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/12 07:00</span>
+        
+        <span class="score">14.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217257" target="_blank" rel="noopener">[11월11일] 앤트로픽이 월가에 진짜 하고 싶었던 말…42분 영상에 담긴 5가지 투자 논리</a>
+      <p class="summary">기업공개(IPO)를 앞둔 앤트로픽이 투자자들을 설득하기 위해 42분짜리 영상을 공개했습니다. 다리오 아모데이 CEO를 비롯한 경영진이 직접 등장해 1조달러가 넘는 기업가치를 인정받아야 하는 이유를 설명한 것으로, AI 안전을 강조해 온 앤트로픽이 투자자들에게 어떤 경쟁력과 성장 가능성을 내세웠는지 보여줍니다.앤트로픽은 10일(현지시간) 투자자 대상 기업 설명회인 로드쇼(Roadshow)를 시작하고, 미국 전용 IPO 홈페이지에 설명 영상을 공개했습니다. 로드쇼는 경영진이 투자자들에게 회사를 소개하고 투자를 유치하는 행사로, 최근에는</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/11 17:05</span>
+        
+        <span class="score">14.1</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217289" target="_blank" rel="noopener">TSMC, 자체 칩 개발 나선 오픈AI·앤트로픽에 최대 1.3조원 투자</a>
+      <p class="summary">세계 최대 파운드리 업체 TSMC가 자체 AI 반도체 개발에 나선 오픈AI와 앤트로픽에 최대 10억달러(약 1조3400억원)를 투자하기로 했다. 두 AI 기업이 엔비디아 등 외부 반도체 업체에 대한 의존도를 낮추기 위해 자체 칩 개발을 추진하면서, TSMC도 반도체 공급을 넘어 이들 기업의 지분을 확보하며 관계를 강화하려는 움직임으로 해석된다.TSMC 이사회는 10일 앤트로픽 주식 매입에 최대 5억달러(약 6680억원), 오픈AI 우선주 투자에 최대 5억달러를 각각 승인했다. 앤트로픽 투자는 기업공개(IPO) 공모가를 기준으로 보통</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/11 17:33</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217294" target="_blank" rel="noopener">문샷, 중국서 엔비디아 최신 AI 칩 임대 정황…금융 문서 확인</a>
+      <p class="summary">중국 문샷AI가 미국의 중국 수출 규제 대상인 엔비디아의 최신 AI 칩 &#39;B300&#39;을 중국 내에서 임대하려 했다는 금융 계약 문서가 발견됐다. 문샷은 관련 거래를 부인했으며, 블룸버그의 취재 이후 공개 문서에서 문샷의 이름이 사라져 실제 거래 여부와 장비 반입 경로에 관심이 모이고 있다.블룸버그는 10일(현지시간) 중국 금융기관에 제출된 계약 문서를 확인한 결과, 문샷에 엔비디아 B300 GPU를 탑재한 슈퍼마이크로 서버 32대의 컴퓨팅 서비스를 제공하는 계약이 명시돼 있었다고 보도했다. 해당 서버는 중국 서부 간쑤성 칭양시에 보관</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/11 23:31</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261111103350" target="_blank" rel="noopener">[카드뉴스] VR영화가 극장을 없앨 수 있을까요</a>
+      <p class="summary">[지디넷코리아]안녕하세요, AMEET 기자입니다. VR 영화가 언젠가 극장을 없애버릴 수 있을지는 않을까 궁금하셨죠? 최근 메타가 VR 영화 속 움직임을 훨씬 자연스럽게 만드는 새 기술을 발표했어요. 화면과 내 몸의 움직임이 어긋나면 눈이 쉽게 피곤해지는데, 이번 기술은 바로 그 어긋남을 줄이는 데 초점을 맞췄답니다. 그런데도 AI패널 10명 중 8명이 넘는 83%는 VR이 극장을 대체하지 못한다고 봤어요. 나머지 17%는 기술 시장 분석가들인데요, 돈을 많이 투자하면 장벽을 넘을 수 있다는 의견이었어요.패널들이 꼽은 진짜 걸림돌은…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/11 22:29</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261111222931" target="_blank" rel="noopener">AI스페라, 크리미털IP 위협정보 스플렁크서 활용 앱 출시</a>
+      <p class="summary">[지디넷코리아]사이버 위협 인텔리전스 전문기업 AI스페라(AI SPERA)는 자사 위협 인텔리전스 플랫폼 크리미널 IP(Criminal IP)의 위협 정보를 스플렁크(Splunk)에서 활용할 수 있는 신규 앱(Criminal IP TI Feed)을 출시했다.스플렁크는 기업의 보안 위협 탐지와 IT 시스템 관리를 지원하는 글로벌 기업이다. 공식 앱 마켓플레이스인 스플렁크베이스(Splunkbase)를 통해 다양한 보안·IT 관련 앱을 제공하고 있다. 이번에 AI스페라가 출시한 ‘Criminal IP TI Feed’ 앱도 스플렁크베이스에…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/11 18:14</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261111181409" target="_blank" rel="noopener">링크브릭스, 한글·MS 문서 편집하는 무료 AI 오피스 출시</a>
+      <p class="summary">[지디넷코리아]한글(HWP)과 마이크로소프트(MS) 오피스 문서를 별도 프로그램 없이 편집할 수 있는 무료 오피스 소프트웨어가 출시됐다. 인공지능(AI) 서비스와 연동하면 기존 자료를 활용한 문서 생성과 편집 작업도 수행할 수 있다.링크브릭스 호라이즌 에이아이(대표 지윤성)는 한글과 MS 오피스 문서 형식을 지원하는 &#39;보라 AI 독스(VORA AI DOCS)&#39;를 정식 출시했다고 11일 밝혔다.이번 제품은 문서 편집 기능을 무료로 제공하는 것이 특징이다. 웹브라우저에서 별도 설치 없이 이용할 수 있으며 윈도, 맥OS, 리눅스용 설치…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/11 21:25</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42698" target="_blank" rel="noopener">화웨이, AI가 가정 전력 생산·저장·소비 최적화하는 에너지 시스템 ‘루테라 S2’ 공개</a>
+      <p class="summary">화웨이(Huawei)가 인공지능(AI)을 활용해 가정의 태양광 발전과 배터리 저장, 전기차 충전, 전력 소비를 통합 관리하는 차세대 주거용 에너지 시스템을 공개했다. 전력 변환과 저장 기능을 하나의 장치에 결합하고, AI가 기상 정보와 전기요금, 전력 사용량을 분석해 에너지 운영을 최적화하도록 설계한 것이 특징이다.화웨이는 11일 하이브리드 인버터와 에너지저장장치(ESS), AI 기반 에너지 관리 기능을 통합한 ‘루테라 S2(HUAWEI LUTERRA S2)’를 출시한다고 밝혔다.루테라 S2는 단상 3~10킬로와트(kW), 3상 5</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/11 17:18</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261111000441" target="_blank" rel="noopener">불륜은 불륜, 출근은 출근?…엔비디아 찾은 젠슨 황, 사과했으니 일 합시다?</a>
+      <p class="summary">젠슨 황 엔비디아 최고경영자(CEO)가 혼외 관계를 인정한 뒤에도 평소처럼 출근해 경영 일정을 소화하고 있지만, 회사 내부 분위기는 가라앉은 것으로 전해졌다. 인공지능(AI) 반도체 시장을 이끌어온 황 CEO의 사생활 논란에 직원들이 충격을 받은 데다 중국 정보기관 연루 의혹까지 겹치면서 리더십에 대한 우려도 커지고 있다. 미국 CNBC는 복수의 소식통을 인용해 황 CEO가 엔비디아의 분기 실적 발표를 일주일 앞둔 10일(현지시간) 캘리포니아주</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/11 16:00</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261111000159" target="_blank" rel="noopener">미국발 불확실성에 삼성 AI 인프라 현지 전략도 &#39;주춤&#39;…美 비스트라, 헬릭스 자금납입 연기</a>
+      <p class="summary">삼성전자 등 삼성 6개 계열사가 공동 출자로 추진하는 미국 인공지능(AI) 인프라 사업에 불확실성이 커지고 있다. 미국 중간선거 전후로 인공지능 데이터센터(AIDC) 개발을 둘러싼 정치적 불확실성이 확대되는 가운데 삼성과 투자에 참여한 핵심 전력 공급사가 사업 추진 지연을 공식화했다. AIDC 개발 선행 조건인 전력 확보와 프로젝트 추진 일정에 변수가 발생, 삼성 계열사의 후속 사업 기회에도 영향이 불가피할 전망이다. 미국 전력기업 비스트라(V</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/11 15:09</span>
+        
+        <span class="score">10.8</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261111000371" target="_blank" rel="noopener">[AIx소프트웨이브 2026] AI+X 투자사협의회 “AI 기업 키울 전주기 투자 생태계 구축해야”</a>
+      <p class="summary">“인공지능(AI)·딥테크 기업이 성장하려면 기술과 자본, 산업 현장이 끊김 없이 연결되는 생태계가 필요합니다.” AI+X 투자사협의회(이하 협의회) 공동회장인 최치호 한국과학기술지주 대표와 조남훈 케이그라운드벤처스 대표는 최근 본지와 만나 국내 AI·딥테크 기업의 기술을 사업화로 연결할 투자 생태계 구축의 중요성을 강조했다. 유망 기술이 있어도 자금과 시장 진입 기회가 끊기면 사업화가 어려운 만큼, 기술과 자본, 산업계의 인공지능 전환(AX)</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

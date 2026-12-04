@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-14 (토)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-15.html">다음 날</a> · <a href="2026-11-13.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-14 (토) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>젠슨 황 엔비디아 CEO가 불명예 퇴진하면서 AI 산업 판도와 엔비디아의 공격적 투자 전략 유지 여부에 관심이 쏠리고 있다.</li><li>엔비디아는 퇴진 이후에도 한국에 GPU 26만장 공급 계획을 유지한다고 정부 점검회의에서 재확인했다.</li><li>일본 정부는 엔비디아와 추진해 온 피지컬 AI 협력에 영향이 있을지 우려하며 상황을 주시하고 있다.</li><li>앨리스 황이 중국 국가안전부에 포섭돼 젠슨 황 관련 정보를 수집했다는 미국 정보당국 판단이 공개됐고, 딥시크·화웨이와의 연관도 드러났다.</li><li>수출이 금지된 엔비디아 칩으로 중국의 최고 성능 AI 모델이 훈련됐다는 연구 결과가 나왔다.</li><li>OpenAI가 ChatGPT Wallet을 공개해 에이전트가 사용자 승인 아래 구매를 완료하게 했고, 미국 Pro 구독자부터 제한적으로 출시한다.</li><li>Claude 서비스(claude.ai, Claude Code, 플랫폼)에서 오류가 늘어나 Hacker News에서 478점으로 큰 관심을 받았다.</li><li>Microsoft 365가 잘못된 업데이트로 24시간 장애를 겪었고, 회사는 사이버 공격이나 AI가 원인이 아니라고 밝혔다.</li><li>AI 에이전트 관리 스타트업 LangChain이 기업가치 30억 달러를 인정받았고, 고객 7,000곳을 확보했다고 밝혔다.</li><li>삼성·구글·젠틀몬스터 AI 안경이 1차 예약판매에서 완판됐고, AMD는 양자컴퓨터 오류 수정에 GPU·SW를 투입하며 엔비디아와 경쟁하게 됐다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>젠슨 황 엔비디아 CEO 퇴진과 파장</b><span class="refs"><a href="#a11">11</a><a href="#a20">20</a><a href="#a18">18</a><a href="#a10">10</a><a href="#a13">13</a></span><p>AI 반도체 시장을 지배하는 기업의 CEO 퇴진이 한국·일본 정부 대응과 AI 투자 전망 등 여러 기사로 다뤄지며 가장 많은 관심을 받고 있다.</p></li><li><b>Claude 서비스 오류 급증</b><span class="refs"><a href="#a3">3</a></span><p>Hacker News에서 478점, 댓글 377개로 오늘 기사 중 커뮤니티 반응이 가장 뜨거웠다.</p></li><li><b>ChatGPT Wallet 공개</b><span class="refs"><a href="#a2">2</a><a href="#a5">5</a><a href="#a9">9</a></span><p>OpenAI, The Verge, TechCrunch 등 주요 매체가 에이전트의 구매 대행이라는 대중적 관심이 큰 소식으로 함께 다뤘다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>젠슨 황 퇴진의 파장</b><span class="refs"><a href="#a10">10</a><a href="#a11">11</a><a href="#a18">18</a><a href="#a20">20</a></span><p>젠슨 황 CEO의 불명예 퇴진으로 엔비디아의 투자 전략과 AI 산업 영향력이 불확실해졌다. 한국과 일본 정부는 GPU 공급과 피지컬 AI 협력이 흔들릴지 직접 점검하거나 주시하고 있다.</p></li><li><b>엔비디아와 중국을 둘러싼 안보 논란</b><span class="refs"><a href="#a6">6</a><a href="#a13">13</a></span><p>수출 금지 칩이 중국 AI 모델 훈련에 쓰였다는 연구와, 앨리스 황의 중국 정보기관 포섭 의혹이 함께 나왔다. 첨단 AI 반도체를 둘러싼 통제와 정보 수집 문제가 부각되고 있다.</p></li><li><b>결제까지 맡는 AI 에이전트</b><span class="refs"><a href="#a1">1</a><a href="#a2">2</a><a href="#a5">5</a><a href="#a9">9</a></span><p>OpenAI가 에이전트가 구매를 완료할 수 있는 ChatGPT Wallet을 내놨다. LangChain의 가치 평가도 에이전트 관리 도구에 대한 기업 수요를 보여 준다.</p></li><li><b>AI 서비스와 클라우드의 안정성 문제</b><span class="refs"><a href="#a3">3</a><a href="#a7">7</a></span><p>Claude 서비스에서 오류가 늘었고 Microsoft 365는 24시간 장애를 겪었다. 소프트웨어와 AI 서비스 의존도가 커진 만큼 장애의 영향도 커지고 있다.</p></li><li><b>AI 하드웨어와 소버린 AI 확장</b><span class="refs"><a href="#a12">12</a><a href="#a14">14</a><a href="#a15">15</a></span><p>AI 안경은 예약판매에서 완판됐고, AMD는 양자컴퓨팅 분야에서 엔비디아와 경쟁에 나섰다. 코히어는 일본에서 소버린 AI 투자를 늘리고 있다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>AI 공급망의 인물·기업 의존 위험</b><p>한 기업과 경영자에 대한 의존도가 높아 CEO 퇴진만으로도 각국 정부가 공급 계획을 점검하는 상황이 됐다. 칩 수출 통제 실효성 논란도 겹쳐 AI 인프라 확보 전략의 불확실성이 커졌다.</p></li><li><b>에이전트 확산과 신뢰·안정성 과제</b><p>AI가 결제까지 대행하고 기업 업무에 깊이 들어오면서 장애나 오류의 영향이 커지고 있다. 사용자 승인과 카드 보호 같은 안전장치와 서비스 안정성이 경쟁력의 조건이 되고 있다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/14 04:37</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/13/ai-agent-startup-langchain-hits-3b-valuation/" target="_blank" rel="noopener">AI agent startup LangChain hits $3B valuation</a>
+      <p class="summary">LangChain now claims 7,000 customers of its model and platform agnostic agent management tool LangSmith.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/14 00:00</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://openai.com/index/introducing-chatgpt-wallet" target="_blank" rel="noopener">Introducing ChatGPT Wallet</a>
+      <p class="summary">Introducing ChatGPT Wallet, a secure way for agents in ChatGPT Work, Codex, and dots to complete purchases with user approval and existing card protections.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/13 19:18</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://status.claude.com/incidents/nn11wk485zfn" target="_blank" rel="noopener">Elevated errors on claude.ai, Claude Code, and platform.claude.com</a>
+      <p class="summary">Hacker News 478점 · 댓글 377개 · https://news.ycombinator.com/item?id=50481187</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/14 02:30</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.theguardian.com/science/2026/nov/13/kurt-godel-notebooks-ai-helps-unlock-hidden-discoveries-man-who-transformed-maths" target="_blank" rel="noopener">AI unlocks Gödel&#39;s notebooks, said to contain hundreds of proved theorems</a>
+      <p class="summary">Hacker News 271점 · 댓글 81개 · https://news.ycombinator.com/item?id=50486748</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">The Verge</span>
+        <span>11/14 05:45</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1033425/openai-chatgpt-wallet" target="_blank" rel="noopener">ChatGPT Wallet lets OpenAI’s Dots agents make purchases for you</a>
+      <p class="summary">After launching its Dots AI agents platform earlier this year, OpenAI is launching a wallet for the agents. ChatGPT Wallet is rolling out starting today for ChatGPT Pro subscribers in the US aged 18 and older using a US billing address and &#34;eligible US-issued American Express, Chase, Mastercard and…</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/14 03:40</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/13/export-banned-nvidia-chips-are-behind-chinas-most-powerful-ai-models-uh-oh-jensen/" target="_blank" rel="noopener">Export-banned Nvidia chips are behind China’s most powerful AI models — uh-oh, Jensen!</a>
+      <p class="summary">New research shows the most advanced AI models from China were trained on banned Nvidia chips.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">WIRED</span>
+        <span>11/14 04:08</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/microsoft-365-crawls-back-to-life-after-a-24-hour-outage/" target="_blank" rel="noopener">Microsoft 365 Crawls Back to Life After a 24-Hour Outage</a>
+      <p class="summary">The company says a bad update—not a cyberattack or AI—caused its servers around the world to crash.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/13 20:13</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://www.theatlantic.com/books/2026/11/ai-literary-scams-amazon/689391/" target="_blank" rel="noopener">AI is destroying the trust between writers and readers</a>
+      <p class="summary">Hacker News 297점 · 댓글 188개 · https://news.ycombinator.com/item?id=50481870</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/14 01:00</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/13/chatgpts-new-wallet-lets-ai-agents-shop-and-check-out-for-you/" target="_blank" rel="noopener">ChatGPT’s new Wallet lets AI agents shop and check out for you</a>
+      <p class="summary">ChatGPT Wallet lets AI agents shop and check out on users&#39; behalf, starting with a limited rollout to U.S. Pro subscribers.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">WIRED</span>
+        <span>11/14 01:00</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/jensen-huang-and-the-end-of-the-founder-fairy-tale/" target="_blank" rel="noopener">Jensen Huang and the End of the Founder Fairy Tale</a>
+      <p class="summary">The former tech CEO is obsessed with the power of storytelling. But he hasn&#39;t spun his way out of his sex scandals.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/14 07:00</span>
+        
+        <span class="score">14.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217364" target="_blank" rel="noopener">[11월13일] &#39;AI의 은행&#39; 이끌던 젠슨 황 퇴임…AI 산업 판도 바뀌나</a>
+      <p class="summary">젠슨 황의 퇴임이 엔비디아를 넘어 AI 산업 전체에 충격을 주고 있습니다. 세계 AI 반도체 시장을 지배하는 기업의 창업자가 물러났다는 사실보다, 지난 수년간 막대한 자금과 영향력을 동원해 AI 산업의 성장을 이끌어 온 핵심 인물이 사라졌다는 점이 주목됩니다.가장 큰 관심은 엔비디아의 공격적인 투자 전략이 유지될지입니다. 이 회사는 최근 &#39;AI의 은행&#39;으로 불릴 만큼 반도체 공급을 넘어 AI 산업의 주요 자금줄로 자리 잡았습니다. 오픈AI에 300억달러를 투자하고 오픈AI 관련 데이터센터 사업의 임대·개발 의무에 대해 최대 1050</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/14 02:10</span>
+        
+        <span class="score">14.1</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261114021002" target="_blank" rel="noopener">코히어, 소버린 AI 투자와 기업 도입 증가로 일본에 대한 의지 강화</a>
+      <p class="summary">[지디넷코리아] 일본 법인 설립, 소버린 AI 이니셔티브 확대, 현지 기업 파트너십을 통해 일본 내 코히어의 성장 가속 도쿄, 2026년 11월 14일 /PRNewswire/ -- 기업과 정부용 소버린 AI 분야의 선도 공급업체 코히어(Cohere)가 11월 13일, 일본 법인 설립 계획과, 일본의 규제, 언어, 산업 요건에 맞춘 소버린 AI 이니셔티브에 대한 투자 확대를 포함해 일본에서 큰 성장세를 보이고 있다고 발표했다. 이번 발표는 일본 조직들이 민감한 데이터와 지식재산에 대한 더 큰 통제권을 부여하는 안전한 AI 솔루션을 점…</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/13 13:51</span>
+        
+        <span class="score">13.6</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217375" target="_blank" rel="noopener">앨리스 황, 중국 정보기관 포섭 의혹…딥시크·화웨이 연관도 드러나</a>
+      <p class="summary">젠슨 황 전 엔비디아 CEO와 친밀한 관계를 맺었던 앨리스 황이 중국 국가안전부(MSS)에 포섭돼 정보를 수집했다는 미국 정보당국의 판단이 공개됐다. 여기에 중국 AI 기업 딥시크에 투자한 기업들과 연결돼 있고 엔비디아의 경쟁사인 화웨이와도 사업적 관계를 맺었던 사실이 드러나면서, 중국의 정보 수집 의혹과 첨단 AI 반도체를 둘러싼 사업적 이해관계가 함께 주목받고 있다.뉴욕타임스(NYT)는 미국 정보당국 관계자들을 인용해 중국 국가안전부가 젠슨 황에 관한 정보를 수집하도록 앨리스 황을 포섭했다는 정보가 미국 정부 고위 관계자들에게</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/13 18:08</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261113000294" target="_blank" rel="noopener">삼성·구글·젠틀몬스터 AI 안경, 1차 예판 완판…체험예약도 마감</a>
+      <p class="summary">삼성전자와 구글, 젠틀몬스터가 협업한 인공지능(AI) 안경 &#39;인텔리전트 아이웨어&#39;가 정식 출시 전부터 초기 반응을 끌어내고 있다. 사전예약을 시작한 지 수 시간 만에 주요 제품이 품절됐고, 미국 뉴욕에서 진행하는 일반 공개 행사도 예약이 모두 찬 것으로 파악됐다. 13일 업계에 따르면 젠틀몬스터는 전날 한국과 미국에서 인텔리전트 아이웨어 컬렉션 사전예약을 시작했다. 예약 개시 이후 수 시간 만에 주요 제품이 품절됐다. 현재 공식 온라인 스토어를</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/13 16:34</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217381" target="_blank" rel="noopener">AMD, 양자컴퓨터 오류 수정에 GPU·SW 투입…엔비디아와 경쟁</a>
+      <p class="summary">AMD가 양자컴퓨팅 기업 사이퀀텀(PsiQuantum)에 지분 투자를 추진하고, 양자컴퓨터의 오류를 실시간으로 탐지·수정하는 데 자사 CPU·GPU와 소프트웨어를 활용하기로 했다. 지난해부터 양자컴퓨팅 인프라 사업을 강화해 온 엔비디아와 관련 기술을 둘러싼 경쟁도 본격화할 전망이다.AMD와 사이퀀텀은 12일(현지시간) 공동 발표를 통해 지분 투자 계획과 기술 협력 확대를 공개했다. 구체적인 투자 금액은 밝히지 않았다.이번 협력의 핵심은 대규모 양자컴퓨터의 실시간 오류 수정 기술이다. 양자컴퓨터는 계산 과정에서 외부 환경의 영향 등으</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/13 22:10</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261113221014" target="_blank" rel="noopener">항차, 글로벌 딜러 콘퍼런스에서 LINGTRA AI-Fork 로봇 공개하고 2030 비전 제시</a>
+      <p class="summary">[지디넷코리아]항저우, 중국 2026년 11월 13일 /PRNewswire/ -- 선도 지게차 제조기업이자 지능형 자재 취급 솔루션 기업 항차그룹(HANGCHA Group)이 항저우에서 열린 제4회 글로벌 딜러 콘퍼런스(Global Dealers Conference)에 100여 국가와 지역의 딜러 약 500명을 초청했다. &#39;더 스마트하게 움직이고, 더 멀리 나아가다(Move Smarter, Go Further)&#39;라는 주제로 창립 70주년을 축하하며 파트너들과 함께 제품을 살펴보고 미래를 계획했다. 항차의 연간 지게차 판매량은 직전…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/14 03:10</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261114031002" target="_blank" rel="noopener">캘리포니아주 허가 받은 신생 탤런트 에이전시 디스팅트, 글로벌 인재 위한 새 모델로 전문 매니지먼트 진입 장벽 낮춰</a>
+      <p class="summary">[지디넷코리아] 로스앤젤레스, 2026년 11월 14일 /PRNewswire/ -- 캘리포니아주 허가를 받은 탤런트 에이전시 디스팅트(Distinkt)가 11월 12일 distinkt.com을 통해 출범했다. 디스팅트는 클라이언트마다 전문 에이전트와 독자적인 기술, AI 업무 프로세스를 결합한 서비스를 제공한다. 전문 매니지먼트 서비스에 대한 접근성을 대폭 확대하고 전 세계 더 많은 창작 인재에게 기회의 문을 열어 주고자 설립됐다. 디스팅트는 배우, 감독, 크리에이터, 크리에이티브 프로듀서, 편집자, 사진작가를 대리한다. 기존 매니…</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/13 12:14</span>
+        
+        <span class="score">10.3</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261113000155" target="_blank" rel="noopener">日정부, 엔비디아 사태 주시…&#39;피지컬 AI&#39; 영향 우려</a>
+      <p class="summary">젠슨 황 엔비디아 최고경영자(CEO)가 불명예 퇴진하면서 엔비디아와 피지컬 AI 분야 협력을 추진 해온 일본 정부에도 위기감이 돌고 있다. 마이니치신문은 13일 일본 정부가 황 전 CEO의 동향을 예의주시하고 있다고 보도했다. 일본 정부는 로봇 등을 피지컬 AI를 일본 경제의 새로운 성장 동력으로 낙점하고, 전폭적인 지원 정책을 수립해왔다. 피지컬 AI를 개발하고 구동하려면 방대한 컴퓨팅 자원이 필요하기에 세계 최대 AI 반도체 칩 회사인 엔비</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/13 22:55</span>
+        
+        <span class="score">10.1</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42730" target="_blank" rel="noopener">이모션웨이브, AI 기반 공간 미디어 플랫폼 공개…日, XR·로보틱스 시장 진출 추진</a>
+      <p class="summary">AI 인프라 전문기업 이모션웨이브(대표 장순철)가 일본에서 확장현실(XR) 기반 공간 미디어 플랫폼을 선보이고, 자체 인공지능(AI) 인프라 기술을 활용한 해외 사업 확대에 나섰다. 콘텐츠 제작과 처리, 서비스 운영을 연결하는 인공지능 인프라를 XR과 로보틱스 분야에 적용하는 것이 핵심이다.이모션웨이브는 지난 11일부터 13일까지 일본 마쿠하리 멧세(Makuhari Messe)에서 열린 &#39;2026 도쿄 XR 페어(XR Fair Tokyo 2026 Autumn)&#39;에 참가해 리마엔터테인먼트와 공동으로 공간 미디어 플랫폼 &#39;나루(NARU</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/13 17:49</span>
+        
+        <span class="score">9.7</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261113000289" target="_blank" rel="noopener">젠슨 황 사임에도 韓 GPU 26만장 공급 유지…정부 점검회의서 재확인</a>
+      <p class="summary">엔비디아가 젠슨 황 최고경영자(CEO) 사임 이후에도 한국에 첨단 그래픽처리장치(GPU) 26만장을 공급을 기존 계획대로 추진한다. 황 CEO가 갑작스럽게 사임하면서 국내 인공지능(AI) 인프라 협력 사업이 차질을 빚을 수 있다는 우려가 나오자 정부가 직접 점검에 나섰다. 배경훈 부총리 겸 과학기술정보통신부 장관은 13일 사회관계망서비스(SNS)를 통해 “오늘 오전 과기정통부 제2차관 주재로 엔비디아 측과 현안점검회의를 열었다”며 “첨단 GPU</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

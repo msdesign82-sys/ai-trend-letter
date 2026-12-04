@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-01 (화)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-02.html">다음 날</a> · <a href="2026-11-30.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-01 (화) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>앤트로픽이 양자내성암호 보안 관련 연구를 곧 발표할 것으로 알려지며 암호학계와 금융·보안 당국이 긴장하고 있다.</li><li>오픈AI가 AI 지능이 인간을 넘어서는 정도에 한계를 두고 안전성이 확인될 때마다 단계적으로 완화하는 업계 공동 기준을 제안했다.</li><li>앤트로픽 CEO 아모데이가 프런티어 AI 규제 입법안과 AI 활용 &#39;속도 제한&#39;을 담은 글로 다시 속도 조절을 촉구했다.</li><li>AI가 수학 최대 난제 해결에 도움을 줬다는 평가가 나오며 그 이후의 과제가 논의되고 있다.</li><li>오픈AI 최신 모델이 익명의 1808년 스케치북을 그린 프랑스 귀족을 찾아내, 미래에 대한 경고로 받아들여지고 있다.</li><li>아마존이 Quick Docs·Sheets·Slides를 내놓아 마이크로소프트 365와 구글 워크스페이스에 도전한다.</li><li>구글이 소비자단체 비판과 법률사무소 조사 끝에 논란이 된 AI 학습 정책을 철회했다.</li><li>엔비디아가 밀수·우회 방지를 위해 인력을 충원하고 칩 추적 요건을 강화했다.</li><li>뤼튼테크놀로지스가 범용 생성형 AI &#39;뤼튼&#39;을 내년 1월 1일 종료하고 AI 캐릭터 채팅 &#39;크랙&#39; 중심으로 옮겨간다.</li><li>삼성전자가 2027년 1월 CES에서 첫 휴머노이드 로봇을 공개하고, 스위스 스타트업 Enact Intelligence는 촉각 기반 피지컬 AI로 3천만 달러를 유치했다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>앤트로픽 양자내성암호 연구 발표 임박</b><span class="refs"><a href="#a4">4</a><a href="#a14">14</a><a href="#a3">3</a></span><p>로이터 보도를 여러 매체가 다뤘고 해커뉴스에서 428점·댓글 565개를 얻을 만큼 암호 보안 파급력에 관심이 몰렸다.</p></li><li><b>AI 지능 상한·속도 제한 제안</b><span class="refs"><a href="#a12">12</a><a href="#a10">10</a><a href="#a11">11</a></span><p>오픈AI와 앤트로픽 CEO가 같은 시기에 AI 개발 속도와 지능 수준을 제한하자는 구체안을 내놔 업계 선두 기업의 안전 논의로 주목받는다.</p></li><li><b>Gemini 4가 초기 가중치를 코드로 쓴 LLM</b><span class="refs"><a href="#a9">9</a></span><p>해커뉴스에서 453점을 얻어 개발자 커뮤니티의 관심이 높았다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>앤트로픽 암호 연구 발표 임박, 커지는 암호 위협론</b><span class="refs"><a href="#a3">3</a><a href="#a4">4</a><a href="#a14">14</a></span><p>앤트로픽이 양자내성암호 보안 관련 연구를 곧 공개한다는 보도가 나오면서 논문 제목 유출 소식이 커뮤니티에서 크게 화제가 됐다. 한 프런티어 연구소가 큰 수 인수분해에서 수학적 돌파구를 갖고 있다는 소문도 있어, AI가 암호 체계를 흔들 수 있다는 우려가 커지고 있다.</p></li><li><b>AI 안전·속도 조절 요구 확산</b><span class="refs"><a href="#a10">10</a><a href="#a11">11</a><a href="#a12">12</a><a href="#a17">17</a></span><p>오픈AI와 앤트로픽 CEO가 잇따라 지능 상한과 속도 제한 같은 구체적 규제안을 내놨다. 앤트로픽은 상장 전 투자설명서에서 자사 제품이 인류 존립을 위협할 수 있다고 인정했다. 국내에서도 AI 이용자 보호법과 공동규제 체계 논의가 시작됐다.</p></li><li><b>AI의 과학·수학·추론 능력 확장</b><span class="refs"><a href="#a1">1</a><a href="#a2">2</a><a href="#a9">9</a><a href="#a15">15</a></span><p>AI가 수학 난제 해결을 돕고, 익명 스케치북의 작가를 찾아내고, 미지 물질의 원자구조를 스스로 찾는 단계에 이르렀다. 모델의 추론과 탐색 능력이 연구와 조사 영역으로 넓어지고 있다. 모델이 쓴 코드로 LLM 초기 가중치를 만든 사례도 관심을 끌었다.</p></li><li><b>빅테크의 제품·정책 경쟁</b><span class="refs"><a href="#a5">5</a><a href="#a6">6</a><a href="#a7">7</a></span><p>아마존은 AI 오피스 앱으로 MS·구글의 영역을 공략하고 있다. 구글은 학습 정책 논란에 한발 물러섰고, 엔비디아는 칩 통제를 강화하며 의회와 행정부에 협력하겠다고 밝혔다.</p></li><li><b>국내 공공 AI 정책과 시장 재편</b><span class="refs"><a href="#a16">16</a><a href="#a18">18</a><a href="#a19">19</a><a href="#a20">20</a></span><p>정부는 공공 AI 사업 수요를 처음 별도로 공개하고, 전자정부 표준프레임워크는 AI 코딩 에이전트 지원을 추가했다. 한편 의료데이터 요청 권한을 두고 부처 간 입법 충돌이 불거졌고, 뤼튼은 범용 서비스를 접는 등 시장 재편이 나타난다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>보안과 기술 경쟁</b><p>AI 연구 성과가 암호 같은 사회 기반 기술의 안전성 논의로 직결되고 있다. 연구 공개 방식과 시점이 규제·보안 당국의 관심사가 될 수 있다.</p></li><li><b>규제 주도권</b><p>AI 기업들이 직접 속도 제한과 지능 상한 같은 규제안을 내놓으며 규칙 설계에 나섰다. 정부와 산업계가 함께 기준을 만드는 공동규제 논의도 힘을 얻고 있다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>12/01 03:19</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/" target="_blank" rel="noopener">AI has helped crack the No. 1 problem in math. What now?</a>
+      <p class="summary">This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. At a conference in the UK’s Houses of Parliament last week, Timothy Gowers, a mathematician at the University of Cambridge who won the Fields Medal (the most pres…</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/01 05:09</span>
+        
+        <span class="score">13.1</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/" target="_blank" rel="noopener">OpenAI’s latest model cracked a historical mystery. That’s a warning for the future.</a>
+      <p class="summary">OpenAI&#39;s latest model found the obscure French nobleman behind an anonymous 1808 sketchbook.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>12/01 01:40</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/" target="_blank" rel="noopener">Here’s what you need to know about AI’s potential threat to encryption</a>
+      <p class="summary">MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what’s coming next. You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers far…</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/01 00:41</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://twitter.com/justalexoki/status/2127397764250456277" target="_blank" rel="noopener">Cryptanalytic result from Anthropic: paper title leaked</a>
+      <p class="summary">Hacker News 428점 · 댓글 565개 · https://news.ycombinator.com/item?id=50701252</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">The Verge</span>
+        <span>11/30 22:14</span>
+        <span>+ TechCrunch</span>
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides" target="_blank" rel="noopener">Amazon launches AI office apps to challenge Microsoft and Google</a>
+      <p class="summary">Amazon has introduced a new suite of office apps for documents, spreadsheets, and slideshows in its latest effort to challenge Microsoft 365 and Google Workspace. The Quick Docs, Quick Sheets, and Quick Slides tools announced by Amazon Web Services (AWS) on Monday are specifically designed to suppor…</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/01 01:44</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/" target="_blank" rel="noopener">Google backtracks on controversial AI training policy</a>
+      <p class="summary">The reversal follows criticism from consumer advocates and a law firm&#39;s investigation into Google&#39;s AI training practices.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/01 01:15</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/" target="_blank" rel="noopener">Nvidia tightens chip controls with new hires and tracking requirements</a>
+      <p class="summary">&#34;We look forward to working with Congress and the Administration to combat smuggling and diversion,&#34; the company said.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>11/30 22:00</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/" target="_blank" rel="noopener">Greater Zurich: A frontier lab for physical AI</a>
+      <p class="summary">Zurich-based startup Enact Intelligence recently closed a $30 million pre-seed round backed by AI pioneer Yann LeCun, Mistral CEO Arthur Mensch, and Hugging Face co-founder Thomas Wolf. Their bet is giving robots a sense of touch. A robot can recognize a drinking glass in a split second, but knowing…</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/30 22:00</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://weights-as-code.pages.dev/" target="_blank" rel="noopener">I built an LLM where Gemini 4 wrote the initial weights as code</a>
+      <p class="summary">Hacker News 453점 · 댓글 146개 · https://news.ycombinator.com/item?id=50699217</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">The Verge</span>
+        <span>12/01 00:10</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1046511/anthropic-ceo-dario-amodei-ai-slowdown" target="_blank" rel="noopener">Anthropic’s CEO is still calling for someone to put the brakes on AI</a>
+      <p class="summary">Anthropic CEO Dario Amodei is once again calling for a slowdown on AI development, even as the company continues to release new frontier models at a steady pace. In a lengthy post on Monday, Amodei lays out possible legislation for regulating frontier AI, which includes a &#34;speed limit&#34; on using AI t…</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/01 07:00</span>
+        
+        <span class="score">14.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217922" target="_blank" rel="noopener">[11월30일] &#34;인류는 초지능 탄생의 디딤돌&#34;...실리콘밸리의 &#39;AI 계승론&#39;이란</a>
+      <p class="summary">다리오 아모데이 앤트로픽 CEO는 지난해 AI가 인류를 멸종시킬 가능성을 10~25%로 추산했습니다. 앤트로픽은 지난 19일 상장에 앞서 공개한 투자설명서에서도 자사 제품이 인류의 존립을 위협할 수 있다고 인정했습니다. AI 개발자들은 안전성 확보를 강조하지만, 인간의 지능을 훨씬 뛰어넘는 초지능을 완벽하게 통제할 수 있을지는 누구도 장담하지 못합니다. 그런데도 이들은 왜 초지능 개발을 서두르는 것일까요.지금까지는 막대한 경제적 이익과 기업 간 경쟁, 미국과 중국의 기술 패권 다툼 등이 이유로 꼽혔습니다. 그런데 뉴욕타임스(NYT)</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/01 06:42</span>
+        
+        <span class="score">14.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217959" target="_blank" rel="noopener">오픈AI &#34;AI가 인간보다 얼마나 똑똑해질지 제한해야&#34;...공동 기준 제안</a>
+      <p class="summary">오픈AI가 AI의 지능이 인간을 얼마나 뛰어넘을 수 있는지에 한계를 설정하고, 안전성이 확보될 때마다 이를 단계적으로 완화하는 업계 공동 기준을 제안했다. &#39;챗GPT&#39;의 출시 4주년을 맞아 샘 알트먼 CEO가 AI의 지능 자체를 제한하자고 나선 것이다.알트먼 오픈AI CEO와 그렉 브록먼 사장은 30일(현지시간) 공식 블로그에 &#39;인간이 미래에 대한 통제권을 유지해야 한다(People must remain in control of the future)&#39;라는 제목의 공동 기고문을 공개했다.이들은 &#34;인류가 미래에 대한 통제권을 포기해야</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/30 21:25</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261130094651" target="_blank" rel="noopener">[카드뉴스] 스마트폰 기술이 로봇이 된다면</a>
+      <p class="summary">[지디넷코리아]안녕하세요, AMEET 기자입니다. 스마트폰 경첩 기술이 로봇 손이 된다면 어떨까요? 삼성전자가 2027년 1월 CES에서 첫 휴머노이드 로봇을 공개한다고 해요. 접는 폰 경첩을 정밀하게 만들던 기술을 로봇 손에 옮겼다는 점이 눈길을 끄는데요, 실제로 이사회가 시연을 직접 보고 점검까지 마쳤어요.삼성과 테슬라는 출발점부터 달라요. 삼성은 반도체와 스마트폰 공장에서 쌓은 초정밀 하드웨어와 대량 생산 능력이 강점이고, 여기에 AI를 붙이는 길을 택했어요. 반대로 테슬라는 자율주행 AI와 데이터를 먼저 키운 뒤 공장·물류…</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/01 05:26</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217957" target="_blank" rel="noopener">앤트로픽, 양자내성암호 취약점 발견했나...연구 발표 임박</a>
+      <p class="summary">앤트로픽이 양자컴퓨터의 공격에도 견딜 수 있도록 개발된 &#39;양자내성암호(PQC)&#39;의 보안과 관련한 연구 결과를 조만간 발표할 것으로 알려졌다. AI가 차세대 암호 기술의 취약점까지 발견했을 가능성이 제기되면서 암호학계는 물론 금융권과 각국 보안 당국도 긴장하고 있다.로이터는 30일(현지시간) 정통한 소식통 3명을 인용, 앤트로픽이 양자내성암호의 보안과 관련한 공식 발표를 준비 중이며 이르면 이날 늦게 공개할 것으로 예상된다고 보도했다.양자내성암호는 미래의 강력한 양자컴퓨터로도 해독하기 어렵도록 설계한 암호 기술이다. 각국 정부와 기업</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/30 22:22</span>
+        <span>+ 인공지능신문</span>
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261130222248" target="_blank" rel="noopener">화학연, 미지 물질 원자구조 스스로 찾아내는 AI 기술 개발</a>
+      <p class="summary">[지디넷코리아]한국화학연구원은 나경석 화학AI연구팀과 박찬영 KAIST 산업및시스템공학과 교수 연구팀이 미지 물질의 원자구조를 스스로 찾아내는 AI 기술을 개발했다고 30일 밝혔다.연구팀은 지난 2024년 화학식을 알면 합성에 필요한 재료물질을 예측하는 AI를 개발했다. 2025년에는 비싼 양자역학 계산 없이 분자의 전자 특성 정보를 추론해 물성을 예측하는 AI를 개발했다.이번 연구는 이 같은 ‘합성 설계–구조 확인–물성 예측’의 자동화 흐름 가운데, 실제 실험 후 AI가 구조를 확인하는 단계를 고도화한 것. 합성된 물질의 분광·이…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/30 17:51</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42955" target="_blank" rel="noopener">전자정부 표준프레임워크 5.1 공개…NIA, AI 코딩 에이전트 지원·보안 강화</a>
+      <p class="summary">한국지능정보사회진흥원(NIA, 원장 김형철)이 인공지능(AI) 코딩 에이전트 활용과 소프트웨어 보안성을 강화한 전자정부 표준프레임워크 신규 버전(v5.1)을 30일 온라인 발표회를 통해 공개했다.신규 버전에는 AI 코딩 에이전트 활용을 지원하는 모델 컨텍스트 프로토콜(Model Context Protocol, MCP) 서버 3종이 새롭게 적용됐다. 코드 품질관리와 보안 강화를 위한 정적 코드 분석 도구인 소나큐브(SonarQube) 도입과 주요 오픈소스 보안 패치도 이루어졌다.2009년 개발된 전자정부 표준프레임워크는 오픈소스 기반</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/30 19:01</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261130190011" target="_blank" rel="noopener">이주희 의원 &#34;AI 정서적 의존·에이전트 위험, 실효성 있는 보호 체계 마련할 것&#34;</a>
+      <p class="summary">[지디넷코리아]인공지능(AI)이 정보 제공을 넘어 이용자의 판단과 정서, 행동에 직접 관여하면서 서비스 설계 단계부터 위험을 관리해야 한다는 주장이 제기됐다.기존 콘텐츠 유통 중심 규제에서 벗어나 AI 서비스 특성을 반영한 별도의 이용자 보호법을 마련하고 정부와 산업계가 함께 규제 기준을 수립하는 공동규제 체계를 구축해야 한다는 설명이다.국회 과학기술정보방송통신위원회 소속 이주희 더불어민주당 의원이 주최하고 정보통신정책연구원(KISDI)이 주관하는 &#39;AI 서비스에서의 이용자 보호를 위한 정책토론회&#39;가 30일 서울 여의도 이룸센터에서…</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/30 16:30</span>
+        
+        <span class="score">11.0</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261130000383" target="_blank" rel="noopener">[단독]부처 &#39;의료데이터 요청권한&#39; 입법 충돌</a>
+      <p class="summary">국민건강보험공단과 건강보험심사평가원이 보유한 진료정보를 보건복지부와 과학기술정보통신부가 각각 요청할 수 있도록 한 2개 법안이 1일 국회 법안심사 1소위에 나란히 오른다. 인공지능(AI) 신약 개발과 정밀의료 연구를 위해 환자 데이터 활용을 지원하자는 취지는 같다. 하지만 국민 보건의료 데이터에 대한 부처 권한이 겹치는 데다 병원과 기업이 어느 법안에 맞춰 심의받아야 하는지 혼선을 야기해 중복 논란이 불가피하다. 정부와 업계에 따르면 국회 보건</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/30 15:56</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261130000215" target="_blank" rel="noopener">[단독] 내년 공공 AI 사업 수요 미리 본다…&#39;SW 수요예보&#39;서 첫 별도 공개</a>
+      <p class="summary">정부가 내년 공공부문 인공지능(AI) 사업 수요를 별도로 집계해 공개한다. AI 제품 구매부터 데이터·인프라, 서비스 구축까지 분야별 수요를 파악해 기업들의 공공시장 사업 준비를 도울 전망이다. 30일 업계에 따르면 과학기술정보통신부와 정보통신산업진흥원(NIPA)은 조만간 발표 예정인 &#39;2027년 공공부문 소프트웨어(SW) 수요예보&#39;에 AI 사업 수요를 별도 반영할 계획이다. 기존 수요예보에서 AI 관련 사업을 구분해 발표하는 것은 처음이다.</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/30 15:18</span>
+        
+        <span class="score">10.8</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261130000398" target="_blank" rel="noopener">[단독] 생성형 AI &#39;뤼튼&#39; 내년 1월 1일 서비스 종료</a>
+      <p class="summary">뤼튼테크놀로지스가 내년 초 자사 범용 생성형 AI 서비스 &#39;뤼튼(Wrtn)&#39;을 종료한다. 무료 AI 서비스를 앞세워 이용자 기반을 확보하고 대규모 투자를 유치하며 국내 대표 AI 스타트업으로 성장한 뤼튼테크놀로지스의 성장 기반이 된 서비스를 접는 것이다. 사업 무게중심이 AI 캐릭터 채팅 &#39;크랙&#39;을 중심으로 한 AI 엔터테인먼트로 옮겨가면서 창업 초기 내세웠던 생성형 AI 대중화 비전에도 변화가 불가피할 전망이다. 30일 업계에 따르면 뤼튼테크</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

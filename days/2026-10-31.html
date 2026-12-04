@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-10-31 (토)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-01.html">다음 날</a> · <a href="2026-10-30.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-10-31 (토) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">The Verge</span>
+        <span>10/31 03:21</span>
+        
+        <span class="score">14.3</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1023528/google-project-suncatcher-ai-satellite-transmission" target="_blank" rel="noopener">Google’s satellite AI server transmits its first response to Earth</a>
+      <p class="summary">Google&#39;s AI chip-equipped satellite has generated its first response from space. In a blog post on Friday, Google says it successfully booted up the satellite&#39;s Tensor Processing Units (TPUs), allowing the on-board Gemma 4 model to follow through on a prompt to create a haiku about being in space: B…</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/31 06:52</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/30/anthropic-expected-to-receive-high-junk-rating-from-credit-agencies-following-ipo-report-says/" target="_blank" rel="noopener">Anthropic expected to receive high ‘junk’ rating from credit agencies following IPO, report says</a>
+      <p class="summary">Blackstone&#39;s forecast is just a prediction, but naturally, a high junk rating would make it more difficult and costlier for Anthropic to raise the money to keep funding its massive spending that has undergirded its business.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/31 00:52</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://newsletter.signoz.io/p/ai-isnt-replacing-sres-its-deskilling" target="_blank" rel="noopener">AI isn&#39;t replacing SREs, it&#39;s deskilling them</a>
+      <p class="summary">Hacker News 447점 · 댓글 330개 · https://news.ycombinator.com/item?id=50305693</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/31 02:00</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/30/googles-first-data-center-satellite-is-online-and-writing-poetry/" target="_blank" rel="noopener">Google’s first data center satellite is online and writing poetry</a>
+      <p class="summary">The first TPU in space is running a Google DeepMind Gemma 4 model and writing cheesy poetry.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/30 21:08</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://progressives.house.gov/2026/10/reps-casar-waters-lead-democratic-resolution-opposing-a-i-bubble-bailout-for-big-tech-commit-to-protecting-american-people-instead" target="_blank" rel="noopener">US Reps Lead Democratic Resolution Opposing A.I. Bubble Bailout for Big Tech</a>
+      <p class="summary">Hacker News 616점 · 댓글 464개 · https://news.ycombinator.com/item?id=50302814</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/30 20:05</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://cyberplace.social/@GossiTheDog/117528831681803563" target="_blank" rel="noopener">Backdoors in official Claude Code extensions</a>
+      <p class="summary">Hacker News 651점 · 댓글 17개 · https://news.ycombinator.com/item?id=50302334</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/31 06:54</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/30/intels-stock-crashes-knocking-12b-from-governments-stake/" target="_blank" rel="noopener">Intel’s stock crashes, knocking $12B from government’s stake</a>
+      <p class="summary">Intel is being hurt by PC sales as the AI industry gobbles memory and other components causing PC prices to rise.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">OpenAI</span>
+        <span>10/30 18:30</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://openai.com/index/helping-websites-express-ai-training-preferences" target="_blank" rel="noopener">Making it easier for websites to express AI training preferences</a>
+      <p class="summary">OpenAI will honor a shared robots.txt signal to help website operators communicate their AI training preferences to participating providers.</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">WIRED</span>
+        <span>10/31 06:19</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/uncanny-valley-podcast-how-a-contractors-claude-agent-got-into-the-pentagon/" target="_blank" rel="noopener">How a Contractor’s Claude Agent Got Into the Pentagon</a>
+      <p class="summary">This week on “Uncanny Valley,” we discuss the contractor who plugged their AI agent into a Pentagon system, Anthropic’s IPO filing, and the volunteers gearing up to counter ICE at the midterms.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">OpenAI</span>
+        <span>10/30 18:00</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://openai.com/index/community-safety-report-and-new-protections-for-teens" target="_blank" rel="noopener">Community safety report and new protections for teens</a>
+      <p class="summary">OpenAI is strengthening violence prevention in ChatGPT with expanded safeguards, earlier interventions, and a new commitment to public safety reporting.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/30 19:36</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216835" target="_blank" rel="noopener">엔비디아, 네이버 3대 주주로…1.3조 다음 달 6일 납입</a>
+      <p class="summary">엔비디아가 네이버 3대 주주에 오르며 AI 팩토리 협력이 본격화된다.네이버(대표 최수연)는 엔비디아를 대상으로 한 제3자 배정 유상증자 납입일이 다음 달 6일로 확정됐다고 30일 공시했다. 투자 규모는 10억달러(약 1조3400억원)로 신주 상장 예정일은 다음 달 27일이다.양사는 지난 7월 신주인수계약을 체결하며 네이버가 AI 팩토리 사업에 필요한 최소 90억달러(약 12조402억원) 규모의 컴퓨팅 인프라를 확보하도록 조건을 걸었다. 네이버는 지난 27일 브룩필드와 관련 계약을 맺으며 이 조건을 충족했다는 설명이다.납입이 완료되면</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/30 17:21</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261030172103" target="_blank" rel="noopener">텐센트 클라우드, 글로벌 사용자 1년 새 2배 증가…기업용 AI 사업 확대</a>
+      <p class="summary">[지디넷코리아]텐센트 클라우드가 해외 고객 기반을 빠르게 확대하며 글로벌 인공지능(AI)·클라우드 시장 공략에 속도를 내고 있다. 최근 1년간 해외 활성 고객이 두 배로 늘었으며 AI 제품과 서비스 수요도 세 자릿수 성장률을 기록했다.텐센트는 지난 29일 중국 선전에서 개최한 &#39;2026 텐센트 글로벌 디지털 생태계 서밋&#39;에서 해외 사업 성과와 함께 차세대 AI 모델, 기업용 AI 에이전트 및 글로벌 인프라 확장 계획을 발표했다.이번 행사에서는 차세대 AI 모델 &#39;Hy4&#39;와 &#39;Hy4 플래시&#39;의 출시 계획을 공개했다. Hy4는 복잡한…</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/30 17:09</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261030170751" target="_blank" rel="noopener">[AI는 지금] 코히어, 미·중 AI 양강에 도전장…유럽과 손잡고 독자 생태계 키운다</a>
+      <p class="summary">[지디넷코리아]캐나다 인공지능(AI) 기업 코히어가 대규모 투자와 유럽 기업 협력을 앞세워 미국과 중국 중심 AI 시장에 도전장을 냈다. 고성능 모델과 자체 서버에서 운영할 수 있는 AI 플랫폼을 함께 키워 정부와 기업이 해외 공급자에 대한 의존을 줄이도록 지원할 방침이다.코히어는 29일(현지시간) 최대 70억 캐나다달러(약 7조원)를 목표로 하는 시리즈E 투자 유치에서 1차 모집을 마쳤다고 밝혔다. 독일 슈바르츠그룹이 투자를 주도하고 엔비디아와 벨벤처스, 캐나다 정부 등이 참여했다. 이번에 확보한 금액은 별도로 공개하지 않았다.투…</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/30 16:17</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261030000308" target="_blank" rel="noopener">코스피, 美 빅테크 실적 충격에 3%대 급락…삼성전자 3%·SK하이닉스 7% 하락</a>
+      <p class="summary">코스피가 미국 대형 기술기업의 잇따른 실적 충격에 3% 넘게 하락했다. AI 투자비 부담과 현금흐름 악화에 대한 우려가 반도체주로 번지면서 삼성전자와 SK하이닉스가 동반 하락했고, 장중 매도 사이드카도 발동됐다. 한국거래소에 따르면 30일 코스피는 전 거래일 대비 3.48% 내린 5730.74에 거래를 마쳤다. 장중 5599.42까지 밀렸다가 낙폭을 일부 줄였다. 코스닥은 3.83% 내린 724.38로 마감했다. 하락 이유로는 빅테크 종목의 실</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">블로터</span>
+        <span>10/30 16:37</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=677347" target="_blank" rel="noopener">[티맵 M&amp;A] SK스퀘어의 선택과 집중</a>
+      <p class="summary">티맵모빌리티 인수합병(M&amp;A)을 둘러싼 쟁점을 짚어봅니다. SK스퀘어가 티맵모빌리티 경영권 매각을 추진하며 인공지능(AI)·반도체 중심의 포트폴리오 재편에 속도를 내고 있다. 보안·음원·광고·앱마켓에 이어 모빌리티까지 매각 논의에 올리면서 폭넓게 보유했던 투자자산을 조정하고 있다. 보유 자산을 유동화해 미래 성장 분야의 투자 재원을 마련하는 선택과 집중 전략이 선명해지고 있다. 보안·음원·앱마켓 이어 모빌리티도30일 투자은행(IB) 업계에 따르면 SK스퀘어는 글로벌 투자은행 골드만삭스와 티맵모빌리티 경영권 매각을 협의하고 있다. S</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/30 21:41</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261030214136" target="_blank" rel="noopener">엔비디아, 40개 언어 받아쓰는 오픈 음성인식 모델 공개</a>
+      <p class="summary">[지디넷코리아]엔비디아가 현지 시각 10월 28일 음성을 글로 옮기는 오픈 가중치 AI 모델 &#39;네모트론 3.5 트랜스크라이브(Nemotron 3.5 Transcribe)&#39;를 공개했다. 오픈 가중치 모델은 학습을 마친 모델 파일을 공개해 누구나 내려받아 실행할 수 있는 모델이다. 네모트론 3.5 트랜스크라이브는 40개 언어 받아쓰기를 지원하고, 영어와 대부분의 지원 언어 사이 음성 번역도 처리한다.전체 매개변수는 약 340억 개지만, 작업마다 일부 전문가 모듈만 작동하는 전문가 혼합(MoE) 구조여서 실제 연산에 참여하는 매개변수는…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/30 11:30</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216833" target="_blank" rel="noopener">허깅페이스 오픈소스팀, 비드래프트 판단 AI 체험 데모 제작 기증</a>
+      <p class="summary">비드래프트(VIDRAFT·대표 김민식)는 자사가 공개한 비전 판단 인공지능(AI) 모델 ‘Darwin-35B-ZTC-Vision’의 체험용 데모를 허깅페이스(Hugging Face) 본사 오픈소스팀이 직접 제작해 기증했다고 30일 밝혔다.허깅페이스 오픈소스팀 소속 아폴리나리오(Apolinário)는 지난 10월 27일 해당 모델의 공개 페이지에 글을 올려 공개를 축하하고 작업에 감사를 표했다. 이어 모델을 인상적으로 평가하며, 무료 GPU 서비스인 제로GPU(ZeroGPU)에서 실행되는 대화형 데모 앱을 제작했다고 밝혔다. 아울러</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/30 11:05</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216829" target="_blank" rel="noopener">AI 신소재 나노포지에이아이, 146억 시드 투자 유치</a>
+      <p class="summary">AI 기반 신소재 개발 스타트업 나노포지에이아이(대표 김동현)가 146억원 규모의 시드 투자를 유치했다고 30일 밝혔다.이번 투자 라운드에는 기존 투자사인 퓨처플레이와 매쉬업벤처스를 비롯해 미래에셋벤처투자·DSC인베스트먼트·KDB산업은행·에코프로파트너스 등이 신규 투자자로 참여했다. 나노포지에이아이의 누적 투자 유치액은 150억원을 넘었다.2025년 설립된 나노포지에이아이는 원자 수준의 AI 기반 소재 예측·설계 기술과 로봇 자율실험실을 기반으로 반도체·배터리 등 산업용 신소재를 설계·검증하며 소재 지식재산(IP) 창출을 꾀하고 있</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">블로터</span>
+        <span>10/30 22:36</span>
+        
+        <span class="score">11.5</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=677373" target="_blank" rel="noopener">[티맵 M&amp;A] 골드만이 꽂힌 &#39;차량용 SW·데이터&#39; 가치</a>
+      <p class="summary">티맵모빌리티 인수합병(M&amp;A)을 둘러싼 쟁점을 짚어봅니다.글로벌 투자은행 골드만삭스가 티맵모빌리티(티맵) 경영권 인수에 나서면서 티맵의 완성차용 소프트웨어·데이터 사업이 주목받고 있다. 티맵은 스마트폰 내비게이션 앱을 운영하는 한편 볼보·BMW 등 국내외 20여개 자동차 브랜드의 누적 115만대 차량에 내비게이션을 공급하고 있다. 완성차 업체와의 거래를 바탕으로 고정밀 지도와 차량용 인공지능(AI) 서비스를 더하며 &#39;차 안의 티맵&#39;으로 매출 기반을 넓히고 있다. 115만대에 탑재된 &#39;차량용 티맵&#39;30일 투자은행(IB) 업계에 따르면</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/30 13:21</span>
+        
+        <span class="score">10.5</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261030000199" target="_blank" rel="noopener">글로벌 향하는 반도체, 쇄신 택한 에너지…SK그룹 사장단 인사</a>
+      <p class="summary">SK하이닉스가 미국 등 글로벌 반도체 시장 대응에 박차를 가한다. SK이노베이션을 비롯한 에너지 기업은 기존 경영체제를 유지하는 한편, 전문성을 갖춘 실무형 인재의 전진배치로 쇄신을 이어간다. SK그룹은 30일 임시 수펙스추구협회의를 열고 각 멤버사 이사회에서 결정된 2027년 사장단 인사 사항을 공유했다고 밝혔다. ◇SK하이닉스, 미국 AI 반도체 시장 대응 SK하이닉스는 안현 개발총괄(CDO) 사장에게 미국 현지에 사장급 조직으로 신설되는</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

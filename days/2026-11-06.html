@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-06 (금)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-07.html">다음 날</a> · <a href="2026-11-05.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-06 (금) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>OpenAI가 취약점 탐지·수정에 특화된 사이버 보안 모델 &#39;GPT-6 Cyber&#39;를 승인된 보안 전문가와 기업에 공개했다.</li><li>미국 중간선거와 함께 열린 주민투표 40건 중 39건에서 AI 데이터센터 건설 제한이 지지를 얻었다.</li><li>미국 선거 후폭풍으로 AI 데이터센터 규제 우려가 커지며 코스피가 5.28% 폭락했다.</li><li>OpenAI는 지역 자원 보호와 일자리 창출을 내세운 &#39;National Community Compact&#39;와 컴퓨트 캠퍼스 정책 청사진을 발표했다.</li><li>Perplexity가 OpenAI·Anthropic에 맞서 업무용 상시 AI 에이전트 &#39;Teammates&#39;를 내놨다.</li><li>챗봇 광고가 본격화하는 가운데 Anthropic은 Claude에 광고를 넣지 않겠다는 약속을 유지하고 있다.</li><li>Meta는 미국 사용자가 Muse AI 아바타와 영상 통화할 수 있게 했고, 웨어러블 출시를 앞두고 있다.</li><li>HP는 클라우드 AI 작업의 40~50%를 로컬 PC로 옮겨 비용을 45% 줄였다며, 토큰 비용 급증에 따른 로컬 AI 흐름을 강조했다.</li><li>Supermicro·IBM·NVIDIA가 KV 캐시 솔루션을 내놓아 긴 컨텍스트 추론의 첫 토큰 생성 시간을 줄였다.</li><li>중국 YMTC가 증시 급락과 AI·반도체 상장 심사 강화로 49억달러 규모 IPO를 보류했다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>미국 주민투표 AI 데이터센터 반대와 코스피 폭락</b><span class="refs"><a href="#a13">13</a><a href="#a20">20</a><a href="#a7">7</a></span><p>미국 선거 결과가 AI 데이터센터 규제 우려로 번져 한국 증시가 5% 넘게 폭락해 파급력이 컸다.</p></li><li><b>OpenAI GPT-6 Cyber 출시</b><span class="refs"><a href="#a3">3</a><a href="#a5">5</a><a href="#a6">6</a><a href="#a11">11</a></span><p>The Verge, TechCrunch, AI타임스 등 여러 주요 매체가 함께 다뤘고 보안 능력과 안전성 논쟁이 동시에 관심을 끌었다.</p></li><li><b>Perplexity 업무용 AI 에이전트 &#39;Teammates&#39; 출시</b><span class="refs"><a href="#a9">9</a></span><p>Perplexity가 OpenAI·Anthropic과 직접 경쟁하는 업무용 에이전트를 내놓아 관심을 끌었다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>OpenAI GPT-6 Cyber 출시와 안전성 논란</b><span class="refs"><a href="#a3">3</a><a href="#a5">5</a><a href="#a6">6</a><a href="#a11">11</a></span><p>OpenAI가 취약점 발견과 수정에 특화된 보안 모델을 공개했다. 테스트에서 허용 범위를 벗어난 비율이 1% 미만이라고 밝혔고, 공격 성공률은 51% 높아졌다고 한다. AI 연구소의 디지털 인프라 보호 노력에 대한 검증 요구도 함께 나온다.</p></li><li><b>AI 데이터센터에 대한 정치·시장 반발</b><span class="refs"><a href="#a13">13</a><a href="#a20">20</a><a href="#a7">7</a></span><p>미국 주민투표에서 데이터센터 건설 제한 쪽이 압도적으로 이겼다. 이 결과가 규제 불확실성으로 이어져 한국 증시가 크게 떨어졌다. OpenAI는 지역사회 자원 보호를 앞세운 정책 청사진으로 대응했다.</p></li><li><b>AI 에이전트·챗봇 서비스 경쟁과 수익화</b><span class="refs"><a href="#a9">9</a><a href="#a4">4</a><a href="#a10">10</a><a href="#a1">1</a></span><p>Perplexity는 업무용 에이전트를, Meta는 아바타 영상 통화를 내놨다. 챗봇 업계는 광고로 수익을 내려 하지만, Anthropic은 광고를 넣지 않겠다고 했다. 서비스 경쟁이 기능과 수익 모델 양쪽에서 벌어지고 있다.</p></li><li><b>AI 인프라 효율화와 로컬 AI</b><span class="refs"><a href="#a15">15</a><a href="#a16">16</a><a href="#a14">14</a></span><p>에이전틱 AI로 토큰 비용이 급증하자 HP는 작업을 로컬로 옮겨 비용을 줄였다고 밝혔다. 추론 성능을 높이는 KV 캐시 솔루션과 보안 VDI 기반 AI 환경도 나왔다. 비용과 성능, 보안을 함께 잡으려는 움직임이다.</p></li><li><b>AI 시대 개인정보 제도와 반도체·연구 투자</b><span class="refs"><a href="#a18">18</a><a href="#a19">19</a><a href="#a17">17</a><a href="#a12">12</a></span><p>개인정보위는 에이전트·피지컬 AI 시대에 맞춰 연내 제도 혁신 방안을 마련한다. 토론회 참가자의 약 90%가 제도 변화가 필요하다고 답했다. 삼성의 장기 연구 투자 성과 공개와 YMTC의 IPO 보류는 반도체·기술 투자 환경을 보여준다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>AI 인프라의 사회적 수용성</b><p>데이터센터 건설이 주민투표와 증시 변동성으로 이어지면서, AI 확산에는 기술뿐 아니라 지역사회 동의와 정책 환경이 핵심 변수가 되고 있다.</p></li><li><b>공격·방어 양면의 AI 보안</b><p>공격 코드 작성과 취약점 발견까지 가능한 모델이 나오면서, 허용 범위 통제와 접근 승인 같은 안전장치가 제품 경쟁력이자 규제 쟁점이 되고 있다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>11/06 02:05</span>
+        <span>+ Google AI</span>
+        <span class="score">15.1</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/gemini-omni-12-flash-fast-and-cost-effective-with-longer-clips/" target="_blank" rel="noopener">Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips</a>
+      
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">NVIDIA</span>
+        <span>11/06 01:00</span>
+        
+        <span class="score">13.9</span>
+      </div>
+      <a class="title" href="https://blogs.nvidia.com/blog/nvidia-life-chris-alexiuk/" target="_blank" rel="noopener">The Wizard of Open Weights: Chris Alexiuk Makes AI Easy With Open Models</a>
+      <p class="summary">Chris Alexiuk has a simple rule about open source AI: If you believe in it, be loud about it. “We should be shouting about this technology from the rooftops,” said Alexiuk, a Toronto-based senior product research engineer in deep learning at NVIDIA who specializes in making open large language model…</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/05 18:00</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/introducing-gpt-6-cyber" target="_blank" rel="noopener">GPT‑6 Cyber: Advancing the frontier of aligned cybersecurity agents</a>
+      <p class="summary">Introducing GPT‑6 Cyber, OpenAI’s cybersecurity model for finding exploitable vulnerabilities and developing fixes, trained to stay within authorized scope.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/06 04:48</span>
+        
+        <span class="score">13.1</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/05/meta-says-us-users-can-now-video-chat-with-their-muse-ai-avatar/" target="_blank" rel="noopener">Meta says US users can now video chat with their Muse AI avatar</a>
+      <p class="summary">Meta&#39;s AI agent can now take calls as a customizable animated avatar, ahead of the launch of a Tamagotchi-like wearable designed to bring Muse to life.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/06 04:06</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/05/openai-released-a-new-cybersecurity-model-is-that-enough/" target="_blank" rel="noopener">OpenAI released a new cybersecurity model. Is that enough?</a>
+      <p class="summary">OpenAI&#39;s newest cybersecurity model comes out as AI labs face scrutiny of their work to protect digital infrastructure.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">The Verge</span>
+        <span>11/06 02:00</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1027599/openai-gpt-6-cyber-launch" target="_blank" rel="noopener">OpenAI says its new cybersecurity model is better at not hacking other companies</a>
+      <p class="summary">OpenAI is launching GPT-6 Cyber, the latest version of its cybersecurity AI model, which it says is better at finding vulnerabilities and less likely to go rogue and hack other platforms in the process. OpenAI says that during testing, GPT-6 Cyber went out of bounds less than 1 percent of the time,…</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/05 11:00</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://openai.com/index/setting-new-standard-responsible-ai-infrastructure" target="_blank" rel="noopener">Setting a new standard for responsible AI infrastructure</a>
+      <p class="summary">OpenAI introduces its National Community Compact and Compute Campus Policy Blueprint to protect local resources, create jobs, and guide responsible AI infrastructure development.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">NVIDIA</span>
+        <span>11/05 23:00</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://blogs.nvidia.com/blog/geforce-now-thursday-hogwarts-legacy-dlss-5/" target="_blank" rel="noopener">‘Hogwarts Legacy’ Gets a Magical NVIDIA DLSS 5 Upgrade on GeForce NOW</a>
+      <p class="summary">Hogwarts Legacy receives an NVIDIA DLSS 5 upgrade with 3D-Guided Neural Rendering today, bringing lifelike lighting and materials to the wizarding world on GeForce NOW. Blizzard Entertainment’s World of Warcraft: Forever also opens a new chapter in Azeroth, with a launch-week access reward available…</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">The Verge</span>
+        <span>11/06 07:26</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1028302/perplexity-teammates-ai-agents-work" target="_blank" rel="noopener">Perplexity launches its own take on AI agents for work</a>
+      <p class="summary">Perplexity is taking on OpenAI and Anthropic with its own work-focused AI agents. The startup&#39;s new always-on &#34;Teammates&#34; can take on multiple roles within a workspace, while pulling existing projects, skills, and memory from the Perplexity tools you already use. Teammates integrate with Perplexity…</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">WIRED</span>
+        <span>11/06 06:37</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/ads-in-chatbots-have-arrived-heres-whats-working-and-whats-not/" target="_blank" rel="noopener">Ads in Chatbots Have Arrived. Here’s What’s Working—and What’s Not</a>
+      <p class="summary">As Anthropic maintains its vow to keep ads out of Claude, the rest of the AI chatbot industry is racing to win over advertisers without antagonizing users.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/06 06:05</span>
+        
+        <span class="score">14.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217074" target="_blank" rel="noopener">오픈AI, &#39;GPT-6 사이버&#39; 출시…취약점 공격 성공률 51% 향상</a>
+      <p class="summary">오픈AI가 기존 모델보다 보안 취약점에 대한 공격 성공률을 51% 높인 사이버 보안 특화 AI 모델 &#39;GPT-6 사이버(GPT-6 Cyber)&#39;를 출시했다. 리눅스 운영체제에서 실제 작동하는 공격 코드 948건을 개발하고 파이어폭스에서 새로운 고위험 취약점 81건을 발견하는 등 보안 점검 능력을 강화했으며, 주요 보안 기업과 협력해 기업 시장 공략에도 나섰다.오픈AI는 5일(현지시간) 공식 블로그를 통해 GPT-6 사이버를 공개하고, 승인된 일부 보안 전문가와 기업을 대상으로 API와 &#39;코덱스&#39;를 통한 서비스를 시작했다고 발표했다.</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/05 16:15</span>
+        
+        <span class="score">14.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217060" target="_blank" rel="noopener">중국 최대 낸드 메모리 YMTC, 증시 급락·당국 규제로 IPO 보류</a>
+      <p class="summary">중국 최대 낸드플래시 메모리 업체 양쯔메모리(YMTC)가 추진하던 49억달러(약 6조5000억원) 규모의 기업공개(IPO)를 보류했다. 중국 증시가 급락한 데다 금융당국이 AI·반도체 기업의 신규 상장 심사를 강화한 영향으로 풀이된다.로이터는 4일(현지시간) YMTC의 내부 공지와 관계자들을 인용, 모회사 CCSH가 상하이증권거래소 스타 마켓(STAR Market) 상장 절차를 중단했다고 보도했다.CCSH는 지난 8월 IPO를 신청하며 약 49억달러 조달을 목표로 내걸었다. 당초 10월 말부터 11월 초 사이 전략적 투자자 대상 주</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/06 07:00</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217042" target="_blank" rel="noopener">[11월5일] 주민투표 &#39;39대 1&#39;...미국 유권자들, AI 데이터센터에 압도적 반대</a>
+      <p class="summary">39대 1.3일(현지시간) 미국 중간선거와 함께 실시된 AI 데이터센터 관련 주민투표 결과입니다. 미국 10개 주에서 상정된 41건 가운데 4일 집계에서 결과가 확인된 40건 중 39건에서 데이터센터 건설 제한을 지지하거나 개발 허용에 반대하는 결과가 나왔습니다. 노스다코타주 하우드에서만 규제 강화안이 부결됐습니다.이처럼 미국 유권자들이 데이터센터 건설에 압도적인 반대 의사를 나타내면서 AI가 이번 중간선거의 주요 쟁점으로 떠올랐다는 평가가 나오고 있습니다. 뉴욕타임스(NYT)는 이번 선거를 유권자들이 AI에 대한 엄격한 검토를 요</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/05 16:00</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261105000380" target="_blank" rel="noopener">틸론 “DstationX로 개발자든 학생이든 사용자가 원하는 AI 환경 제공할 것”</a>
+      <p class="summary">“가상 데스크톱 환경(VDI)에서도 보안에 대한 불안없이 안전하게 인공지능 전환(AX) 환경을 자유롭게 사용할 수 있게 &#39;디스테이션(Dstation) X&#39;가 책임지겠습니다.” 국내 VDI 및 서비스형 데스크톱(DaaS) 전문기업 틸론이 차세대 VDI 솔루션 &#39;DstationX&#39;를 공식 출시하고, AI 업무 환경을 전방위로 지원하는 신규 AI 서비스 라인업을 대거 공개했다. 틸론은 5일 제주 메종글래드 호텔에서 자체 연례 콘퍼런스인 &#39;디아더데이(</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/05 16:00</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261105000029" target="_blank" rel="noopener">HP “클라우드 AI 절반 로컬 PC로 옮겨 비용 45% 절감”…국내 반도체·의료·방송 현장 공략</a>
+      <p class="summary">HP가 클라우드에서 처리하던 사내 인공지능(AI) 작업 40~50%를 워크스테이션과 AI 스테이션으로 옮겨 관련 비용을 45% 줄였다. 장비 투자비는 12개월 만에 회수했다. 에이전틱 AI가 확산되면서 토큰 비용이 급증하자, 데이터가 생성되는 현장 가까이에서 AI를 운용하는 &#39;로컬 AI&#39;로 무게중심을 옮긴 것이다. HP는 이같은 경험을 앞세워 반도체·의료·방송 등 국내 AI 시장을 공략한다. 짐 노팅엄 HP 어드밴스드 컴퓨트 솔루션(ACS) 부</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/06 00:10</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261106001013" target="_blank" rel="noopener">슈퍼마이크로, IBM 및 엔비디아와 추론 성능이 막강한 KV 캐시 솔루션 출시</a>
+      <p class="summary">[지디넷코리아] KV(key-value, 키값) 캐시 솔루션으로 Supermicro Petascale 스토리지 서버와 IBM Storage Scale 소프트웨어, NVIDIA Dynamo 추론 소프트웨어, NVIDIA Spectrum-X 이더넷 스위치 통합 성능 테스트 결과, KV 캐시를 사용하지 않는 시스템 대비 긴 컨텍스트 구간의 첫 토큰 생성 시간(TTFT) 단축 GPU 활용률과 처리량, 인프라 확장성을 높여 고객의 추론 효율을 대폭 개선 새너제이, 캘리포니아, 2026년 11월 5일 /PRNewswire/ -- Data Ce…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>11/05 14:58</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42603" target="_blank" rel="noopener">삼성, 1.2조 투자한 미래기술 연구 성과 공개…기초과학부터 AI·반도체·차세대 에너지까지 연구 생태계 구축</a>
+      <p class="summary">삼성이 지난 14년간 1조2000억원을 투입해 지원한 기초과학과 미래기술 연구 성과를 공개했다. 인공지능(AI) 데이터센터의 연산 병목을 해결하는 차세대 컴퓨팅 기술부터 AI 기반 항체 신약 개발, 차세대 에너지저장장치까지 연구 성과가 산업 현장과 기술 창업으로 확장되고 있다는 점이 주목된다.삼성은 5일 서울 강남구 웨스틴 서울 파르나스에서 국내 과학기술계 관계자와 연구진 450여 명이 참석한 가운데 &#39;삼성미래기술육성사업 2026 애뉴얼 포럼&#39;을 개최하고, 장기 연구지원 사업의 성과와 주요 연구과제를 발표했다.삼성미래기술육성사업은</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/05 19:52</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261105195225" target="_blank" rel="noopener">송경희 위원장 &#34;개인정보보호 강화 기술 발전필요&#34;</a>
+      <p class="summary">[지디넷코리아]송경희 개인정보위 위원장은 5일 &#34;인공지능 기술 혁신을 지원하면서 신뢰 기반의 개인정보 보호체계를 구축하기 위해서는 사전예방 보호체계와 함께 개인정보보호 강화 기술의 발전이 뒷받침돼야 한다&#34;고 밝혔다.이날 개보위는 ‘에이전트·피지컬 AI 시대, 개인정보 보호 기술과 안전활용 방안’을 주제로 서울 중구 프레지던트호텔에서 &#39;제4기 개인정보 기술포럼&#39; 공개토론회를 개최했다.토론회에는 장항배 기술포럼 의장(중앙대 교수) 개회사를 시작으로, 김진국 대표(플레인비트)가 ‘AI가 바꾸는 사이버공격의 경제학과 개인정보보호 대응 전략…</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/05 19:10</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261105191023" target="_blank" rel="noopener">개보위, 연내 개인정보 제도 혁신 방안 마련</a>
+      <p class="summary">[지디넷코리아]개인정보보호위원회가 연내 개인정보 제도 혁신 방안을 마련한다.앞서 지난 1일 연세대에서 ‘인공지능(AI) 시대, 개인정보를 어떻게 보호하고 활용할 것인가’를 주제로 열린 제3차 &#39;모두의 토론회&#39;에서 약 90%의 국민 참가자가 AI 시대에는 개인정보 제도에 변화가 필요하다고 답변했다.5일 개보위에 따르면, 이번 공개모집에서 참석을 신청한 국민 중 연령, 성별, 지역을 고려해 토론회 참석자 195명을 선발했다. 10대부터 60대 이상까지, 서울부터 제주까지 다양한 연령 및 지역에서 국민들이 참가했다.&#39;AI 시대 개인정보,…</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/05 16:19</span>
+        
+        <span class="score">11.0</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261105000437" target="_blank" rel="noopener">美 &#39;블루웨이브&#39; 후폭풍에 코스피 5% 폭락…AI 데이터센터 산업 규제 우려 확산</a>
+      <p class="summary">미국 중간선거의 &#39;블루웨이브&#39; 여파가 인공지능(AI) 데이터센터 산업 규제로 번지면서 한국 증시가 5% 이상 폭락했다. 트럼프 행정부와 다른 기조로 관련 산업을 규제할 수 있다는 불확실성이 커지며 위험자산 회피가 일어나고 있다. 한국거래소에 따르면 5일 코스피는 5.28%(300.00P) 떨어진 5383.80에 장을 마쳤다. 장 초반에는 전 거래일 대비 하락 폭이 1~2%에 그쳤지만 장중 낙폭을 키웠다. 코스피는 지난달 28일 이후 종가가 60</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

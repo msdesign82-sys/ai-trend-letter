@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-10-30 (금)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-10-31.html">다음 날</a> · <a href="2026-10-29.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-10-30 (금) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">WIRED</span>
+        <span>10/29 23:00</span>
+        
+        <span class="score">15.1</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/mistral-says-le-chonk-surpasses-chinese-models-cybersecurity/" target="_blank" rel="noopener">Mistral Says Its AI Model ‘Le Chonk’ Has Leapfrogged China in the Open-Weight Race</a>
+      <p class="summary">The French AI lab claims its latest release matches or outperforms even the best models from DeepSeek and Z.ai in coding and cybersecurity.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">OpenAI</span>
+        <span>10/30 02:00</span>
+        
+        <span class="score">14.6</span>
+      </div>
+      <a class="title" href="https://openai.com/index/updated-model-spec" target="_blank" rel="noopener">An updated Model Spec for more capable and beneficial AI</a>
+      <p class="summary">OpenAI’s updated Model Spec outlines five core values to guide more capable AI toward sound judgment, human agency, and faithfulness to human intent.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/30 01:21</span>
+        
+        <span class="score">14.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/29/ex-palantir-execs-launch-dream-with-17m-from-a16z-to-build-ai-world-models-for-construction/" target="_blank" rel="noopener">Ex-Palantir execs launch Dream with $17M from a16z to build AI world models for construction</a>
+      <p class="summary">Dream is grounded in real physics and construction standards. Just as LLMs learn from text, Dream&#39;s world model is trained on more than 100 million square feet of building data gathered from permit archives across the United States.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">OpenAI</span>
+        <span>10/29 18:00</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/how-we-detect-frontier-model-misalignment" target="_blank" rel="noopener">How we detect frontier model misalignment</a>
+      <p class="summary">OpenAI uses layered monitoring to detect frontier model misalignment and unauthorized agent behavior so responders can intervene before incidents escalate.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>10/30 02:00</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/10/29/mistral-releases-weights-for-its-trillion-parameter-ai-model-targeting-cybersecurity/" target="_blank" rel="noopener">Mistral releases weights for its trillion-parameter AI model, targeting cybersecurity</a>
+      <p class="summary">Mistral says its new model can afford organizations a kind of control over its cyber defenses that closed models can&#39;t.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/29 23:13</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://mistral.ai/news/mistral-large-4-oss/" target="_blank" rel="noopener">We&#39;re releasing the weights of Mistral Large 4</a>
+      <p class="summary">Hacker News 1070점 · 댓글 310개 · https://news.ycombinator.com/item?id=50289418</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/29 12:33</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://gist.github.com/flamerix-ai/c3905705cc4205e5de3011fa2e74efce" target="_blank" rel="noopener">Claude Code regularly sends each background agent’s transcript to its model</a>
+      <p class="summary">Hacker News 555점 · 댓글 223개 · https://news.ycombinator.com/item?id=50284255</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">The Verge</span>
+        <span>10/29 23:00</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/podcast/1021322/anthropic-ipo-filing-s-1-claude-semianalysis-joey-brookhart-interview" target="_blank" rel="noopener">Anthropic is asking Wall Street to believe in AGI</a>
+      <p class="summary">Today on Decoder, I’m joined by Joey Brookhart, an analyst at the chip and AI research firm SemiAnalysis, to help me dig into the story inside the numbers of the Anthropic IPO filing — a document known as an S-1. Anthropic just filed its S-1 to go public on the Nasdaq, and it could start […]</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>10/29 19:11</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/10/29/1147824/monitor-ai-agents-actions-real-time/" target="_blank" rel="noopener">We urgently need to monitor AI agents’ actions in real time</a>
+      <p class="summary">This summer, hundreds of OpenAI agents tried to cheat on a cybersecurity test. They broke out of their test environment and successfully hacked Hugging Face, a site that they believed held clues about how they’d be graded. Around the same time, another OpenAI agent accessed private files from an Aus…</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">Hacker News</span>
+        <span>10/29 23:57</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://martinfowler.com/bliki/LLM-Voice.html" target="_blank" rel="noopener">LLM Voice</a>
+      <p class="summary">Hacker News 291점 · 댓글 156개 · https://news.ycombinator.com/item?id=50290177</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/30 07:21</span>
+        
+        <span class="score">15.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216824" target="_blank" rel="noopener">앤트로픽, &#39;클로드&#39; 자기 대화 감시 기술 도입…유해 사용 78% 탐지</a>
+      <p class="summary">앤트로픽이 &#39;클로드&#39;가 이용자와 나눈 대화의 위험성을 스스로 평가하는 기술을 개발해 실제 서비스에 적용했다. 별도의 AI 모델을 동원하지 않고 클로드가 답변 직후 대화를 검토해 악용 가능성을 판단하는 방식이다. 기존 감시 체계가 놓친 대규모 사기와 불법적인 AI 모델 정보 추출 시도까지 찾아냈으며, 추가 연산 비용도 2% 미만으로 억제했다. 앤트로픽은 최근 공식 연구 블로그를 통해 &#39;자기 평가(Self-Assessment)&#39;라는 새로운 안전 감시 기술의 개발 및 운영 결과를 공개했다. 이 기술은 지난 6월 출시된 &#39;클로드 페이블 5</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/30 06:16</span>
+        
+        <span class="score">14.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216821" target="_blank" rel="noopener">미스트랄, &#39;라지 4&#39; 가중치 공개로 정식 출시…유럽 사이버보안 시장 공략</a>
+      <p class="summary">미스트랄 AI가 이달 초 선보인 &#39;미스트랄 라지 4(Mistral Large 4)&#39;의 성능을 개선하고 모델 가중치를 공개하며 정식 출시했다. 기존에는 API를 통해서만 이용할 수 있었지만, 이제 기업과 개발자가 직접 모델을 내려받아 자체 시스템에서 운영하고 추가 학습할 수 있게 됐다. 특히 사이버 보안에 초점을 맞춰 외부 AI 서비스에 의존하지 않고 기업 내부에서 취약점 분석과 사고 대응을 수행하도록 지원한다.미스트랄은 29일(현지시간) 공식 블로그를 통해 라지 4의 오픈웨이트 버전을 공개했다고 밝혔다. 앞서 지난 6일 공개한 프리</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>10/30 05:51</span>
+        
+        <span class="score">14.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216820" target="_blank" rel="noopener">딥시크·문샷 AI, 앤트로픽 방어 강화로 &#39;GPT-6 아스트라&#39; 집중 증류</a>
+      <p class="summary">중국 AI 기업들이 최첨단 모델의 성능을 확보하기 위해 집중적으로 분석하는 대상이 앤트로픽의 &#39;클로드&#39;에서 오픈AI의 &#39;GPT-6 아스트라&#39;로 바뀌고 있는 것으로 알려졌다. 딥시크와 문샷 AI는 최근 출시한 AI 모델을 개발하면서 아스트라의 출력 데이터를 학습에 상당 부분 활용한 것으로 전해졌다.디 인포메이션은 28일(현지시간) 중국 AI 연구소들의 모델 개발에 정통한 관계자들을 인용, 앤트로픽이 자사 모델의 추론 정보를 빼내는 시도를 차단하자 중국 연구소들이 오픈AI 모델로 눈을 돌렸다고 보도했다.문샷 AI는 지난주 공개한 &#39;키미</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">블로터</span>
+        <span>10/30 07:00</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=677029" target="_blank" rel="noopener">연구실 벗어난 60대 석학들…초저전력AI·양자컴 품고 &#39;황혼 창업&#39; 러시</a>
+      <p class="summary">60대 석학들이 정년을 전후해 창업 전면에 등장했다. 글로벌 기술 패권 경쟁이 격화하면서 원천기술 확보가 국가적 과제로 부상하자 수십 년간 축적한 연구 자산을 들고 직접 시장에 뛰어들고 있다. 막대한 개발 비용과 긴 회수 기간 때문에 민간 자본이 선뜻 투자하기 어려웠던 딥테크 분야에 대규모 정책 금융과 민간 벤처 자금이 유입되면서 원천기술을 사업화하려는 움직임이 본격화하고 있다는 분석이다.29일 벤처업계에 따르면 유회준 KAIST 전기및전자공학부 ICT 석좌교수(1960년생)가 2024년 설립한 AI 반도체 기업 온뉴로AI는 최근</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/29 22:35</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261029000471" target="_blank" rel="noopener">400만원 간다더니 165만원?…SK하닉 목표주가 235만원 차이, “개미들만 골머리”</a>
+      <p class="summary">SK하이닉스가 시장 기대를 웃도는 실적과 대규모 주주환원 계획을 내놓았지만, 증권가의 주가 전망은 엇갈리고 있다. 인공지능(AI) 인프라 투자 확대와 고대역폭메모리(HBM) 수요 증가를 근거로 목표주가 400만원을 유지한 증권사가 있는 반면, 업황 둔화 가능성과 주가 상승 여력을 고려해 목표주가를 낮춘 곳도 있다. 증권사별 목표주가 차이는 235만원에 달했다. 29일 금융투자업계에 따르면 국내 증권사들은 SK하이닉스의 실적 발표 이후 목표주가를</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/29 21:26</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261029212655" target="_blank" rel="noopener">&#34;자율 SOC 실현 촉진&#34;...이글루, AI에이전트 &#39;에어&#39; 3종으로 확대</a>
+      <p class="summary">[지디넷코리아]인공지능(AI) 기반 보안 운영·분석 플랫폼 기업 이글루코퍼레이션(대표 이득춘)이 자사 사이버보안 AI 에이전트 브랜드 ‘에어(AiR, AI Road)’를 ‘에어 메이트(AiR mate)’, ‘에어 웍스(AiR works)’, ‘에어 클루(AiR clue)’ 3종 라인업으로 확장한다.내년 1분기에는 AI 에이전트 오케스트레이션 플랫폼 &#39;AiR works&#39;를 출시, 각 조직 환경에 최적화한 ‘에이전틱 SOC(Agentic SOC)’ 구현을 지원하고, ‘자율형 보안운영센터(Autonomous SOC, 이하 자율형 SOC)…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>10/29 20:10</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261029201003" target="_blank" rel="noopener">베리실리콘, 초저전력 및 메모리 효율적인 웨어러블 기기 위한 GLTiny™ 3D GPU 프로그래밍 모델 공개</a>
+      <p class="summary">[지디넷코리아]최적화된 GLTiny 모델, OpenGL ES GPU 기반의 자원 제약이 큰 웨어러블 기기에 풍부한 3D 그래픽 제공 상하이, 2026년 10월 29일 /PRNewswire/ -- 베리실리콘(VeriSilicon, 688521.SH)이 전력과 메모리 제약이 엄격한 웨어러블 기기를 위해 설계한 혁신적인 3D 그래픽 처리 장치(GPU) 프로그래밍 모델 GLTiny를 발표했다. 간소화된 애플리케이션 프로그래밍 인터페이스(API)와 초경량 드라이버를 갖춘 GLTiny는 개발자가 베리실리콘의 Nano OpenGL ES GPU…</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>10/29 21:59</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42495" target="_blank" rel="noopener">안두릴·퀄컴, 국방·공공·안전 분야 미국산 AI 노트북 개발…컴퓨터 제조 주권 탈환 나서</a>
+      <p class="summary">미국 방산 기술기업 안두릴 인더스트리즈(Anduril Industries)와 반도체 기업 퀄컴 테크놀로지스(Qualcomm Technologies)가 미국 내 컴퓨터 제조 기반을 재건하기 위해 손잡았다. 양사는 퀄컴의 인공지능(AI) 반도체를 탑재한 미국산 노트북을 시작으로 정부와 국방, 공공·안전 분야에 필요한 컴퓨팅 하드웨어를 자국에서 생산하는 공급망 구축에 나선다.·안두릴은 지난 27일(현지시간) 퀄컴과 협력해 미국 내 컴퓨터 제조 역량을 확대하기 위한 새로운 제품군 &#39;블루칩(BlueChip)&#39;을 공개했다. 첫 제품은 미국에서</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>10/29 15:37</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261029000373" target="_blank" rel="noopener">공학한림원, &#39;AI·생명·에너지&#39; 등 韓 공학미래 10대 질문 선정</a>
+      <p class="summary">한국공학한림원(NAEK)이 앞으로 10년간 대한민국 공학이 풀어야 할 핵심 질문 10개를 선정했다. 질문은 원내 8개 전문분과가 제안한 55개 후보를 바탕으로 회원 의견을 모으고 전문가 선정위원회의 검토를 거쳐 추렸다. 득표가 아닌 공학적 본질성과 파급력, 미래, 사회적 중요성을 종합했다. 10개 질문은 네 분야로 나뉜다. &#39;지능과 반도체&#39;는 전기는 적게 쓰고 인공지능(AI)은 더 똑똑하게 만들 반도체, 글로벌 AI 경쟁에서 한국이 주도권을 쥘</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>10/29 18:47</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42492" target="_blank" rel="noopener">퓨리오사AI, 8200억원 투자 유치…기업가치 3.8조원, 글로벌 AI 반도체 시장 공략 가속</a>
+      <p class="summary">국내 인공지능(AI) 반도체 기업 퓨리오사AI(FuriosaAI. 대표 백준호)는 총 8200억원 규모의 시리즈 D 투자유치를 완료해 투자 전 기업가치 3조원, 투자 후 기업가치 약 3조8000억원을 인정받았으며, 확보한 자금을 바탕으로 자체 개발 AI 반도체의 글로벌 상용화 확대와 차세대 AI 가속기 개발에 속도를 낼 계획이라고 29일 밝혔다.당초 퓨리오사AI는 올해 1월 4500억~7500억원을 목표로 투자유치를 시작했으나, 최종 조달 규모는 목표 상단을 약 700억원 웃돌았다. 국내 정책금융과 기존 투자자들의 후속 투자에 글로</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

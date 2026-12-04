@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-02 (수)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-03.html">다음 날</a> · <a href="2026-12-01.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-02 (수) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>아마존이 첫 자체 오픈웨이트 모델 &#39;에르고&#39;를 공개하며 중국 중심의 오픈웨이트 시장에 도전장을 냈다.</li><li>앤트로픽 연구를 둘러싸고 AI가 RSA-2048 암호를 해독했다는 소문이 퍼져 암호 보안 우려가 커졌다.</li><li>오픈AI와 AWS가 re:Invent에서 보안 특화 모델 공급과 기업 AI 도입 공동 지원으로 협력을 넓혔다.</li><li>AWS가 AI 에이전트가 일하는 환경에 맞춰 데이터 분석, 추론 비용 관리, 보안·거버넌스 등 클라우드 서비스를 개편했다.</li><li>스페이스X와 엔비디아가 머스크의 미래 &#39;스타마인드&#39; 위성군에 쓸 칩 구성을 공개했고, 매년 190억 달러어치 칩을 우주로 쏠 계획이다.</li><li>젠슨 황 엔비디아 CEO가 AI 반도체 수출통제 위반 및 중국 스파이 의혹과 관련해 미 의회 비공개 청문회에 출석했다.</li><li>파산한 Character.AI가 사용자 데이터를 1,000만 달러에 익명 입찰자에게 팔려 하자 주 법무장관 42곳이 막으려 나섰다.</li><li>구글이 검색 기록을 끄지 않고도 AI 학습에서 빠질 수 있는 설정을 도입해 올해 초 정책을 되돌렸다.</li><li>뉴럴링크가 미국 FDA로부터 이식형 뇌-컴퓨터 인터페이스 첫 pivotal 임상시험 승인을 받았다.</li><li>크래프톤이 GPU 확보와 AI 데이터센터 자회사 설립에 총 5270억원을 투자하기로 했다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>아마존 오픈웨이트 모델 &#39;에르고&#39; 공개</b><span class="refs"><a href="#a2">2</a><a href="#a3">3</a><a href="#a12">12</a></span><p>TechCrunch, WIRED, ZDNet Korea 등 여러 매체가 다뤘고, 미국산 오픈웨이트 모델이 중국 주도 시장에 도전한다는 점이 관심을 끈다.</p></li><li><b>AI의 RSA-2048 해독 소문</b><span class="refs"><a href="#a5">5</a><a href="#a14">14</a></span><p>머스크까지 언급하며 인터넷 암호 체계가 무너질 수 있다는 공포가 퍼져 The Verge와 AI타임스가 모두 다뤘다.</p></li><li><b>젠슨 황 미 의회 비공개 청문회</b><span class="refs"><a href="#a17">17</a></span><p>세계 최대 AI 반도체 기업 CEO가 수출통제 위반과 중국 스파이 의혹으로 의회에 출석해 대중의 관심이 높다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>AWS re:Invent: 오픈웨이트 모델과 에이전트 클라우드</b><span class="refs"><a href="#a2">2</a><a href="#a3">3</a><a href="#a10">10</a><a href="#a11">11</a><a href="#a12">12</a><a href="#a16">16</a></span><p>아마존은 1조 1000억 개 파라미터의 첫 자체 오픈웨이트 모델 에르고를 내놓았고, 미국산 모델로 기업의 프롬프트와 데이터 유출을 막겠다고 내세웠다. 오픈AI와도 보안 모델 공급과 기업 도입 지원을 확대했고, 클라우드 전반을 AI 에이전트 중심으로 개편했다.</p></li><li><b>AI 시대의 프라이버시와 데이터 통제</b><span class="refs"><a href="#a4">4</a><a href="#a6">6</a></span><p>구글은 검색 기록을 유지한 채 AI 학습을 거부하는 설정을 되살렸다. 파산한 Character.AI의 사용자 데이터 매각에는 주 법무장관들이 제동을 걸고 있다. 사용자 데이터가 AI 학습과 거래 대상이 되면서 통제권 논쟁이 커지고 있다.</p></li><li><b>AI가 흔드는 암호 보안 불안</b><span class="refs"><a href="#a5">5</a><a href="#a14">14</a></span><p>앤트로픽의 연구를 계기로 AI가 RSA-2048을 해독했다는 소문이 퍼졌다. 암호학자 21명이 중대한 암호학적 발견을 검토하는 독립 조직을 결성했다는 소식도 알려졌다.</p></li><li><b>AI 반도체·인프라 경쟁과 지정학</b><span class="refs"><a href="#a1">1</a><a href="#a15">15</a><a href="#a17">17</a><a href="#a18">18</a></span><p>스페이스X·엔비디아의 우주 칩 계획과 크래프톤의 GPU·데이터센터 투자는 연산 자원 확보 경쟁을 보여 준다. 한편 엔비디아 CEO는 수출통제 위반 의혹으로 의회 조사를 받았다.</p></li><li><b>AI의 산업·과학·의료 응용 확대</b><span class="refs"><a href="#a7">7</a><a href="#a8">8</a><a href="#a9">9</a><a href="#a13">13</a><a href="#a19">19</a><a href="#a20">20</a></span><p>뉴럴링크의 임상 승인, 딥마인드의 세포 반응 예측과 논문 검증 도구, 산업용 음성 AI와 화장품 수출 플랫폼 등 AI가 다양한 현장으로 퍼지고 있다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>기업 AI의 데이터 주권</b><p>아마존이 데이터 유출 방지와 미국산을 앞세워 오픈웨이트 모델을 내놓은 점에서, 기업 AI 선택에서 데이터 보호와 모델 출처가 중요한 기준이 되고 있음을 읽을 수 있다.</p></li><li><b>규제와 신뢰의 압력</b><p>구글의 설정 변경, Character.AI 데이터 매각 제동, 엔비디아 청문회는 AI 기업이 개인정보와 수출통제 등에서 감시와 규제 압력을 더 크게 받고 있음을 보여 준다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/02 06:31</span>
+        
+        <span class="score">14.8</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/" target="_blank" rel="noopener">SpaceX is planning to launch $19 billion of chips into space every year</a>
+      <p class="summary">SpaceX and Nvidia revealed the chip configuration for Elon Musk&#39;s future Starmind constellation.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/02 02:45</span>
+        
+        <span class="score">14.2</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noopener">Amazon releases its first open-weight model, Ergo, to protect enterprise ‘exhaust’</a>
+      <p class="summary">AWS&#39;s first internally developed open weight AI model is intended to be a U.S. (not Chinese) model that will protect enterprises from sharing their prompts and data with proprietary model makers.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">WIRED</span>
+        <span>12/02 02:35</span>
+        
+        <span class="score">14.2</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/" target="_blank" rel="noopener">Amazon Says Its Open-Weight Ergo AI Model Is the ‘Most Capable’ to Date</a>
+      <p class="summary">Ergo gives the US a homegrown open-weight model to compete with both China and proprietary AI labs.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">The Verge</span>
+        <span>12/02 07:15</span>
+        
+        <span class="score">13.5</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history" target="_blank" rel="noopener">Google will allow you to opt out of AI training without losing your search history</a>
+      <p class="summary">Google is rolling out a new setting that lets you block its AI models from training on your activity without turning off your search history, as reported earlier by TechCrunch. It&#39;s a reversal of a policy change from earlier this year, which required you to switch off the &#34;Search Services History&#34; o…</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">The Verge</span>
+        <span>12/02 06:07</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped" target="_blank" rel="noopener">Anthropic seemed poised to end privacy — then its research dropped</a>
+      <p class="summary">For days, the AI world&#39;s rumor mill has been running rampant - not about alleged Chinese spies or massive IPOs, but the end of internet encryption as we know it. High-profile commentators feared an internal Anthropic AI model had cracked 2048-bit RSA, an encryption standard vital to internet platfor…</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/02 06:21</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/" target="_blank" rel="noopener">Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder</a>
+      <p class="summary">Forty-two state attorneys general are trying to block Character.AI&#39;s data sales deal, arguing that the buyer would not be obligated to honor the chatbot&#39;s privacy policy.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">WIRED</span>
+        <span>12/02 05:42</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/elon-musk-neuralink-widens-lead-in-brain-implant-race/" target="_blank" rel="noopener">Elon Musk’s Neuralink Widens Its Lead in the Brain Implant Race</a>
+      <p class="summary">The company has received FDA approval to launch the first pivotal trial for an implantable brain-computer interface in the US, a key step toward commercialization.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>12/02 02:01</span>
+        
+        <span class="score">13.1</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/" target="_blank" rel="noopener">CellGemma: Predicting cell responses to help accelerate cancer research</a>
+      
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>12/02 01:58</span>
+        
+        <span class="score">13.1</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/" target="_blank" rel="noopener">Accurate scientific data curation and citation verification with Google Antigravity</a>
+      <p class="summary">New Scientific Literature customizations to turn papers into datasets and verified manuscripts.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/02 01:30</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://openai.com/index/openai-aws-reinvent-2026" target="_blank" rel="noopener">OpenAI and AWS expand partnership at re:Invent</a>
+      <p class="summary">OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/02 04:43</span>
+        
+        <span class="score">14.5</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261202044208" target="_blank" rel="noopener">샘 올트먼 &#34;모든 보안 AI 모델 AWS서 출시…기업 AI 도입 함께 지원&#34;</a>
+      <p class="summary">[지디넷코리아][라스베이거스(미국)=한정호 기자] 오픈AI와 아마존웹서비스(AWS)가 인공지능(AI) 보안 기술부터 기업용 AI 애플리케이션 구축까지 협력을 확대한다.오픈AI의 최신 보안 특화 AI 모델을 AWS 클라우드를 통해 공급하고 기업 AI 도입을 지원하기 위해 양사 엔지니어를 고객사에 공동 투입한다는 전략을 내세웠다.샘 올트먼 오픈AI 최고경영자(CEO)는 1일(현지시간) 미국 라스베이거스에서 열린 &#39;AWS 리인벤트 2026&#39; 기조연설에 참석해 맷 가먼 AWS CEO와 대담을 나누며 양사 신규 협력 방안을 공개했다.올트먼…</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/02 03:23</span>
+        
+        <span class="score">14.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261202031902" target="_blank" rel="noopener">中 주도 오픈웨이트 AI 시장에 도전장…아마존, 자체 모델 &#39;에르고&#39; 공개</a>
+      <p class="summary">[지디넷코리아][라스베이거스(미국)=한정호 기자] 아마존이 1조 1000억 개의 파라미터를 갖춘 자체 인공지능(AI) 모델 &#39;에르고(Ergo)&#39;를 앞세워 중국 기업들이 강세를 보이는 오픈웨이트 AI 시장에 도전장을 내밀었다.기업용 AI 에이전트와 소프트웨어 개발에 특화된 모델로 자체 AI 반도체와 결합해 추론 속도와 비용 경쟁력을 높인다는 전략이다.피터 디산티스 아마존 AI 모델·자체 반도체·양자 컴퓨팅 담당 수석 부사장은 1일(현지시간) 미국 라스베이거스에서 열린 &#39;AWS 리인벤트 2026&#39; 기조연설에서 &#34;에르고는 기업용 AI 에…</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/01 14:48</span>
+        
+        <span class="score">13.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217973" target="_blank" rel="noopener">아르토에이아이, 산업용 온디바이스 &#39;음성 AI&#39;로 시드 투자 유치</a>
+      <p class="summary">음성 AI 전문 아르토에이아이(대표 김정호)는 매쉬업벤처스로부터 시드 투자를 유치했다고 1일 밝혔다. 투자 금액은 비공개이다.아르토에이아이가 개발하는 음성 대화 에이전트는 소음이 크고 폐쇄망으로 운영되는 항공·방산 유지·보수·정비(MRO) 등 산업현장에 맞춰 설계됐다. 화자 분리와 전문 용어 학습을 적용한 자체 음성인식 모델로 90~110데시벨(dB) 환경에서도 90% 이상의 인식 정확도를 기록했으며, 모든 과정을 기기 내에서 처리한다. 90~110dB는 장시간 노출시 청력손상이 우려되는 수치이다.정비사가 음성으로 질문하면 태블릿</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/02 07:00</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217975" target="_blank" rel="noopener">[12월1일] AI가 불러온 암호 해독 공포…예상보다 빨리 찾아온 위협</a>
+      <p class="summary">지난달 16~17일(현지시간) 미국 MIT에서는 세계적인 암호학자들이 참석하는 워크숍이 열렸습니다. 행사 일정에는 앤트로픽의 연구 결과를 논의하는 시간도 포함돼 있었습니다. 그리고 약 2주 뒤인 29일 암호학자 21명이 중대한 암호학적 발견을 검토하고 공개 방식과 대응책을 자문하는 독립 조직을 결성했다는 사실이 알려졌습니다.이런 가운데 지난 주말 소셜미디어에서는 AI가 현대 암호 기술의 대표 격인 &#39;RSA-2048&#39;을 해독했다는 소문이 돌았습니다. 일론 머스크 CEO도 몇몇 사람에게 이런 이야기를 들었다고 밝혔습니다. 비트코인을 비</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/01 16:37</span>
+        <span>+ 블로터</span>
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=217998" target="_blank" rel="noopener">크래프톤, 자체 AI 인프라에 5000억 쏜다...데이터센터 자회사 설립</a>
+      <p class="summary">크래프톤(대표 김창한)이 그동안 빌려 쓰던 AI 연산자원을 직접 사들여 운영에 나선다. 자체 GPU 확보와 함께 향후 AI 데이터센터(AIDC) 구축 및 운영을 전담할 자회사 설립 등에 총 5270억원을 투입한다.크래프톤은 1일 이사회를 열고 AI 신사업 확장을 위한 계획을 확정하고 GPU 확보에 2770억원, AIDC 전담 자회사 설립에 2500억원을 투자하기로 했다고 밝혔다. 이번 투자 금액은 크래프톤의 2025년 말 연결 기준 자산총액(9조4336억원)의 5.59%에 해당한다. GPU 취득이 2.94%, 자회사 출자가 2.65</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/02 04:25</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261202035653" target="_blank" rel="noopener">AI 에이전트가 일하는 클라우드…AWS, 데이터 분석·운영 체계 강화</a>
+      <p class="summary">[지디넷코리아][라스베이거스(미국)=한정호 기자] 아마존웹서비스(AWS)가 인공지능(AI) 에이전트 시대에 맞춰 데이터 분석부터 추론 비용 관리, 보안 및 거버넌스에 이르기까지 클라우드 서비스 전반을 개편한다.사람이 직접 데이터를 분석하고 소프트웨어를 운영하던 환경에서 AI 에이전트가 자율적으로 업무를 수행하는 환경으로 변화하면서 관련 기술 기반 강화에 나섰다.맷 가먼 AWS 최고경영자(CEO)는 1일(현지시간) 미국 라스베이거스에서 열린 &#39;AWS 리인벤트 2026&#39; 기조연설에서 오픈소스 데이터 분석 엔진 &#39;덕DB&#39;를 활용한 데이터…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">블로터</span>
+        <span>12/02 01:56</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=680187" target="_blank" rel="noopener">젠슨 황 &#34;中 간첩이라 생각 안 해&#34;…美 의회서 비공개 증언</a>
+      <p class="summary">젠슨 황 엔비디아 최고경영자(CEO)가 불륜 스캔들과 인공지능(AI) 반도체 수출통제 위반 의혹에 대해 미국 의회 조사를 받게 된 가운데 중국 스파이 의혹을 받는 여성에게 민감한 정보를 제공하지 않았다고 주장했다.1일(현지시간) 황 CEO는 비공개 청문회에 참석하기 위해 미 의회를 찾았다. 그는 평소 즐겨 입던 가죽 재킷 대신 정장과 넥타이, 검은색 코트를 착용했다. 이번 회의는 하원 외교위원회와 중국특별위원회 소속 의원들과 비공개로 진행된다. 황은 이에 앞서 제출한 발언문에서 불륜 상대였던 앨리스 황과 교류하며 “그가 중국 정보기</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/01 16:42</span>
+        
+        <span class="score">11.0</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261201000418" target="_blank" rel="noopener">코스피, 외국인 매수로 4거래일 연속 상승…5200선 마감</a>
+      <p class="summary">코스피가 외국인 투자자들의 매수세에 힘입어 4거래일 연속 상승했다. 1일 한국거래소에 따르면 코스피는 1.21%(63.41P) 상승한 5284.58에 장을 마쳤다. 코스닥은 0.66%(4.83P) 하락해 731.72에 거래를 마쳤다. 서울 외환시장에서 원/달러 환율은 장 마감 시간 기준 1324.90원을 기록했다. AI 기업에 대한 자금 조달 우려가 줄어들며 외국인 수급도 일부 회복되고 있다. 이날 유가증권시장에서 외국인은 9332억원을 순매수</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>12/01 19:36</span>
+        
+        <span class="score">11.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=42979" target="_blank" rel="noopener">K-뷰티 수출, AI가 돕는다…복지부, 화장품 수출 통합정보 플랫폼 ‘코스뷰에이아이’ 가동</a>
+      <p class="summary">국내 화장품 기업들이 해외시장 진출에 필요한 국가별 규제와 수출 절차, 시장 동향을 인공지능(AI)으로 분석하고 관련 업무까지 지원받을 수 있게 됐다.보건복지부(장관 정은경)는 중소 화장품 기업의 해외시장 진출을 지원하기 위한 AI 기반 수출 통합정보 플랫폼 ‘코스뷰에이아이(Cosview AI)’를 1일부터 운영한다.올해 1~9월 국내 화장품 수출액은 전년 동기 대비 31.1% 증가한 111억달러로, 지난해 연간 수출액인 114억달러에 근접했다. 수출시장 확대에도 중소기업들이 겪는 국가별 규제 대응과 정보 확보의 어려움을 해소하기</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/01 16:00</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261201000237" target="_blank" rel="noopener">[단독] 김혜정 위대한상상 대표 “이달 내 통합 결제 도입…AI 에이전트도 대비”</a>
+      <p class="summary">배달 플랫폼 요기요가 이달 내 여러 가게를 한 번에 결제하는 &#39;통합 결제&#39; 기능을 도입한다. 월 2900원에 배달·놀이공원·숙박·청소 서비스 할인을 이용할 수 있는 신규 멤버십인 &#39;요기패스 플러스(Plus)&#39;를 출시하면서 멤버십 확장에도 승부를 걸었다. 웹·애플리케이션(앱)을 아우르는 환경을 구축해 인공지능(AI) 에이전트 시대에도 대비한다. 요기요를 운영하는 위대한상상의 김혜정 공동대표는 30일 서울 위대한상상 본사에서 진행한 전자신문과 인터</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

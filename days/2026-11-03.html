@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-11-03 (화)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-11-04.html">다음 날</a> · <a href="2026-11-02.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-11-03 (화) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/03 03:21</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank" rel="noopener">Astra can read and write weights to improve Qwen</a>
+      <p class="summary">Hacker News 1416점 · 댓글 455개 · https://news.ycombinator.com/item?id=50341174</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/02 18:00</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/lifeval" target="_blank" rel="noopener">LifeVal</a>
+      <p class="summary">Introducing LifeVal, a benchmark measuring how well AI helps people complete everyday tasks, from finding childcare to managing finances and government paperwork.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>11/03 02:00</span>
+        
+        <span class="score">13.1</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/11/02/1147660/raising-the-quality-of-insights-in-agentic-analytics/" target="_blank" rel="noopener">Raising the quality of insights in agentic analytics</a>
+      <p class="summary">In just a few years, generative AI has changed the face of enterprise analytics, notably by making analytics accessible to users across the organization. Agentic AI promises to do even more, by automating entire workflows and taking actions based on agent insights. But there is a problem: The qualit…</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">OpenAI</span>
+        <span>11/03 00:00</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://openai.com/index/grid-protectors-program" target="_blank" rel="noopener">Introducing the Grid Protectors Program</a>
+      <p class="summary">OpenAI’s Grid Protectors Program will work with utilities to help future compute campuses support grid reliability and protect consumer electricity costs.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/03 01:30</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/02/42ai-comes-out-of-stealth-with-62-5m-and-a-world-model-that-can-predict-human-behavior/" target="_blank" rel="noopener">42AI comes out of stealth with $62.5M and a world model that can ‘predict human behavior’</a>
+      <p class="summary">Here&#39;s a question straight out of sci-fi: What if AI could predict what you were going to do before you decided to, even in a completely new situation?</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>11/02 22:10</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/11/02/1147702/stop-counting-tokens-start-counting-what-ships/" target="_blank" rel="noopener">Stop counting tokens, start counting what ships</a>
+      <p class="summary">When a developer gives an AI agent a coding task, the agent does more than answer once. It plans, generates code, runs tests, and repeats the process to correct errors. A single task can use 10 to 50 times more tokens than a basic chat prompt. The more useful the agent becomes, the more calls…</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/03 00:00</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/02/omen-ai-adds-liquid-know-how-in-16-million-aquatic-labs-acquisition/" target="_blank" rel="noopener">Omen AI adds liquid know-how in $16 million Aquatic Labs acquisition</a>
+      <p class="summary">Two startups tackling the data center water problem are joining forces in a $16 million deal.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">TechCrunch</span>
+        <span>11/03 07:14</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/11/02/anthropic-warns-that-its-very-close-to-rsi-capability-aka-self-building-ai/" target="_blank" rel="noopener">Anthropic warns that it’s very close to RSI capability, aka self-building AI</a>
+      <p class="summary">RSI is the point at which AI grows so good at training itself that it spawns a dramatic acceleration of AI capabilities. To the AI doomers, RSI represents the cataclysm from which there is no return.</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>11/02 18:35</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/11/02/1147846/the-agentic-web-is-here/" target="_blank" rel="noopener">The agentic web is here</a>
+      <p class="summary">In 2001, a decade after he invented the World Wide Web, Tim Berners-Lee articulated a new vision. Together with two colleagues, he published an article in the magazine Scientific American in which he outlined what he called the “Semantic Web”: an internet designed to be navigated by autonomous softw…</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">Hacker News</span>
+        <span>11/03 01:40</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://www.businessinsider.com/anthropic-claude-internal-ai-use-exceeds-employee-pay-tokens-2026-11" target="_blank" rel="noopener">Anthropic&#39;s internal AI use, at retail prices, now exceeds its employee pay</a>
+      <p class="summary">Hacker News 259점 · 댓글 220개 · https://news.ycombinator.com/item?id=50339494</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/02 17:57</span>
+        
+        <span class="score">14.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216907" target="_blank" rel="noopener">앤트로픽, 코딩 다음은 신약 개발…IPO 앞두고 생명과학 투자 확대</a>
+      <p class="summary">앤트로픽이 기업공개(IPO)를 앞두고 생명과학과 신약 개발을 차세대 핵심 성장 동력으로 내세웠다. 소프트웨어 코딩과 기업용 AI 시장에서 거둔 성과를 바탕으로 제약·바이오 산업까지 사업을 확대하고, 자체 연구소와 바이오 기업 인수를 통해 직접 생명과학 연구에도 뛰어들고 있다.비즈니스 인사이더는 지난달 31일(현지시간) 앤트로픽이 미국 증권거래위원회(SEC)에 제출한 S-1 상장 신청서에서 생명과학 사업을 주요 성장 전략으로 제시했다고 보도했다.앤트로픽은 AI가 과학적 발견을 가속하고 주요 질병의 치료법 개발을 앞당길 수 있다고 강조</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/02 21:17</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261102211755" target="_blank" rel="noopener">메타, 일기 써 주는 AI 펫 앱 &#39;와들 월드&#39; 필리핀 출시</a>
+      <p class="summary">[지디넷코리아]메타가 AI 가상 반려동물 앱 &#39;와들 월드(Waddle World)&#39;를 필리핀에서 출시했다고 테크크런치가 현지 시각 10월 28일 보도했다. 앱은 iOS와 안드로이드용으로 제공되며, 소셜미디어 컨설턴트 맷 나바라(Matt Navarra)가 처음 발견해 소셜미디어에 공개했으며, 메타는 다른 지역 출시 계획을 밝히지 않았다.사용자는 가상 반려동물을 골라 먹이를 주고 함께 놀며 키운다. 일기 기능에 그날 있었던 일을 음성이나 글로 입력하면 반려동물이 자기 말투로 일기를 작성하고 낙서 이미지도 함께 생성한다. 짧은 미니게임과…</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/02 16:35</span>
+        <span>+ 전자신문</span>
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216906" target="_blank" rel="noopener">삼성SDS, 구미 AI 데이터센터 착공…삼성 영남권 60조 투자 시동</a>
+      <p class="summary">삼성SDS(대표 이준희)가 경북 구미시에 AI 전용 데이터센터 건립에 나섰다. 삼성이 지난 7월 영남을 &#39;글로벌 피지컬 AI 혁신 클러스터&#39;로 조성하기 위한 약 60조원 규모 투자계획을 밝힌 뒤 첫 가시적 성과다.삼성SDS는 구미시 공단동 약 1만4000평 부지에 구미 AI 데이터센터를 착공했다고 2일 밝혔다. 초기 전력 용량은 60MW이며, AI 수요에 맞춰 최대 120MW까지 단계적으로 확장할 수 있다.지난 8월 말 착공 승인 이후 공사가 진행 중이며 2028년 말 준공 예정이다. 삼성SDS는 지난 1월 4273억원 규모의 투자</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">AI타임스</span>
+        <span>11/02 17:41</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=216915" target="_blank" rel="noopener">MS, AI 코딩 비용 최대 31% 줄이는 도구 공개…작업 성공률은 유지</a>
+      <p class="summary">마이크로소프트(MS)와 UC버클리 연구진이 AI 코딩 에이전트의 작업 성공률을 유지하면서 모델 이용 비용을 최대 30.9% 줄이는 오픈소스 도구를 공개했다. 이전 작업에서 얻은 정보를 재활용하고 불필요한 도구 호출과 반복적인 실패를 줄이는 방식으로, AI 모델 자체를 수정하지 않고도 운영 비용을 낮출 수 있다는 것이 특징이다.연구진은 최근 논문 사전 공개 사이트 아카이브(arXiv)를 통해 코딩 에이전트의 비용을 최적화하는 플러그인 ‘토큰이코노마이저(TokenEconomizer)’를 온라인 아카이브를 통해 공개했다.클로드 코드, 코</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/02 16:52</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261102000409" target="_blank" rel="noopener">빅테크 현금흐름 의구심…등돌린 개미들, 2주 만에 삼전닉스 3조 팔아치워</a>
+      <p class="summary">개인투자자들이 삼성전자와 SK하이닉스 주식을 2주 만에 3조원 넘게 순매도했다. 지난달 증시 급락 당시 외국인의 매도 물량을 받아내며 반도체 대형주를 사들였던 개인들이 최근 빅테크의 실적 발표 이후 매도세로 돌아섰다. 인공지능(AI) 산업의 성장 기대가 대규모 설비투자를 감당할 수 있는 현금흐름으로 이어질지에 대한 의구심이 커진 영향으로 풀이된다. 2일 한국거래소 정보데이터시스템에 따르면 개인투자자는 지난달 19~30일 유가증권시장에서 SK하이</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/02 15:36</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261102000387" target="_blank" rel="noopener">김정관 산업부 장관 “3대 메가프로젝트로 저성장 끊어내고 AI 강국으로 도약”</a>
+      <p class="summary">김정관 산업통상부 장관이 3대 메가프로젝트로 저성장의 고리를 끊어내고 대한민국을 인공지능(AI) 강국으로 이끌겠다고 자신했다. 전문가들은 이를 위해 팹·데이터센터 구축에 쏠린 계획을 시스템반도체·제조 데이터·AI 활용 등 산업 생태계 전반으로 확대해야 한다고 제언했다. 국민경제자문회의는 2일 서울 중구 페럼타워에서 &#39;3대 메가프로젝트: 국가 성장 플랫폼이 되기 위한 과제&#39;를 주제로 공개포럼을 개최했다. 김 장관은 이날 기조발표에서 “1600조원</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>11/02 14:27</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261102000324" target="_blank" rel="noopener">[단독]임문영 의원, AMD 수석부사장 만난다…광주 AI 연구센터 유치 주목</a>
+      <p class="summary">키스 스트리어 AMD 글로벌 AI 시장 담당 수석부사장이 임문영 더불어민주당 의원과 인공지능(AI)·반도체 분야 협력 방안을 논의하기 위해 방한한다. 전남광주통합특별시 AI 연구센터 설립을 위한 협력이 구체화될지 주목된다. 2일 업계에 따르면, 스트리어 수석부사장은 3일 국회 임문영 의원실을 방문해 반도체·피지컬 AI·AI 데이터센터 등 3대 메가프로젝트와 연계한 AMD의 투자·협력 방안을 논의할 예정이다. 이번 방문은 임 의원이 지난달 7일</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">블로터</span>
+        <span>11/03 00:59</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=677492" target="_blank" rel="noopener">美 중간선거, AI 투자와 재정지출 주요 변수로 부상</a>
+      <p class="summary">오는 3일(이하 현지시간) 치러지는 미국 중간선거 결과가 인공지능(AI) 투자와 미국 정부 부채한도의 주요 변수로 작용할 수 있다는 월가 분석이 나온다. 민주당이 승리할 경우 AI 산업은 물론 기업들에 대한 규제가 전반적으로 강화될 수 있다. 반대로 공화당이 의회에서 주도권을 유지할 경우 재정적자가 추가 확대되고 국채시장이 압박받을 가능성이 있다. 2일 로이터통신에 따르면 지난해 초 도널드 트럼프 대통령이 백악관에 복귀하고 공화당이 의회 양원을 장악한 이후 스탠더드앤푸어스(S&amp;P)500지수는 약 27% 상승했다. AI 분야의 대규모</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/02 21:17</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261102211716" target="_blank" rel="noopener">전문가 AI 프로필 연결하는 슈퍼미, 268억 원 투자 유치</a>
+      <p class="summary">[지디넷코리아]전문가의 지식을 바탕으로 AI 프로필을 운영하는 스타트업 슈퍼미가 현지 시각 10월 29일 2,000만 달러(약 268억 원)의 투자를 유치했다. 투자는 벤처캐피털 포러너의 커스틴 그린이 주도했고 그레이록 파트너스가 참여했다.사용자가 질문하면 슈퍼미는 가장 적합한 전문가들의 AI 프로필을 골라 단체 대화방을 개설하고, 프로필들이 함께 답변한다. 예를 들어 투자 유치용 발표 자료를 보여 주며 가장 약한 부분과 대비해야 할 질문을 물으면 메르세데스 벤트와 세라 타벨, 조시 엘먼 등 벤처 투자자의 AI 프로필이 답변한다.특…</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>11/02 18:55</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261102185350" target="_blank" rel="noopener">디어비, AI 캐릭터 교감 플랫폼 &#39;디어비&#39; 출시…창작 생태계 구축</a>
+      <p class="summary">[지디넷코리아]인공지능(AI) 캐릭터 교감과 이용자 창작 콘텐츠(UGC) 생태계를 결합한 신규 플랫폼이 나온다.디어비(대표 배준석)는 차세대 AI 컴패니언 및 AI 사용자 생성 콘텐츠(UGC) 플랫폼 &#39;디어비&#39;를 구글 플레이와 공식 웹페이지를 통해 정식 출시했다고 2일 밝혔다.&#39;디어비&#39;는 AI 캐릭터와의 대화를 통해 유대감을 형성하고, 이용자가 직접 캐릭터와 스토리를 제작해 공유할 수 있는 플랫폼이다.이 플랫폼은 ▲가상 무대에서 서사를 즐기는 &#39;테마&#39; 콘텐츠 ▲캐릭터 피규어 제작 ▲옷 입히기 ▲전용 오리지널 사운드트랙(OST) 생성…</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>
