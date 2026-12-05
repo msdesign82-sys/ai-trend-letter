@@ -1,0 +1,6 @@
+// Cloudflare Workers 정적 사이트 설정. 저장소 파일을 그대로 올립니다.
+{
+  "name": "ai-trend-letter",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "." }
+}
