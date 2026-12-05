@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-06 (일)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-05.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-06 (일) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>OpenAI와 Anthropic이 인터넷 암호 체계의 일부 약점을 공동 발표하고, 영향을 받지 않는 NIST 양자내성암호 표준의 빠른 도입을 지지했다.</li><li>젠슨 황 엔비디아 CEO가 의회 청문회에서 &#39;기억나지 않는다&#39; 138번, &#39;모른다&#39; 122번을 답했고, 조사가 회계·이사회·미 정부 개입 문제까지 확대되고 있다.</li><li>중국으로의 AI 반도체 우회 수출 의혹이 엔비디아 주가를 고점 대비 30% 넘게 떨어뜨렸고, 국내 개인투자자는 1조원 넘게 저가 매수했다.</li><li>SK하이닉스(솔리다임)가 미국의 대중국 장비 반입 승인 지연 탓에 450억달러 규모 뉴욕주 낸드 공장 건설 계획을 철회했다.</li><li>TSMC 주가가 올해 약 50% 올랐는데도 외국인 보유 비중은 20년 만의 최저인 68%로 떨어졌다.</li><li>WIRED는 모호한 발언과 추측이 퍼지며 &#39;암호가 뚫렸다&#39;는 AI 관련 공포가 번졌지만 실제로 암호가 깨진 것은 아니라고 짚었다.</li><li>AI 에이전트 &#39;피클&#39;이 한 달여 만에 40만 명을 모으자 통신사·쇼핑몰이 접근을 제한하고 정부는 AI 기본법 개정을 검토하기 시작했다.</li><li>삼성전자가 미국 데이터센터 냉각업체 모덱서스 인수 막바지 협상에 들어가, 이르면 다음 주 발표할 수 있다.</li><li>Mistral이 대형 코드베이스용 코딩 에이전트 &#39;Vibe&#39;를 내놓았고, 국내에서는 여러 코딩 에이전트의 사용량을 관리하는 무료 도구 &#39;에이전트캣&#39;이 나왔다.</li><li>YouTube가 &#39;완전 AI&#39; 음악 트랙을 구독 수익 분배에서 제외하기로 했지만, AI 음악을 삭제하거나 완전히 수익 창출을 막지는 않았다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>OpenAI·Anthropic 암호 취약점 공동 성명</b><span class="refs"><a href="#a1">1</a><a href="#a2">2</a><a href="#a3">3</a><a href="#a9">9</a></span><p>두 선두 AI 기업의 공동 발표로 Hacker News 708점에 The Verge, TechCrunch, WIRED까지 주요 매체가 잇달아 다뤘다.</p></li><li><b>젠슨 황 의회 청문회 &#39;모르쇠&#39; 논란</b><span class="refs"><a href="#a7">7</a><a href="#a14">14</a><a href="#a16">16</a><a href="#a12">12</a><a href="#a20">20</a></span><p>엔비디아 CEO의 증언 횟수가 화제가 되며 국내외 TechCrunch와 국내 매체 여러 곳이 보도했고 주가와 개인투자자 관심으로도 이어졌다.</p></li><li><b>My OpenAI Dot의 예상 밖 발견</b><span class="refs"><a href="#a10">10</a></span><p>Hacker News에서 789점과 댓글 406개로 오늘 목록 가운데 커뮤니티 반응이 가장 컸다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>AI 기업의 암호 취약점 공동 발표와 확산된 불안</b><span class="refs"><a href="#a1">1</a><a href="#a2">2</a><a href="#a3">3</a><a href="#a9">9</a></span><p>OpenAI와 Anthropic은 각자 찾은 암호 체계의 약점을 공동 성명으로 밝히고 당국에 먼저 알렸다고 했다. 두 회사는 즉각적인 위협은 아니며 NIST 양자내성 표준은 영향받지 않는다고 설명했다. 그런데 모호한 발언이 이어지면서 암호가 깨졌다는 소문이 번졌고, WIRED는 이를 바로잡았다.</p></li><li><b>젠슨 황 청문회와 엔비디아 규제 리스크</b><span class="refs"><a href="#a7">7</a><a href="#a12">12</a><a href="#a14">14</a><a href="#a16">16</a><a href="#a20">20</a></span><p>황 CEO는 의회 청문회에서 &#39;기억나지 않는다&#39;와 &#39;모른다&#39;를 반복했고, 중국 밀수 의혹 조사는 회계와 이사회, 미 정부 개입 문제로 번지고 있다. 황 CEO는 상원 증언에서 미국이 AI 경쟁에서 이겨야 한다며 3대 원칙을 제시했다. 의회가 수출통제 강화를 예고해 불확실성이 커지면서 주가는 크게 하락했고, 개인투자자는 저가 매수에 나섰다.</p></li><li><b>미국 수출 규제가 반도체 투자·수급에 미치는 영향</b><span class="refs"><a href="#a11">11</a><a href="#a13">13</a><a href="#a17">17</a></span><p>미국의 대중국 반도체 규제가 SK하이닉스의 미국 내 공장 투자 철회로 이어졌다. TSMC는 수출 규제와 AI 투자 열기 둔화 우려 속에 외국인 비중이 줄었다. 삼성전자는 데이터센터 냉각 사업 인수로 AI 인프라 쪽 확장을 꾀하고 있다.</p></li><li><b>AI 에이전트 확산과 제도·도구의 대응</b><span class="refs"><a href="#a4">4</a><a href="#a18">18</a><a href="#a19">19</a></span><p>AI 에이전트가 실제 서비스에 쓰이기 시작하자 통신사와 쇼핑몰이 접근을 막고 정부는 법 개정을 검토한다. 개발 현장에서는 코딩 에이전트가 늘면서 Mistral Vibe 같은 제품과 사용량 관리 도구가 등장했다.</p></li><li><b>AI가 일상과 콘텐츠·보안에 던지는 문제</b><span class="refs"><a href="#a5">5</a><a href="#a6">6</a><a href="#a10">10</a><a href="#a15">15</a></span><p>YouTube는 완전 AI 음악의 수익 분배를 제한하기 시작했다. 유튜브를 통한 인포스틸러 악성코드 유포로 신용카드와 AI 서비스 로그인 정보까지 털리는 피해도 확인됐다. AI 기기와 사업에 대한 사용자들의 신뢰 논쟁도 커뮤니티에서 이어지고 있다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>기술 경쟁과 규제</b><p>AI 반도체를 둘러싼 미중 규제가 기업의 투자 결정, 주가, 외국인 자금 흐름을 함께 흔들고 있다. 투자와 공급망 전략에서 정책 변수의 비중이 커졌다.</p></li><li><b>신뢰와 제도 정비</b><p>암호 불안 소동과 AI 에이전트 논란은 기술이 빨라질수록 정확한 정보 공개와 제도 정비가 뒤따라야 함을 보여 준다. 에이전트에 대한 접근 통제와 인증 기준이 새 쟁점으로 떠올랐다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/05 18:00</span>
+        <span>+ Hacker News</span>
+        <span class="score">17.7</span>
+      </div>
+      <a class="title" href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noopener">Joint statement from OpenAI and Anthropic on recent advances in cryptography</a>
+      <p class="summary">OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">The Verge</span>
+        <span>12/06 04:49</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography" target="_blank" rel="noopener">OpenAI and Anthropic found ‘weaknesses’ in internet cryptography</a>
+      <p class="summary">OpenAI and Anthropic released a joint statement saying they had separately identified weaknesses in the cryptography that underlies internet security. These flaws are baked into the mathematics of our current cryptographic systems. The companies say they immediately disclosed these weaknesses to the…</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/06 05:22</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/" target="_blank" rel="noopener">OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’</a>
+      <p class="summary">OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/06 00:38</span>
+        
+        <span class="score">11.5</span>
+      </div>
+      <a class="title" href="https://mistral.ai/products/vibe/" target="_blank" rel="noopener">Mistral Vibe: The coding agent for chonky codebases</a>
+      <p class="summary">Hacker News 264점 · 댓글 98개 · https://news.ycombinator.com/item?id=50774578</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/06 03:51</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/" target="_blank" rel="noopener">YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts</a>
+      <p class="summary">YouTube stopped short of removing or fully demonetizing AI-generated music.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/06 05:43</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals" target="_blank" rel="noopener">Anthropic is not living up to its ideals</a>
+      <p class="summary">Hacker News 164점 · 댓글 98개 · https://news.ycombinator.com/item?id=50777628</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/06 01:45</span>
+        
+        <span class="score">11.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/" target="_blank" rel="noopener">Jensen Huang does not recall</a>
+      <p class="summary">Nvidia CEO Jensen Huang said, “I do not recall” 138 times and “I don’t know” 122 times during his closed door congressional testimony.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">The Verge</span>
+        <span>12/06 00:00</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation" target="_blank" rel="noopener">How to train your robot, with Odyssey CEO Oliver Cameron</a>
+      <p class="summary">We have a fun episode of Decoder today — a live taping we did at the AWS re:Invent conference with Oliver Cameron. He’s the CEO of Odyssey, an AI company building what are known as world models that can control robots and other mechanical devices in the real world. Oliver spent years working on self…</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">WIRED</span>
+        <span>12/05 22:00</span>
+        
+        <span class="score">10.4</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/" target="_blank" rel="noopener">Vagueposting Is Fueling AI-Related Encryption Panic</a>
+      <p class="summary">Thanks to a week of confusing statements, misleading speculation, and unhelpful silence from major voices in tech, you’d be forgiven for freaking out about rumors that encryption is broken (it’s not).</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/05 09:32</span>
+        
+        <span class="score">10.3</span>
+      </div>
+      <a class="title" href="https://echo.ls/dots-cwc/" target="_blank" rel="noopener">My OpenAI Dot made a discovery without me asking</a>
+      <p class="summary">Hacker News 789점 · 댓글 406개 · https://news.ycombinator.com/item?id=50768834</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/05 19:48</span>
+        
+        <span class="score">14.6</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261205000119" target="_blank" rel="noopener">주가 50% 폭등했는데도 저평가…외국인들, 삼전닉스 이어 TSMC까지 떠나는 이유</a>
+      <p class="summary">세계 최대 파운드리(반도체 위탁생산) 업체인 대만 TSMC의 주가가 올해 약 50% 상승했지만 외국인 투자자들의 보유 비중은 20년 만에 최저 수준으로 떨어졌다. 인공지능(AI) 반도체 수요 확대에 힘입어 실적 전망은 개선되고 있지만, 미국의 대중국 수출 규제와 글로벌 AI 투자 열기 둔화가 외국인 자금의 추가 유입을 제약하고 있다는 분석이다. 4일(현지시간) 블룸버그통신에 따르면 TSMC의 외국인 보유 지분율은 68%로 집계됐다. 2005년</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/05 18:23</span>
+        
+        <span class="score">14.3</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261205000110" target="_blank" rel="noopener">고점 대비 &#39;30% 뚝&#39; 엔비디아 1조 넘게 사들인 서학개미…청문회 후 변동성은 예측 불가</a>
+      <p class="summary">국내 개인투자자들이 최근 주가가 급락한 엔비디아 주식을 1조원 넘게 사들였다. 젠슨 황 최고경영자(CEO)를 둘러싼 정치적 논란과 인공지능(AI) 반도체의 중국 우회 수출 의혹으로 주가가 고점 대비 30% 넘게 하락하자 이를 저가 매수 기회로 판단한 것으로 풀이된다. 다만 미국 의회의 추가 조사 가능성이 남아 있어 단기적인 주가 변동성은 이어질 전망이다. 증권가에서는 규제 리스크와 별개로 엔비디아의 수익성과 성장성이 견조하고 주가 밸류에이션도</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/05 09:32</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218126" target="_blank" rel="noopener">SK하이닉스, 59조 규모 미국 낸드 공장 건설 계획 철회</a>
+      <p class="summary">SK하이닉스가 미국 뉴욕주에 추진하던 450억달러(약 59조원) 규모의 낸드플래시 메모리 공장 건설 계획을 철회했다. 중국 공장의 생산능력 확대에 필요한 미국산 반도체 제조 장비 반입 승인이 지연된 것이 주요 원인으로, 미국의 중국 반도체 수출 규제가 자국 내 생산시설 투자에도 악영향을 미친 셈이다.로이터는 4일(현지시간) 소식통 2명을 인용, SK하이닉스의 미국 자회사 솔리다임이 뉴욕주 마시에 낸드플래시 생산시설을 건설하려던 계획을 접었다고 보도했다.솔리다임은 당초 약 450억달러를 투자해 낸드 공장 2곳을 건설할 계획이었다. 장</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/05 18:06</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261205000109" target="_blank" rel="noopener">젠슨 황도 청문회선 &#39;모르쇠&#39;…“기억 안 난다” 138번, “모른다” 122번</a>
+      <p class="summary">젠슨 황 엔비디아 최고경영자(CEO)가 미국 의회 비공개 청문회에서 &#39;기억나지 않는다&#39;와 &#39;모른다&#39;는 취지의 답변을 260차례 반복한 것으로 나타났다. AI 반도체의 중국 유출 가능성을 둘러싼 의혹이 집중적으로 제기된 가운데 미 의회가 엔비디아에 대한 수출통제 강화를 예고하면서 회사의 대중국 사업을 둘러싼 불확실성이 커지고 있다. 4일(현지시간) 미국 하원 외교위원회와 미중전략경쟁특별위원회(중국특위)가 공개한 253쪽 분량의 청문회 속기록에 따</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/05 22:32</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261205164939" target="_blank" rel="noopener">로블록스 멀티 로그인 해준다더니…신용카드 정보·암호화폐 지갑 털린다</a>
+      <p class="summary">[지디넷코리아]유튜브에서 로블록스(Roblox) 계정 여럿으로 게임을 동시 실행할 수 있게 해준다는 프로그램 소개 영상을 시청하고 해당 프로그램을 설치했던 이용자들이 신용카드, 암호화폐 지갑, 인공지능(AI) 서비스 로그인 정보 등을 털렸다. 알고 보니 유튜브에서 안내한 프로그램에는 사용자 데이터 등을 몰래 빼내는 정보 탈취형 악성코드 &#39;인포스틸러(Infostealer)&#39;가 숨어 있었다.보안업체 체크포인트 연구진은 최근 이 같은 조사 결과를 공개했다. 조사에 따르면 이들 영상은 334개 채널에 올라왔고 11월23일 기준 조회수는 3…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/05 09:48</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218133" target="_blank" rel="noopener">젠슨 황, 청문회로 사태 키웠다…회계·이사회·미 정부까지 조사 확대</a>
+      <p class="summary">젠슨 황 엔비디아 CEO의 미국 의회 청문회가 오히려 사태를 키우는 결과를 낳았다. 중국으로의 AI 반도체 밀수와 개인의 국가안보 관련 의혹에서 시작된 조사가 엔비디아의 회계 처리와 이사회 책임, 트럼프 행정부의 개입 문제까지 번지며 장기화할 조짐이다.테크크런치와 파이낸셜타임스(FT), 타임 등은 4일(현지시간) 황 CEO의 상원 청문회 증언이 기존 의혹을 해소하기는커녕 새로운 조사 과제를 남겼다고 분석했다.황 CEO는 지난 1일 하원 비공개 조사에 이어 3일 상원 은행위원회 공개 청문회에 출석했다. 2일에는 팀 테터 엔비디아 법무</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/05 18:05</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218144" target="_blank" rel="noopener">삼성전자, AI 데이터센터 냉각업체 인수 막바지 협상</a>
+      <p class="summary">삼성전자가 미국 데이터센터 냉각업체 모덱서스 솔루션스를 인수하기 위한 막바지 협상을 진행 중인 것으로 알려졌다. 지난해 독일 플랙트그룹을 인수한 데 이어 미국 데이터센터 냉각업체 인수를 추진하며 공조 사업을 확대하고 있다.블룸버그는 4일(현지시간) 소식통을 인용, 삼성전자가 모덱서스를 현금으로 인수하는 거래의 마무리 작업을 진행하고 있으며 이르면 다음 주 발표할 수 있다고 보도했다. 최종 결정은 내려지지 않았으며 협상이 결렬될 가능성도 있다.미국 위스콘신주에 본사를 둔 모덱서스는 지난달 모딘 매뉴팩처링에서 사명을 바꾼 열관리 전문기</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/05 10:25</span>
+        
+        <span class="score">10.0</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261205102539" target="_blank" rel="noopener">[최경진 未來法道] 피클이 쏘아올린 질문...AI를 무엇으로 믿을까</a>
+      <p class="summary">[지디넷코리아]출시 한 달 남짓 만에 40만 명이 일을 맡겼다. 식당 예약 전화도, 쇼핑몰 결제도 이제 사람이 직접 하지 않아도 된다. AI 에이전트 &#39;피클&#39; 이야기다. 열풍만큼 반작용도 빨랐다. AI 비서의 전화는 통신 3사와 네이버 고객센터 문턱을 넘지 못하고, 쿠팡의 문도 사전 승인을 받은 에이전트에게만 열리게 된다. 카드업계에서는 대책 회의가 소집됐다. 정부의 첫 반응은 AI 기본법 개정 검토였다. 에이전트라는 말은 지난해부터 흔했지만 그때는 개념에 머물렀다. 법과 제도는 현실의 충격이 오기 전까지 피상적 논의에 그치기 마련…</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>12/05 20:39</span>
+        
+        <span class="score">9.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=43056" target="_blank" rel="noopener">AI 코딩 에이전트 사용량부터 리셋 시점까지 한눈에…트라피스트, 로컬 기반 무료 모니터링 도구 ‘에이전트캣’ 공개</a>
+      <p class="summary">소프트웨어 개발 현장에서 여러 인공지능(AI) 코딩 에이전트를 병행하는 개발자가 늘어나면서 서비스별 사용 한도와 계정 관리, 개발 데이터의 보안 문제를 동시에 해결할 수 있는 도구가 등장했다.국내 소프트웨어 개발기업 트라피스트(Trappist, 대표 김석용)는 다양한 AI 코딩 에이전트의 사용량과 호출 한도, 초기화 시점을 통합 관리할 수 있는 로컬 기반 모니터링 소프트웨어 ‘에이전트캣(Agent Cat)’을 개발해 무료로 제공하고 있다고 5일 밝혔다.에이전트캣은 클로드 코드(Claude Code), 코덱스(Codex), 오픈코드(</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>12/05 11:13</span>
+        
+        <span class="score">9.6</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=43053" target="_blank" rel="noopener">젠슨 황 CEO, “미국은 반드시 글로벌 AI 경쟁에서 승리해야”…AI 패권 확보 위한 3대 원칙 제시</a>
+      <p class="summary">젠슨 황(Jensen Huang) 엔비디아(NVIDIA) CEO가 미국의 인공지능(AI) 패권 확보를 위해 세계 AI 인프라를 미국 기술 중심으로 구축하고, 최첨단 AI 반도체에 대한 미국의 우선적 접근권을 보장하는 동시에 오픈 모델(Open Model) 생태계를 유지해야 한다고 강조했다.중국으로의 AI 반도체 우회 수출과 밀수 문제에 대해서는 개별 기업의 대응만으로 해결하기 어렵다며 미국 정부와 산업계의 긴밀한 협력을 촉구했다.황 CEO는 3일(현지시간) 미국 상원 은행위원회(US Senate Banking Committee)에</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>
