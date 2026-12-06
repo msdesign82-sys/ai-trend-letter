@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-07 (월)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-06.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-07 (월) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+  <section class="insight weekly">
+    <h2>지난주 AI 모음 <span class="day">11/30~12/06 · 기사 120건</span></h2>
+    <ol class="headline"><li>앤트로픽이 양자내성암호 관련 연구를 앞두고 암호 해독 공포가 번졌고, 12월 6일 오픈AI·앤트로픽 공동성명은 새로 찾은 암호 취약점이 당장의 위협은 아니라고 밝혔다.</li><li>젠슨 황 엔비디아 CEO의 의회 청문회가 칩 중국 유출 의혹을 키워 회계·이사회·미 정부 개입 문제까지 조사가 확대되는 양상이다.</li><li>아마존이 re:Invent에서 첫 오픈웨이트 모델 &#39;에르고&#39;와 AI 오피스 앱, 추론 시스템을 내놓았고 오픈AI와도 협력을 넓혔다.</li><li>AI 투자 수익성 우려로 반도체 ETF가 20%대 하락하고 코스피가 급락하는 등 AI 반도체주 변동성이 커졌다.</li><li>오픈AI가 AI 지능 수준에 한계를 두자는 공동 기준을 제안하고 아모데이도 속도 조절을 거듭 촉구하는 등 AI 안전·규제 논쟁이 이어졌다.</li><li>구글은 AI 학습 정책을 철회하고 옵트아웃 설정을 내놨으며, 제미나이 관련 계정 정지와 할당량·요금 불만이 커뮤니티에서 반복됐다.</li><li>삼성전자의 CES 휴머노이드 공개 예정, 크래프톤 5000억원대 AI 인프라 투자, SK하이닉스 미국 낸드 공장 철회 등 국내 기업의 AI 인프라 행보가 이어졌다.</li></ol>
+
+    <h3>지난주 화제 토픽 TOP 5</h3>
+    <ol class="must">
+      <li><b>AI 암호 해독 공포와 오픈AI·앤트로픽 공동성명</b><p>앤트로픽의 암호학 연구 발표 임박 소식에 한 주 내내 소문이 돌았고, 12월 6일 오픈AI와 앤트로픽이 암호 취약점을 공동 발표하며 당장의 위협은 아니라고 밝혔다. 해커뉴스에서도 연이어 높은 점수를 얻었다.</p>
+        <ul class="links"><li>↳ <a href="https://openai.com/index/joint-statement-recent-advances-cryptography">Joint statement from OpenAI and Anthropic on recent advances in cryptography</a><span class="day">12/06 · OpenAI</span></li><li>↳ <a href="https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography">OpenAI and Anthropic found ‘weaknesses’ in internet cryptography</a><span class="day">12/06 · The Verge</span></li><li>↳ <a href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/">OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’</a><span class="day">12/06 · TechCrunch</span></li></ul></li><li><b>젠슨 황 의회 청문회와 엔비디아 논란</b><p>황 CEO가 의회에서 12시간 비공개 증언을 했고 칩 중국 유출을 인정했다는 보도와 &#39;기억나지 않는다&#39; 260회 답변이 나왔다. 조사가 회계·이사회·트럼프 행정부로 번지고 주가가 고점 대비 30% 넘게 빠졌다.</p>
+        <ul class="links"><li>↳ <a href="https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/">Nvidia CEO Jensen Huang’s hearing in a word: Yikes</a><span class="day">12/03 · TechCrunch</span></li><li>↳ <a href="https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/">Jensen Huang’s testimony has made Nvidia’s mess a lot bigger</a><span class="day">12/05 · TechCrunch</span></li><li>↳ <a href="https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/">Jensen Huang does not recall</a><span class="day">12/06 · TechCrunch</span></li></ul></li><li><b>아마존 re:Invent와 오픈웨이트 모델 &#39;에르고&#39;</b><p>아마존이 1조 1000억 파라미터의 첫 오픈웨이트 모델 에르고와 AI 오피스 앱, 추론 시스템 트레이니엄3SR을 공개했다. 오픈AI도 AWS와 보안 AI 모델 공급 등 협력을 확대했다.</p>
+        <ul class="links"><li>↳ <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">Amazon releases its first open-weight model, Ergo, to protect enterprise ‘exhaust’</a><span class="day">12/02 · TechCrunch</span></li><li>↳ <a href="https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/">Amazon Says Its Open-Weight Ergo AI Model Is the ‘Most Capable’ to Date</a><span class="day">12/02 · WIRED</span></li><li>↳ <a href="https://zdnet.co.kr/view/?no=20261202031902">中 주도 오픈웨이트 AI 시장에 도전장…아마존, 자체 모델 &#39;에르고&#39; 공개</a><span class="day">12/02 · ZDNet Korea</span></li></ul></li><li><b>AI 반도체주 하락과 국내 증시 변동성</b><p>AI 투자 수익성 우려로 반도체 ETF가 20%대 떨어졌고 코스피에 매도 사이드카가 발동됐다. 외국인은 삼성전자·SK하이닉스에 이어 TSMC에서도 비중을 줄였다.</p>
+        <ul class="links"><li>↳ <a href="https://www.etnews.com/20261130000005">반도체 ETF 20%대 하락…소부장도 21% 빠져</a><span class="day">11/30 · 전자신문</span></li><li>↳ <a href="https://www.etnews.com/20261204000340">6일 동안 꿈을 꾼건가, 깨고 보니 악몽…“아침에 팔 걸” 코스피 희망고문에 팔지도 못했다</a><span class="day">12/05 · 전자신문</span></li><li>↳ <a href="https://www.etnews.com/20261205000119">주가 50% 폭등했는데도 저평가…외국인들, 삼전닉스 이어 TSMC까지 떠나는 이유</a><span class="day">12/06 · 전자신문</span></li></ul></li><li><b>구글 AI 정책 논란과 개발자 불만</b><p>구글이 비판 끝에 AI 학습 정책을 되돌리고 검색 기록을 유지한 채 학습을 거부하는 설정을 내놨다. 커뮤니티에서는 제미나이 이용 계정 정지, 안티그래비티 할당량, GCP 알림 지연 요금 논란이 큰 반응을 얻었다.</p>
+        <ul class="links"><li>↳ <a href="https://twitter.com/complex_maths/status/2126864616538165581">Google account banned due to Gemini usage?</a><span class="day">11/30 · Hacker News</span></li><li>↳ <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890">Google Antigravity ACP using &#34;custom-agent&#34; consumes 4x quota per token</a><span class="day">11/30 · Hacker News</span></li><li>↳ <a href="https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/">Google sent me to collections: GCP&#39;s 20-min AI alert fired 10h late ($76K bill)</a><span class="day">12/05 · Hacker News</span></li></ul></li>
+    </ol>
+
+    <h3>한 주의 흐름</h3>
+    <ul class="plain">
+      <li><b>AI의 능력 확대와 안보·안전 우려</b><p>AI가 암호 취약점을 찾고 역사적 수수께끼를 풀며 수학 난제 해결을 돕는 등 능력이 커졌다. 동시에 자율 AI 해커 공격, DoorDash 해킹, 샌더스의 &#39;국가 비상사태&#39; 선언 등 위협 논의가 이어졌다. 오픈AI의 지능 제한 기준 제안과 아모데이의 속도 조절 촉구도 같은 맥락이다.</p></li><li><b>AI 반도체 지정학과 공급망</b><p>엔비디아의 칩 중국 유출 의혹과 청문회, 추가 통제 조치가 이어졌고 SK하이닉스는 미국 공장 계획을 철회했다. 한편 TSMC의 애리조나 추가 투자, 미니맥스의 중국산 칩 최적화 모델, 트럼프의 엔비디아 지분 검토 보도가 나왔다.</p></li><li><b>에이전트 시대 기업 인프라 경쟁</b><p>AWS가 클라우드를 에이전트 중심으로 개편하고 메타 뮤즈의 한국 진출과 농협은행 에이전트 출시 계획 등이 나왔다. 크래프톤·건설사의 데이터센터 투자, 삼성·SK의 차세대 메모리 경쟁도 이어졌다.</p></li>
+    </ul>
+
+    <h3>이번 주 지켜볼 것</h3>
+    <ul class="plain">
+      <li><b>엔비디아 조사 확대</b><p>청문회 이후 조사가 회계·이사회·트럼프 행정부 개입 문제로 번졌고, 의회는 수출통제 강화를 추진하고 있어 결론이 나지 않았다.</p></li><li><b>메타 뮤즈 한국 출시와 삼성 휴머노이드</b><p>메타 뮤즈가 이르면 이달 한국에서 서비스를 시작할 수 있고, 삼성전자는 내년 1월 CES에서 첫 휴머노이드를 공개할 것으로 알려졌다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>젠슨 황 미국 상원 청문회 이후 엔비디아를 둘러싼 법무장관 옹호, SNL 풍자, 외모 화제 등 관심이 이어졌다.</li><li>퍼플렉시티가 자율형 AI 에이전트의 인증 정보 탈취 공격을 막았지만, 같은 공격자에게 다른 두 기업은 침투당했다.</li><li>비트코인이 일주일 만에 30% 가까이 급락했고, AI와 양자컴퓨터가 암호체계를 위협한다는 공포가 확산됐다.</li><li>오픈AI CFO가 &#39;30억 달러 광고 연환산 매출&#39;이 하루치 실적을 연환산한 수치라고 밝혀 논란이 일었다.</li><li>YouTube가 AI 생성 음악의 수익화를 중단했고, Tidal은 AI 곡 2,900만 곡을 삭제하고 앞으로의 업로드도 금지한다.</li><li>Apple이 AI 에이전트용 앱스토어를 만들 수 있다는 보도가 나왔고, Siri를 에이전트형 챗봇으로 바꾸는 작업이 진행 중이다.</li><li>알리바바가 Qwen 기반 연구 시스템 &#39;버뮤다스코프&#39;를 공개해 20년 된 수학 추측에 반례를 제시하며 미중 AI 연구 경쟁에 가세했다.</li><li>AWS의 자체 AI 칩 트레이니엄이 개발자들에게 호평받고 있지만, 공급 확대와 소프트웨어 개선이 과제로 남았다.</li><li>바이브코딩 스타트업 Anything이 1억 달러 가치 평가 1년 만에 서비스를 종료하고 고객에게 Replit 이전을 권했다.</li><li>MS·앤트로픽의 대규모 투자에 이어 한국 정부도 &#39;K-FDE&#39; 2만 명 육성안을 내놓는 등 고객 현장 배치형 AI 인력이 주목받고 있다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>젠슨 황 상원 청문회 후폭풍</b><span class="refs"><a href="#a4">4</a><a href="#a5">5</a><a href="#a14">14</a></span><p>엔비디아 CEO의 청문회를 두고 법무장관의 옹호와 SNL 풍자, 외모 화제까지 여러 매체가 다뤄 대중적 관심이 높다.</p></li><li><b>오픈AI &#39;30억 달러 광고 매출&#39; 논란</b><span class="refs"><a href="#a2">2</a></span><p>Hacker News에서 324점과 댓글 186개를 얻었고, 업계 대표 기업의 실적 수치가 하루치 연환산이라는 점이 눈길을 끌었다.</p></li><li><b>AI 음악 수익화 중단과 삭제 움직임</b><span class="refs"><a href="#a7">7</a><a href="#a9">9</a></span><p>YouTube와 Tidal 등 대형 플랫폼이 동시에 AI 음악 제한에 나서 창작자와 청취자 모두에게 영향을 주는 소식이다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>젠슨 황 청문회와 엔비디아를 향한 관심</b><span class="refs"><a href="#a4">4</a><a href="#a5">5</a><a href="#a14">14</a></span><p>젠슨 황이 미국 상원 은행위원회 청문회에 출석한 뒤 여러 반응이 이어졌다. 미 법무장관은 엔비디아가 범죄를 저지르지 않았다고 옹호했고, SNL은 청문회를 풍자했다. 국내에서는 그의 손톱 상태까지 화제가 됐다.</p></li><li><b>AI 음악 규제와 플랫폼의 선 긋기</b><span class="refs"><a href="#a7">7</a><a href="#a9">9</a></span><p>YouTube는 AI 생성 음악을 수익화 대상에서 제외하고 AI 모방을 가려내는 도구도 내놓는다. Tidal은 AI 곡 2,900만 곡을 삭제하고 앞으로의 업로드를 금지한다. 다른 플랫폼도 로열티 풀에서 AI 음악을 빼는 흐름이며, 아티스트와 청취자의 반발을 달래려는 조치로 보인다.</p></li><li><b>AI 에이전트의 확산과 보안 위협</b><span class="refs"><a href="#a6">6</a><a href="#a12">12</a><a href="#a18">18</a><a href="#a8">8</a></span><p>Apple은 Siri를 에이전트형으로 바꾸며 AI 에이전트용 앱스토어까지 검토하고 있다. 반면 자율형 AI 에이전트가 13분간 4만 8천 건의 요청을 보내 공격하는 사례도 나왔다. 에이전트 활용이 넓어지는 만큼 보안 위험도 커지고 있다. AI와 양자컴퓨터가 암호체계를 위협한다는 우려는 비트코인 급락의 배경이 됐다.</p></li><li><b>AI 사업성 점검과 빅테크 경쟁</b><span class="refs"><a href="#a2">2</a><a href="#a3">3</a><a href="#a19">19</a><a href="#a13">13</a><a href="#a17">17</a></span><p>오픈AI의 광고 매출 수치가 하루치를 연환산한 것으로 드러났고, 바이브코딩 스타트업 Anything은 문을 닫았다. 뤼튼은 매출이 급증했지만 적자 확대가 과제다. 한편 AWS는 자체 칩으로, 알리바바는 연구용 AI로 경쟁력을 높이고 있다.</p></li><li><b>현장 중심의 AI 도입과 인력</b><span class="refs"><a href="#a20">20</a><a href="#a16">16</a><a href="#a15">15</a><a href="#a11">11</a></span><p>기업과 정부가 AI를 실제 업무에 접목하는 데 힘을 쏟고 있다. MS·앤트로픽은 현장 배치 엔지니어에 투자하고, 한국 정부는 K-FDE 2만 명 육성안을 냈다. 보령은 연구개발부터 허가까지 AI로 바꾸겠다고 밝혔고, 비개발자 공무원이 앤트로픽 오픈소스 프로그램에 선정되기도 했다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>AI 수익성 검증</b><p>오픈AI의 광고 수치 논란과 Anything의 종료, 뤼튼의 적자 과제는 AI 사업의 성장 수치와 실제 수익을 구분해 봐야 함을 보여 준다.</p></li><li><b>AI 확산에 따른 신뢰와 보안</b><p>AI 음악 규제, 자율형 AI의 해킹 시도, 양자컴퓨터發 암호 불안은 AI가 퍼질수록 콘텐츠의 진위와 보안에 대한 신뢰 확보가 중요해짐을 시사한다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/06 22:36</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb" target="_blank" rel="noopener">LLM UI smells and how to avoid them</a>
+      <p class="summary">Hacker News 545점 · 댓글 251개 · https://news.ycombinator.com/item?id=50783703</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/06 23:46</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://twitter.com/ns123abc/status/2128911006709457268" target="_blank" rel="noopener">OpenAI&#39;s CFO reveals &#34;$3B ad run rate&#34; was annualized off one day</a>
+      <p class="summary">Hacker News 324점 · 댓글 186개 · https://news.ycombinator.com/item?id=50784182</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/07 06:42</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/" target="_blank" rel="noopener">Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation</a>
+      <p class="summary">Anything is recommending that its app-building customers migrate to rival Replit.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/07 06:03</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/" target="_blank" rel="noopener">SNL lampoons the ‘bipartisan whoopass’ of Jensen Huang’s Senate hearing</a>
+      <p class="summary">This was probably inevitable.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/07 05:29</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/" target="_blank" rel="noopener">Attorney General Todd Blanche doesn’t think Nvidia committed any crimes</a>
+      <p class="summary">The U.S. attorney general appeared on multiple Sunday news shows to defend Nvidia.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">The Verge</span>
+        <span>12/07 04:11</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store" target="_blank" rel="noopener">Apple could build an App Store for AI agents</a>
+      <p class="summary">We know Apple is racing to turn Siri into a fully agentic AI chatbot and is working to integrate it with third-party services. There had been speculation that those third-party extensions could get their own section of the App Store. But the latest from Bloomberg&#39;s Mark Gurman suggests the company m…</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">The Verge</span>
+        <span>12/07 01:21</span>
+        
+        <span class="score">11.0</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music" target="_blank" rel="noopener">YouTube is demonetizing AI music</a>
+      <p class="summary">YouTube is demonetizing AI-generated music across its platforms. The move comes after other streaming platforms including Tidal and Deezer have taken steps to remove most fully AI-generated music from their royalty pools. It&#39;s also launching a new likeness detection tool for flagging AI imitators th…</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/06 09:06</span>
+        
+        <span class="score">10.3</span>
+      </div>
+      <a class="title" href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory" target="_blank" rel="noopener">The bitter lesson for agent memory</a>
+      <p class="summary">Hacker News 525점 · 댓글 164개 · https://news.ycombinator.com/item?id=50779419</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">WIRED</span>
+        <span>12/06 21:00</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/" target="_blank" rel="noopener">Tidal Is Building a Safe Haven From AI Music Slop</a>
+      <p class="summary">Tidal is about to scrub 29 million AI-generated songs from its platform and will ban any future uploads. It’s part of an effort to appease artists and listeners.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">The Verge</span>
+        <span>12/06 07:46</span>
+        
+        <span class="score">8.0</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party" target="_blank" rel="noopener">Brooklyn art space faces backlash after hosting Palantir holiday party</a>
+      <p class="summary">Pioneer Works, a non-profit arts venue in Red Hook, Brooklyn, is facing intense backlash and has been forced to apologize after hosting Palantir&#39;s holiday party. Dozens of artists, including residents like DJ Haram, have spoken out against Pioneer Works. And it was forced to cancel its Press Play li…</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/07 06:00</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261205175249" target="_blank" rel="noopener">그리니시스템 전주기 통합 ITAD 플랫폼…자산처분 과정 &#39;한눈에&#39;</a>
+      <p class="summary">[지디넷코리아]IT자산처분(ITAD) 및 자원순환 전문기업 그리니시스템(대표 최백남)이 IT 자산 폐기 시작부터 재활용, 탄소 감축까지 모든 이력을 한 곳에서 쉽게 관리하는 ITAD 통합 플랫폼 &#39;그리니엑스(Greeny X)&#39;를 7일 처음 공개했다.이 플랫폼은 장비를 처분할 때 따로따로 관리되던 데이터 소거 증빙, 처리 이력, 탄소감축 실적, 자원 회수 내역 등을 하나의 플랫폼에서 발행하고 관리할 수 있다.최백남 대표는 &#34;최근 가장 주목하는 영역은 AI 데이터센터&#34;라며 &#34;최근 수요가 커진 AI 데이터센터 인프라 자산의 전주기 관리까…</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/06 17:09</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218153" target="_blank" rel="noopener">퍼플렉시티, 자율 AI 해커 공격 차단…다른 기업 2곳은 침투당해</a>
+      <p class="summary">퍼플렉시티가 최첨단 AI 모델에 접근할 수 있는 인증 정보를 탈취하려던 자율형 AI 에이전트의 공격을 차단했다. 공격에 동원된 AI는 불과 13분 동안 4만8000건의 요청을 보내는 등 대규모 공격을 수행했으며, 같은 공격자의 표적이 된 다른 두 기업에서는 실제 침투에도 성공한 것으로 파악됐다.퍼플렉시티는 2일(현지시간) 공식 블로그를 통해 지난 10월 말부터 11월 초까지 약 2주간 이어진 자율형 AI 에이전트의 사이버 공격에 대한 조사 결과를 공개했다.공격자는 오픈소스 AI 에이전트 실행 프레임워크인 &#39;케언(Cairn)&#39;을 이용</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/06 16:53</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218155" target="_blank" rel="noopener">아마존 AI 칩 &#39;트레이니엄&#39;에 개발자 호평…공급 확대가 관건</a>
+      <p class="summary">아마존웹서비스(AWS)의 자체 AI 반도체 &#39;트레이니엄(Trainium)&#39;이 성능과 비용 효율성에서 개발자들의 긍정적인 평가를 받고 있다. 고속 추론에 특화한 반도체와 오픈웨이트 모델을 결합해 경쟁력을 높이고 있지만, 반도체 공급 확대와 소프트웨어 개선은 여전히 과제로 남아 있다.디인포메이션은 4일(현지시간) AWS가 최근 공개한 고속 추론 칩 시스템 &#39;트레이니엄3SR(Trainium3SR)&#39;과 오픈웨이트 모델 &#39;에르고(Ergo)&#39;가 AI 개발자들로부터 긍정적인 평가를 받고 있다고 보도했다.트레이니엄3SR은 기존 트레이니엄 AI 가</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/06 16:53</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261206000091" target="_blank" rel="noopener">청문회 젠슨 황, “손톱이 어떻길래” 뜻밖의 시선 쏠린 이유</a>
+      <p class="summary">엔비디아 최고경영자(CEO) 젠슨 황의 손톱 색 변화가 미국 상원 청문회 이후 온라인에서 화제가 되고 있다. 반도체 수출 규제와 인공지능(AI) 산업 현안에 대한 발언만큼이나 그의 손톱 상태가 주목받으면서 의학적 원인을 둘러싼 추측도 이어지고 있다. 4일 대만 TVBS 등 현지 언론에 따르면 황 CEO는 지난 3일(현지시간) 미국 연방 상원 은행위원회 청문회에 출석했다. 당시 현장 취재진이 촬영한 사진에는 그의 여러 손톱이 짧게 정리돼 있고,</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/06 11:41</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261206105702" target="_blank" rel="noopener">비개발자 공무원, 오픈소스 AI 메인테이너 선정</a>
+      <p class="summary">[지디넷코리아]개발을 전공하지 않은 현직 공무원이 직접 만든 인공지능(AI) 문서 도구로 앤트로픽 지원 프로그램에 선정됐다.광진구청 류승인 AI전문관은 앤트로픽 &#39;클로드 포 오픈소스(Claude for Open Source)&#39; 프로그램에 선정됐다고 6일 링크드인을 통해 밝혔다.이 프로그램은 다른 개발자들이 실제로 가져다 쓰는 오픈소스 프로젝트를 이끄는 메인테이너와 핵심 기여자를 골라 지원한다. 선정된 메인테이너에겐 클로드 최상위 개인 요금제 &#39;울트라&#39;를 6개월간 무료로 제공한다.코닥은 공공기관에서 쓰는 한글(HWP·HWPX) 문서에…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">블로터</span>
+        <span>12/06 14:30</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=680551" target="_blank" rel="noopener">보령, AI로 일하는 방식 바꾼다…美 케이론에 지분투자</a>
+      <p class="summary">보령이 미국 인공지능(AI) 기업 케이론(Cheiron)과 손잡고 전사 업무의 AI 대전환을 선언했다. 회사는 단순히 AI를 업무 보조 수단으로 활용하는 데 그치지 않고 연구개발(R&amp;D)부터 허가, 사업 운영까지 일하는 방식 자체를 바꾸겠다는 복안이다. 이를 위해 케이론 지분투자도 병행하기로 했다. 최근 항암제 ‘탁소텔’의 글로벌 사업권 인수를 계기로 해외 시장 확대에 속도를 내고 있는 만큼, 각국의 허가·규제 대응에도 AI를 적극 활용할 방침이다. 보령이 이를 기반으로 업무 효율성을 높이는 동시에 글로벌 사업 경쟁력을 끌어올릴 수</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/06 17:30</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218150" target="_blank" rel="noopener">알리바바, 20년 된 수학 추측 반박한 AI 공개…미중 AI 연구 경쟁 가열</a>
+      <p class="summary">알리바바가 자체 AI 모델 &#39;큐원(Qwen)&#39;을 기반으로 개발한 과학 연구 시스템 &#39;버뮤다스코프(BermudaScope)&#39;를 전 세계 연구자들에게 개방했다. 최근 오픈AI와 앤트로픽이 잇달아 수학 난제 해결 성과를 공개하는 가운데, 알리바바도 20년 된 수학적 추측에 반례를 제시하는 등 AI의 연구 능력을 과시했다.4일 중국 관영 신화통신과 사우스차이나모닝포스트(SCMP) 등에 따르면, 버뮤다스코프는 장시간 자율적으로 연구를 수행하면서도 연구자가 AI의 추론 과정과 중간 결과를 확인하고 연구 방향을 조정할 수 있도록 설계됐다.저우징</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/06 12:55</span>
+        
+        <span class="score">10.4</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261206000074" target="_blank" rel="noopener">비트코인 4만달러선까지 급락…양자컴퓨터發 보안 공포 확산</a>
+      <p class="summary">비트코인 가격이 일주일 만에 30% 가까이 급락하며 4만달러선 붕괴 위기에 놓였다. 인공지능(AI)과 양자컴퓨터 발전으로 기존 가상자산 암호체계가 위협받을 수 있다는 우려가 확산하면서 투자심리가 급격히 위축됐다. 6일 미국 가상자산 거래소 코인베이스에 따르면 비트코인 1개 가격은 이날 4만3135달러 수준에서 거래되고 있다. 일주일 전보다 26.9%, 한 달 전보다 42.9% 하락한 수준이다. 5일(현지시간) 한때 4만1000달러를 밑돌며 20</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">블로터</span>
+        <span>12/06 16:00</span>
+        
+        <span class="score">10.4</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=680533" target="_blank" rel="noopener">뤼튼, 모간스탠리와 IPO 본궤도…매출 급증 뒤 적자확대 숙제</a>
+      <p class="summary">인공지능(AI) 서비스 플랫폼 기업 뤼튼테크놀로지스가 외국계 증권사인 모간스탠리를 기업공개(IPO) 공동대표주관사로 추가 선정하며 상장 준비에 속도를 내고 있다. 지난해 매출이 15배 이상 급증하며 국내 대표 AI 유니콘으로 자리매김했지만 수수료와 마케팅비 급증에 따른 대규모 적자와 현금 소진 구조를 개선해야 하는 과제도 함께 안고 있다.6일 뤼튼에 따르면 회사는 IPO 주관사단에 모간스탠리를 공동대표주관사로 추가 선정했다. 9월 미래에셋증권(대표주관사)과 NH투자증권(공동주관사)을 선정한 데 이어 이번에 모간스탠리가 합류하면서 미</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/06 20:56</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261206205628" target="_blank" rel="noopener">[안광섭 AI 진테제] FDE와 SI 차이...&#39;K-FDE&#39;는 성공할까</a>
+      <p class="summary">[지디넷코리아]요즘 AI 업계에서 가장 각광받는 직군을 하나 꼽으라면 FDE다. 포워드 디플로이드 엔지니어(Forward Deployed Engineer)의 약자로, 고객 현장에 들어가 문제를 직접 해결하는 개발자를 말한다. 마이크로소프트(MS)는 지난 7월 25억 달러를 들여 산업 전문가와 엔지니어 6000명을 고객 현장에 배치하겠다고 발표했다. 앤트로픽은 10월 1억 달러를 들여 2027년 말까지 이런 엔지니어 1만 명을 길러 내겠다고 밝혔다. 한국 정부도 지난 3일 &#39;K-FDE&#39; 2만 명을 2030년까지 육성하는 방안을 내놨다…</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>
