@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-10 (목)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-08.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-10 (목) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>삼성전자가 미국 AI 데이터센터 냉각 기업 모덱서스를 145억달러(약 19조원)에 인수하기로 했다.</li><li>구글이 기업용 &#39;제미나이 에이전트&#39;를 전 세계에 출시하고 클로드·GPT·MS 365까지 지원한다.</li><li>MS가 정부에 위험한 최첨단 AI의 출시를 중단시킬 법적 권한을 부여하라고 촉구했다.</li><li>AI 모델 5만 개의 가중치를 학습한 신경망 파운데이션 모델 &#39;세타&#39;가 공개돼 HN에서 438점을 받았다.</li><li>HN에서 &#39;AI 경영진을 왜 진지하게 받아들이는가&#39;라는 글이 695점, 댓글 661개로 큰 논쟁을 일으켰다.</li><li>앤트로픽 CEO가 AI 학습용 불법 복제 도서 토렌트 다운로드를 승인했다는 글이 HN에서 328점을 받았다.</li><li>AI 신약 개발 스타트업 Valkai가 세쿼이아·인덱스·a16z 투자로 기업가치 15억달러를 인정받았다.</li><li>Fig를 아마존에 판 창업자의 Hercules가 4,100만달러를 모아 기업용 바이브 코딩에 나선다.</li><li>오픈AI가 Moonshot과 협력해 ChatGPT에 폭력 관련 피해를 막는 경고와 임시 계정 정지를 도입한다.</li><li>한국 AI기본법 제도개선 연구반이 용어를 정비하고 범용 AI 최소규제를 유지하는 초안을 마련했다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>삼성전자, 모덱서스 19조원 인수</b><span class="refs"><a href="#a17">17</a><a href="#a19">19</a></span><p>삼성전자 역대 최대 규모 M&amp;A이자 AI 데이터센터 냉각 시장 진출이라 국내 매체 두 곳이 함께 비중 있게 다뤘다.</p></li><li><b>AI 경영진 신뢰 논쟁</b><span class="refs"><a href="#a10">10</a></span><p>HN에서 695점과 댓글 661개로 오늘 목록에서 가장 뜨거운 논쟁을 일으켰다.</p></li><li><b>앤트로픽 CEO의 불법 복제 도서 학습 의혹과 AI 윤리</b><span class="refs"><a href="#a6">6</a></span><p>주요 AI 기업 CEO가 거론된 사안이라 HN에서 328점과 댓글 159개로 관심이 컸다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>AI 인프라·기업 시장을 겨냥한 대형 투자와 제품</b><span class="refs"><a href="#a17">17</a><a href="#a19">19</a><a href="#a20">20</a><a href="#a12">12</a><a href="#a15">15</a></span><p>삼성전자는 19조원에 모덱서스를 인수해 AI 데이터센터 냉각 사업을 키우고, 자체 고객망을 갖춘 기업 위주로 M&amp;A 전략을 바꿨다. 에스넷은 GPU·AI 인프라 수주가 1600억원을 넘었다고 밝혔고, HP는 AI 복합기와 HP IQ로 기업용 시장을 공략한다.</p></li><li><b>기업용 AI 에이전트와 바이브 코딩 확산</b><span class="refs"><a href="#a11">11</a><a href="#a9">9</a><a href="#a16">16</a><a href="#a4">4</a></span><p>구글은 타사 모델과 MS 업무 소프트웨어까지 지원하는 제미나이 에이전트를 내놓았다. Hercules는 기업이 기성 소프트웨어 대신 AI가 만든 맞춤 앱을 쓰도록 돕고, 로블록스 빌드는 문장 입력만으로 게임을 만든다. 코딩 지식 없이 AI로 만드는 흐름이 넓어지고 있다.</p></li><li><b>AI 안전 규제와 책임 논의</b><span class="refs"><a href="#a13">13</a><a href="#a18">18</a><a href="#a3">3</a><a href="#a5">5</a></span><p>MS는 최첨단 AI의 출시 전 안전성 평가 의무화와 출시 중단 권한을 요구했다. 한국은 AI기본법을 정비하며 최소규제를 유지하는 방향이다. 오픈AI는 폭력 피해 예방 장치를 강화하고, MIT Technology Review는 &#39;AI 2027&#39; 보고서의 예측이 맞고 있는지 점검했다.</p></li><li><b>AI 업계 신뢰와 윤리를 둘러싼 논쟁</b><span class="refs"><a href="#a10">10</a><a href="#a6">6</a></span><p>HN에서는 AI 경영진을 얼마나 믿어야 하는지를 묻는 글과 앤트로픽 CEO의 불법 복제 도서 학습 승인 의혹 글이 높은 관심을 받았다. 업계 리더의 발언과 학습 데이터 관행에 대한 시선이 엄격해지고 있다.</p></li><li><b>AI 자체를 학습하고 AI로 과학·산업을 바꾸는 시도</b><span class="refs"><a href="#a1">1</a><a href="#a14">14</a><a href="#a2">2</a><a href="#a4">4</a><a href="#a8">8</a></span><p>세타는 신경망 가중치를 직접 학습해 AI 모델을 다루는 새 접근이다. Valkai는 AI 신약 개발로 15억달러 가치를 인정받았고, 마쓰다와 오픈AI는 AI 에이전트로 자동차 설계를 시험한다. 구글은 정책 입안자용 AI 연구 보조 도구도 설계하고 있다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>AI 경쟁의 무게중심</b><p>AI 경쟁이 모델 성능에서 데이터센터 냉각, GPU 운영 같은 인프라와 기업 고객망 확보로 넓어지고 있다. 대형 인수와 수주가 이를 보여준다.</p></li><li><b>규제와 신뢰</b><p>업계 스스로 정부의 출시 중단 권한까지 요구하고 한국도 법 정비에 나섰다. 한편 경영진 신뢰와 학습 데이터 관행에 대한 시선도 엄격해져, 안전과 투명성이 경쟁 요소가 될 수 있다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/09 23:59</span>
+        
+        <span class="score">14.2</span>
+      </div>
+      <a class="title" href="https://weightspacelabs.ai/theta/" target="_blank" rel="noopener">Theta – A foundation model trained on neural network weights directly</a>
+      <p class="summary">Hacker News 438점 · 댓글 154개 · https://news.ycombinator.com/item?id=50823377</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/10 07:19</span>
+        
+        <span class="score">13.5</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/" target="_blank" rel="noopener">AI drug discovery startup Valkai hits $1.5B valuation after checks from Sequoia, Index, a16z</a>
+      <p class="summary">Valkai, a startup run by 29-year-old Vignesh Rajendran, announced a Series B round of funding on Wednesday that values the nearly two-year-old company at $1.5 billion.</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/10 03:00</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/violence-interventions-in-chatgpt" target="_blank" rel="noopener">OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm</a>
+      <p class="summary">Learn how OpenAI and Moonshot are strengthening ChatGPT safeguards with in-chat warnings and temporary account pauses to help prevent violence-related harm.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/10 01:00</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://openai.com/index/mazda-openai-automotive-design-astra" target="_blank" rel="noopener">How Mazda and OpenAI are rethinking automotive design with Astra</a>
+      <p class="summary">Mazda and OpenAI explore AI agents for automotive design, using simulations to test crash components, improve aerodynamics, and inform future research.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>12/09 23:54</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/" target="_blank" rel="noopener">A landmark report forecast AI doom by 2030. We checked if it’s on track</a>
+      <p class="summary">In April 2025, a nonprofit research group called the AI Futures Project released an influential report called “AI 2027,” which attempted to predict, in extreme detail, exactly how AI might develop over the following months and years. Its lead author Daniel Kokotajlo was a former OpenAI researcher wh…</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/10 03:43</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://twitter.com/i/trending/2130681329087906197" target="_blank" rel="noopener">Anthropic CEO Approved Torrenting Pirated Books for AI Training</a>
+      <p class="summary">Hacker News 328점 · 댓글 159개 · https://news.ycombinator.com/item?id=50826766</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>12/09 23:22</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/12/09/1148896/fraud-prevention-as-a-catalyst-for-growth/" target="_blank" rel="noopener">Fraud prevention as a catalyst for growth</a>
+      <p class="summary">At financing platform Fundwell, the organization wanted to go beyond lending to build a full suite of digital and financial tools that could help businesses manage money more efficiently. It was struggling to scale, however. New applicants had to go through a cumbersome process of uploading document…</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">Google AI</span>
+        <span>12/10 02:00</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/" target="_blank" rel="noopener">We’re co-designing an AI research assistant for policymakers.</a>
+      <p class="summary">Google is co-designing Policy Compass, an AI assistant to help policymakers test draft policies in South Africa. Get the details.</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/10 02:00</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/" target="_blank" rel="noopener">Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses</a>
+      <p class="summary">Hercules, backed by General Catalyst and a16z, aims to help businesses replace off-the-shelf software with AI-generated custom applications.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/09 23:23</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://news.ycombinator.com/item?id=50822944" target="_blank" rel="noopener">Why are we taking AI executives seriously?</a>
+      <p class="summary">Hacker News 695점 · 댓글 661개 · https://news.ycombinator.com/item?id=50822944</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/10 06:01</span>
+        
+        <span class="score">14.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218273" target="_blank" rel="noopener">구글, &#39;제미나이 에이전트&#39; 출시...클로드·GPT·MS 365까지 품었다</a>
+      <p class="summary">구글이 기업용 &#39;제미나이 에이전트(Gemini Agent)&#39;를 전 세계에 출시하고, 직원들과 협업하며 특정 업무를 전담하는 AI 에이전트 &#39;미니(Minis)&#39;를 공개했다. 앤트로픽과 오픈AI의 모델은 물론 마이크로소프트(MS)의 업무용 소프트웨어까지 지원하며 기업용 AI 에이전트 시장 공략에 본격적으로 나섰다.구글은 9일(현지시간) 공식 블로그를 통해 지난 10월 공개한 제미나이 에이전트의 글로벌 출시를 시작한다고 밝혔다.&#39;제미나이 4 네온&#39;에 최적화한 이 에이전트는 지메일과 문서, 스프레드시트, 슬라이드, 드라이브 등 구글 워크스</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/10 04:10</span>
+        
+        <span class="score">14.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261210002225" target="_blank" rel="noopener">HP, 문서 출력·스캔에 AI 결합한 기업용 복합기 3종 출시</a>
+      <p class="summary">[지디넷코리아][시애틀(미국)=권봉석 기자] HP가 9일(현지시간) 워싱턴 주 시애틀에서 진행된 &#39;앰플리파이 2026&#39; 행사에서 AI를 결합한 기업용 프린터 신제품 3종을 공개했다.HP 레이저젯 엔터프라이즈 MFP X700 시리즈는 기업 내 소규모 조직을 고려한 A3 레이저 복합기다. 흑백 출력이 가능한 &#39;MFP X728&#39;, 컬러 출력까지 지원하는 &#39;MFP X778&#39; 등 두 개 제품군으로 공급된다.스캔한 문서의 글자를 검색 가능한 PDF 파일로 변환하는 기능을 기본 지원하며 HP 스캔 AI 인핸스드 기능을 활용해 문서 내 정보를 추…</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/09 15:51</span>
+        
+        <span class="score">13.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218242" target="_blank" rel="noopener">MS &#34;정부에 위험한 AI 출시 중단 권한 부여해야&#34;</a>
+      <p class="summary">마이크로소프트(MS)가 미국 정부에 최첨단 AI 모델의 안전성 평가를 의무화하고 위험한 모델의 출시를 중단할 법적 권한을 마련할 것을 촉구했다. 일부 고위험 AI 기술의 연구개발을 국가 연구소에 맡기는 방안도 제안했다.브래드 스미스 MS 사장은 8일(현지시간) 공식 블로그를 통해 AI 안전 규제에 관한 백서를 공개하고, 미국 의회가 2027년 상반기까지 초당적인 AI 안전 법안을 마련해야 한다고 밝혔다.특히 최첨단 AI 모델은 출시 전 정부의 안전성 평가를 받도록 하고, 위험성이 크다고 판단하면 정부가 출시를 중단하거나 연기할 수</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/10 07:00</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218243" target="_blank" rel="noopener">[12월9일] AI의 새로운 학습 대상은 &#39;AI&#39; 그 자체…가중치까지 읽고 쓴다</a>
+      <p class="summary">최근에는 AI가 새로운 AI를 개발하기 위한 코드를 작성하고 실험을 설계하는 등 AI 연구에 직접 참여하고 있습니다. 이를 통해 AI의 자기개선 속도가 급격히 빨라질 것이라는 전망도 나오고 있습니다. 그런데 여기에서 한발 더 나아가 AI 모델 자체를 생성하려는 기술이 등장했습니다.스위스의 AI 스타트업 웨이트 스페이스 랩스(Weight Space Labs)와 장크트갈렌대학교 연구진은 8일(현지시간) AI 모델 5만개의 가중치를 학습한 &#39;신경망 파운데이션 모델&#39; 세타(Theta)를 공개했습니다. 웨이트 스페이스 랩스는 AI 모델의 가</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/10 06:36</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261210062537" target="_blank" rel="noopener">HP, AI PC용 도구 &#39;HP IQ&#39; 개선... 주변기기 연동 강화</a>
+      <p class="summary">[지디넷코리아][시애틀(미국)=권봉석 기자] HP가 기업용 PC에 탑재되는 로컬 AI 기반 업무 도구 &#39;HP IQ&#39;의 연동 기능을 스마트폰과 복합기 등으로 확대할 예정이다.HP는 9일(현지시간) 미국 워싱턴 주 시애틀에서 열린 &#39;앰플리파이 2026&#39; 행사에서 이같은 내용과 함께 HP IQ 로드맵을 공개했다.HP IQ는 2025년 기업용 노트북에 탑재했던 거대언어모델(LLM) 기반 AI 기능 &#39;AI 컴패니언&#39;을 발전시킨 플랫폼이다. 당시에는 여러 자료에서 관련 지식을 검색하는 &#39;디스커버&#39;, 문서 파일을 분석하는 &#39;애널라이즈&#39; 등을 제…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/09 21:58</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261209215841" target="_blank" rel="noopener">로블록스, 130만 명 쓴 AI 게임 제작 도구 &#39;빌드&#39; 미국 출시</a>
+      <p class="summary">[지디넷코리아]로블록스가 문장 입력만으로 게임을 제작하는 AI 도구 &#39;빌드(Build)&#39;를 미국의 이용 자격을 갖춘 전체 이용자에게 순차 제공하기 시작했다. 로블록스는 현지 시각 12월 8일 공식 뉴스룸에서 이 소식을 발표했다. 로블록스에 따르면, 캐나다, 뉴질랜드, 싱가포르, 세르비아, 태국 5개국에서 130만 명 이상이 빌드를 이용했고, 이들이 공개한 게임은 30만 개가 넘는다.테크크런치에 따르면, 빌드는 모바일 기기에서 게임을 설계하는 AI 도구다. 프로그래밍 경험이 없어도 문장 명령(프롬프트)을 기본적인 게임으로 바꿔 준다.…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/09 14:56</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261209000357" target="_blank" rel="noopener">삼성전자, 美 모덱서스 19조원에 인수… &#39;AI 냉각&#39; 사업에 &#39;통 큰 투자&#39;</a>
+      <p class="summary">삼성전자가 미국 인공지능(AI) 데이터센터 냉각 전문기업 모덱서스 솔루션스(모덱서스)를 인수한다. 인수가는 145억달러(약 19조원)으로, 2017년 하만(80억달러) 인수를 넘어서는 삼성전자 역대 최대 규모 인수합병(M&amp;A)이다. 지난해 독일 플랙트그룹에 이어 북미 냉각 강자까지 인수, 글로벌 AI 데이터센터 공조 시장 공략에 속도를 낸다. 삼성전자는 9일 임시 이사회를 열고 뉴욕증권거래소(NYSE) 상장사인 모덱서스 지분 100%를 인수하는</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/09 14:27</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261209000326" target="_blank" rel="noopener">AI기본법 &#39;용어 정비·최소규제 유지&#39; 가닥…에이전트는 현재 법제로</a>
+      <p class="summary">인공지능(AI) 기본법 제도개선 연구반이 현재 법령상 혼재된 용어를 정리하고 범용 AI에 대한 최소규제는 유지하는 정비안 초안을 마련한 것으로 확인됐다. 9일 업계·학계에 따르면 과학기술정보통신부가 이상용 건국대 교수를 의장으로 약 8개월 간 운영한 AI기본법 제도개선 연구반에서 이같은 내용을 논의했다. 이 교수와 정지은 코딧 대표, 최호웅 법무법인 덕수 변호사가 각각 학술·법체계, 산업계, 시민사회 등 분과장을 맡아 분과회의와 전체회의를 거듭</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">블로터</span>
+        <span>12/09 16:50</span>
+        
+        <span class="score">10.6</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=680827" target="_blank" rel="noopener">&#34;기업 고객 사수&#34; 이재용 命에…달라진 M&amp;A 전략</a>
+      <p class="summary">이재용 삼성전자 회장이 AI(인공지능) 생태계 전반을 아우르는 사업 포트폴리오를 구축하는데 명운을 걸었다. 반도체로 벌어들인 막대한 실탄을 기반으로 초대형 인수합병(M&amp;A) 시장에 다시 등장해 특히 기업 간 거래(B2B) 사업에 힘을 싣는 것으로 풀이된다. 과거엔 미래 기술을 보유한 기업을 인수 물망에 뒀다면 이제는 자체 고객망과 판매망을 갖춘 기업으로 눈을 돌렸다는 점도 특징이다. 이재용 취임 4년, &#39;고객망 갖춘&#39; 기업으로 M&amp;A 확대삼성전자는 이달 9일 미국 데이터센터 냉각 전문기업 모덱서스의 지분 100%를 19조198억원에</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/09 20:09</span>
+        
+        <span class="score">10.1</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261209000522" target="_blank" rel="noopener">박효대 에스넷 회장 “GPU·AI 인프라 수주 1600억원 돌파...AI 운영·관리로 사업 확장”</a>
+      <p class="summary">박효대 에스넷그룹 회장은 9일 “올해 3분기까지 인공지능(AI) 관련 프로젝트 수주가 1600억원을 넘어섰으며 연말까지 추가 사업도 이어지고 있다”고 말했다. 박 회장은 이날 서울 서초구 JW메리어트 호텔에서 열린 &#39;에스넷 AI 비전 나이트 2026&#39;에서 “델 테크놀로지스, 엔비디아, 시스코 등 AI를 대표하는 글로벌 기업과 함께 공공기관과 기업의 대규모 그래픽처리장치(GPU) 인프라 설계·구축, 자원 최적화와 GPU 클러스터 운영·관리, 데이</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>
