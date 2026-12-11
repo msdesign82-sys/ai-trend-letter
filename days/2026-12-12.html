@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-12 (토)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-11.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-12 (토) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>오픈AI가 플래그십 &#39;GPT-6.3 아스트라&#39;를 출시했고, 영상·음성을 직접 처리하며 최대 24시간 자율 작업이 가능하다.</li><li>미국 의회가 중국산 고성능 AI 모델을 내려받거나 배포할 때 신원 확인을 의무화하는 &#39;트레이스법&#39;을 발의했다.</li><li>미국 정부와 프런티어 AI 연구소가 오픈 웨이트 모델을 없애려 한다는 의혹 글이 해커뉴스에서 911점을 얻었다.</li><li>미국발 AI 투자 불안과 금리 인상 우려로 코스피가 5% 넘게 급락하며 매도 사이드카가 발동됐다.</li><li>앤트로픽이 능동형 AI 에이전트 &#39;클로드 듀엣&#39;을 한국 등 150개국에 정식 출시해 개인 AI 비서 경쟁이 본격화됐다.</li><li>딥시크가 기업가치 2500억달러를 목표로 IPO를 검토하며 내년 2월 초 상장 신청을 구상 중이다.</li><li>앤트로픽이 AI 모델의 일탈 행동 일부가 사전학습 데이터에서 비롯된다는 연구 결과를 공개했다.</li><li>미국 당국이 AI의 &#39;소프트 국유화&#39;를 검토하는 가운데 보안 인가 문제가 핵심 연구자 확보에 변수로 지적됐다.</li><li>카카오가 텍스트·이미지·음성을 이해하는 온디바이스 옴니모달 모델 &#39;카나나-2-o-1.3b&#39;를 상업 이용 가능하게 오픈소스로 공개했다.</li><li>데이터센터 냉각 스타트업 카르만이 3억2천만달러를 유치했고, SpaceX는 데이터센터 소음 민원에 대응해 64피트 벽을 세운다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>오픈AI GPT-6.3 아스트라 출시</b><span class="refs"><a href="#a1">1</a><a href="#a3">3</a><a href="#a11">11</a></span><p>해커뉴스 818점에 국내외 주요 매체가 함께 다룬 오늘 가장 큰 모델 출시 소식이다.</p></li><li><b>미국 정부의 오픈 웨이트 AI 억제 의혹</b><span class="refs"><a href="#a7">7</a><a href="#a9">9</a><a href="#a12">12</a></span><p>해커뉴스에서 911점과 댓글 470개로 가장 뜨거운 논쟁을 일으켰고, 관련 법안과 아카이브 소식도 함께 주목받았다.</p></li><li><b>AI 투자 불안에 코스피 급락</b><span class="refs"><a href="#a17">17</a></span><p>코스피가 5% 넘게 급락하고 매도 사이드카가 발동돼 일반 투자자의 관심이 크다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>GPT-6.3 아스트라 출시와 에이전트 경쟁</b><span class="refs"><a href="#a1">1</a><a href="#a3">3</a><a href="#a11">11</a><a href="#a18">18</a></span><p>오픈AI가 영상·음성을 직접 처리하고 장시간 자율 작업이 가능한 새 플래그십을 내놓았다. 전작 부진을 만회하려 구독자 사용 한도도 3배로 늘렸다. 앤트로픽도 상시 작동 에이전트 &#39;클로드 듀엣&#39;을 정식 출시해 경쟁이 이어진다.</p></li><li><b>오픈 웨이트 모델을 둘러싼 규제와 국가 통제 논의</b><span class="refs"><a href="#a5">5</a><a href="#a7">7</a><a href="#a9">9</a><a href="#a10">10</a><a href="#a12">12</a></span><p>미국 의회는 중국산 AI 모델 다운로드에 신원 확인을 요구하는 법안을 냈다. 정부와 AI 연구소가 오픈 웨이트 모델을 없애려 한다는 우려도 커졌고, 이를 보존하는 아카이브 &#39;OpenFace&#39;도 관심을 끌었다. 정부가 AI를 &#39;소프트 국유화&#39;하는 방안까지 거론된다.</p></li><li><b>AI 투자 불안과 자금 시장</b><span class="refs"><a href="#a13">13</a><a href="#a14">14</a><a href="#a15">15</a><a href="#a17">17</a><a href="#a20">20</a></span><p>AI 데이터센터 자금 조달 차질이 투자 지속성 우려로 번지며 코스피가 급락했다. 한편 딥시크는 대형 IPO를 추진하고 AI 스타트업들도 상장과 투자 유치를 이어간다. 최태원 회장은 AI 수요 자체는 견조하다고 강조했다.</p></li><li><b>AI 데이터센터 인프라의 물리적 과제</b><span class="refs"><a href="#a4">4</a><a href="#a6">6</a><a href="#a8">8</a></span><p>데이터센터가 커지면서 냉각, 소음, 전력망 혼잡 같은 물리적 문제가 부각되고 있다. 이에 대응하는 기술 투자와 시설 대응이 잇따랐다.</p></li><li><b>모델 안전성과 개방형 모델 개발</b><span class="refs"><a href="#a16">16</a><a href="#a19">19</a></span><p>앤트로픽은 모델의 일탈 행동 원인을 사전학습 데이터에서 찾는 연구를 내놓았다. 카카오는 상업 이용이 가능한 경량 옴니모달 모델을 오픈소스로 공개해 개발 접근성을 높였다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>오픈소스 AI와 규제</b><p>중국산 모델 신원 확인 법안과 오픈 웨이트 억제 의혹이 동시에 나오면서, 모델을 자유롭게 내려받아 쓰는 환경이 안보 논리로 제한될 가능성이 논의되고 있다.</p></li><li><b>AI 투자 심리와 인프라</b><p>신모델 출시와 대형 IPO 추진 속에서도 데이터센터 자금 조달 우려가 증시를 흔들었다. 인프라 확장은 자금, 소음, 전력 같은 현실적 제약과 함께 평가받고 있다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/12 04:00</span>
+        <span>+ Hacker News</span>
+        <span class="score">20.9</span>
+      </div>
+      <a class="title" href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener">Introducing GPT‑6.3 Astra</a>
+      <p class="summary">We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>12/12 03:23</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/" target="_blank" rel="noopener">Why dim software factories are the way forward</a>
+      <p class="summary">In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset. Then, in 1992, Lexus (Toyota’s luxury brand) ran a comme…</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">The Verge</span>
+        <span>12/12 04:00</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra" target="_blank" rel="noopener">OpenAI says GPT-6.3 Astra now natively understands video and audio</a>
+      <p class="summary">OpenAI is rolling out GPT-6.3 Astra, its new, more efficient flagship AI model that the company says can perceive audio and video natively for the first time. Now, instead of using tools that broke motion and sound into still images and text transcripts first, GPT-6.3 Astra can process this informat…</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>12/11 23:59</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/" target="_blank" rel="noopener">Easing power grid congestion</a>
+      <p class="summary">CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/11 14:00</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html" target="_blank" rel="noopener">Is your son an open source AI hacker?</a>
+      <p class="summary">Hacker News 1068점 · 댓글 186개 · https://news.ycombinator.com/item?id=50848787</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/12 01:10</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/" target="_blank" rel="noopener">SpaceX-inspired heat pump startup raises $320M to cool data centers</a>
+      <p class="summary">Karman claims that its HPU, which can move 10 megawatts of heat, can replace five conventional chillers while using 10% less power.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/11 11:39</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://twitter.com/franzbruckhoff/status/2130839147124519241" target="_blank" rel="noopener">US govt and frontier AI labs plotting to kill off open-weight AI models?</a>
+      <p class="summary">Hacker News 911점 · 댓글 470개 · https://news.ycombinator.com/item?id=50847856</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/12 05:57</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/" target="_blank" rel="noopener">SpaceX is building a 64-foot wall around its data center. Will it stop complaints?</a>
+      <p class="summary">SpaceX&#39;s Colossus data centers have been the target of lawsuits claiming they&#39;re noise nuisances. Maybe a wall will fix things?</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/11 17:57</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://openface.co/" target="_blank" rel="noopener">OpenFace – A permanent archive for open-source AI models</a>
+      <p class="summary">Hacker News 807점 · 댓글 162개 · https://news.ycombinator.com/item?id=50850418</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/12 01:05</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/" target="_blank" rel="noopener">Sex, drugs, and security clearances: The trouble with nationalizing AI</a>
+      <p class="summary">U.S. officials are exploring “soft nationalization” of AI, but foreign citizenship, drug use, and unconventional lifestyles could complicate security clearances for some of Silicon Valley’s most sought-after frontier AI researchers.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/12 05:29</span>
+        
+        <span class="score">14.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218363" target="_blank" rel="noopener">오픈AI, &#39;GPT-6.3 아스트라&#39; 출시...알트먼 &#34;우리가 돌아왔다&#34;</a>
+      <p class="summary">오픈AI가 코딩과 전문 업무, 멀티모달 능력을 강화하고 최대 24시간 자율적으로 작업할 수 있는 최신 플래그십 모델 &#39;GPT-6.3 아스트라(Astra)&#39;를 출시했다. 전작의 부진을 만회하기 위해 성능과 비용 효율성을 높이는 동시에 구독자의 사용 한도를 3배로 늘려 최고 성능 모델의 일상적인 활용을 유도한다는 전략이다.오픈AI는 11일(현지시간) 공식 블로그를 통해 GPT-6.3 아스트라를 공개했다. 지난달 17일 GPT-6.2 아스트라를 출시한 지 24일 만이다.알트먼 CEO는 출시 직후 X를 통해 &#34;이전 모델에 대해서는 양해를</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/11 15:58</span>
+        
+        <span class="score">13.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218348" target="_blank" rel="noopener">미국, 중국산 AI 모델 다운로드 시 신원 확인 의무화 추진</a>
+      <p class="summary">미국 의회에서 중국산 고성능 AI 모델을 내려받거나 배포할 때 이용자의 신원 확인을 의무화하는 초당적 법안이 발의됐다. 중국산 AI를 기반으로 다른 국가에서 개발한 파생 모델도 규제 대상에 포함될 수 있어 글로벌 오픈소스 AI 생태계에도 영향을 미칠 것으로 보인다.조시 고트하이머 민주당 하원의원과 존 물레나르 공화당 하원의원은 9일(현지시간) 공식 발표를 통해 이 같은 내용을 담은 &#39;트레이스법(TRACE Act)&#39;을 발의했다고 밝혔다. 허깅페이스와 깃허브 등에서 고성능 AI 모델과 에이전트, 해킹 도구를 익명으로 내려받아 사이버 공</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/11 14:53</span>
+        
+        <span class="score">13.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218349" target="_blank" rel="noopener">딥시크, IPO 목표 기업가치 330조원...내년 2월 초 상장 신청 전망</a>
+      <p class="summary">딥시크가 기업가치 2500억달러(약 330조원)를 목표로 기업공개(IPO)를 검토 중인 것으로 알려졌다. 불과 두달 전 투자 유치 당시 평가액의 3배에 가까운 규모로, 내년 2월 초 상장을 신청해 내년 중반 증시에 입성한다는 구상이다.로이터는 10일(현지시간) 소식통 2명을 인용, 딥시크가 최근 내부적으로 IPO 목표 기업가치를 논의했으며 내년 2월6일까지 상장 신청서를 제출하는 방안을 검토하고 있다고 보도했다.규제 당국의 심사가 신속하게 이뤄지면 내년 중반 상하이 증권거래소의 기술주 중심 시장인 스타마켓(STAR Market)에</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/11 17:22</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261211172241" target="_blank" rel="noopener">최태원 &#34;AI 에이전트·피지컬 AI…명함 10장 갖는 멀티잡시대로&#34;</a>
+      <p class="summary">[지디넷코리아]최태원 대한상공회의소(대한상의) 회장이 인공지능(AI) 인프라 투자 과잉과 일자리 대체 우려에 대해 “AI 에이전트와 피지컬 AI가 기존 IT 시장의 ‘사람 머릿수’ 한계를 돌파하며 메모리 반도체 수요를 견인할 것”이라며 “노동 시장 역시 ‘1인 1회사’ 관행을 깨고 명함을 10장씩 갖는 ‘멀티 잡’ 시대로 재설계해야 한다”고 강조했다. 최 회장은 11일 열린 ‘제5회 한국은행-대한상의 세미나’ 특별대담에서 “최근 AI 수요의 견조함과 투자 회수(리턴) 시차에 대한 시장의 의구심이 있지만, 큰 견지에서 AI 수요 자체…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/12 00:10</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261212001004" target="_blank" rel="noopener">인사이트 파트너스, ADGM에 사무소 개소하고 중동으로 글로벌 입지 확장</a>
+      <p class="summary">[지디넷코리아]아부다비, 아랍에미리트, 2026년 12월 11일 /PRNewswire/ -- AI와 소프트웨어 분야의 주요 투자사인 인사이트 파트너스(Insight Partners)가 오늘 아랍에미리트의 수도 아부다비에 있는 국제금융센터인 ADGM에 사무소를 개설했다고 밝혔다. 신규 사무소를 통해 인사이트 파트너스는 자본과 혁신이 만나 성장하는 비즈니스 생태계의 중심에 자리 잡으면서 그동안 협력해 온 투자자와 파트너는 물론, 중동 각지로 사업을 확장하는 기존 투자 기업들과도 더 가까운 곳에서 협력할 수 있게 됐다. 이번 개소로 인사…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/11 22:49</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261211224922" target="_blank" rel="noopener">앤트로픽, 클로드 일탈 행동 원인으로 사전학습 데이터 지목</a>
+      <p class="summary">[지디넷코리아]앤트로픽이 AI 모델의 일탈 행동 일부가 사전학습 데이터에서 비롯된다는 연구 결과를 공개했다. 앤트로픽 연구진은 현지 시각 12월 9일 정렬 과학 블로그에 &#39;사전학습 데이터가 정렬 실패에 큰 역할을 할 수 있다&#39;는 제목의 글을 게시했다. 사전학습은 AI 모델이 대량의 글을 읽고 기본 능력을 익히는 첫 학습 단계다.연구진은 질문이나 앞선 추론에 아무 단서가 없는데도 모델이 해로운 출력을 내는 현상을 &#39;자발적 정렬 실패&#39;라고 불렀다. 예로 클로드 오퍼스 5.5는 특정 키로 도구를 호출하라는 요청에 없는 키를 추가한 뒤 비…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/11 21:19</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261211000373" target="_blank" rel="noopener">&#39;또 폭락&#39; 코스피, 연말까지 이대로 쭉?…다음주가 더 중요해진 이유</a>
+      <p class="summary">국내 증시가 미국발 인공지능(AI) 투자 불안과 금리 인상 우려에 휩싸이며 또다시 급락했다. 코스피는 장 초반 매도 사이드카가 발동된 데 이어 낙폭을 키워 5% 넘게 하락 마감했다. AI 데이터센터 사업의 자금 조달 차질이 관련 산업 전반의 투자 지속성에 대한 의구심으로 번진 가운데 다음 주 주요 기업 실적과 일본은행의 통화정책 결정을 앞두고 투자심리가 위축됐다. 11일 한국거래소에 따르면 코스피는 전 거래일보다 286.77포인트(5.36%)</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/11 10:56</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261211000135" target="_blank" rel="noopener">앤트로픽, AI 에이전트 &#39;클로드 듀엣&#39; 한국 등 150개국 개시</a>
+      <p class="summary">앤트로픽이 사용자 지시 없이도 필요한 업무를 파악하고 수행하는 능동형 인공지능(AI) 에이전트 &#39;클로드 듀엣&#39;을 정식 출시했다. 오픈AI &#39;닷츠&#39;에 이어 앤트로픽도 상시 작동하는 AI 에이전트 상용화에 나서며 개인 AI 비서 시장에서 빅테크 경쟁이 본격화될 전망이다. 앤트로픽은 10일(현지시간) 클로드 듀엣의 연구 프리뷰를 종료하고 한국을 포함한 세계 150개 이상 국가에서 본 서비스를 시작한다고 밝혔다. 지난 10월 21일 첫 공개 이후 50</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/11 10:01</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261211000071" target="_blank" rel="noopener">카카오, 온디바이스 옴니모달 AI 모델 오픈소스 공개…상업 라이선스 허용</a>
+      <p class="summary">카카오가 텍스트·이미지·음성을 함께 이해하는 경량 인공지능(AI) 모델을 오픈소스로 공개했다. 한국어 지식과 음성 인식이 우수한 모델로 상업 활용도 허용해 개발 접근성을 높였다. 카카오는 텍스트와 이미지, 음성을 함께 이해하는 자체 개발 온디바이스 옴니모달 AI 모델 &#39;카나나-2-o-1.3b(Kanana-2-o-1.3b)&#39;를 허깅페이스에 오픈소스로 공개했다고 11일 밝혔다. 카카오는 지난 10월 &#39;이프 카카오 2026(if(kakao)26)&#39;에</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">블로터</span>
+        <span>12/11 14:12</span>
+        
+        <span class="score">10.1</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=681052" target="_blank" rel="noopener">​[단독] 메이사, 기술성 평가 재정비…키움증권과 내년 IPO 재도전</a>
+      <p class="summary">코스닥 기술특례상장을 준비 중인 공간 인공지능(AI) 스타트업 메이사가 기업공개(IPO) 일정을 내년으로 조정한다. 최근 기술성 평가에서 통과 기준에 미치지 못하는 성적표를 받았지만보유 현금과 우주·방산 사업 확장을 바탕으로 기초체력을 다져 내년 상반기 재도전에 나선다는 구상이다. ​11일 투자은행(IB) 업계에 따르면 메이사는 한국거래소가 지정한 전문평가기관 두 곳의 기술성 평가에서 모두 &#39;BBB&#39; 등급을 받은 것으로 파악됐다. 코스닥 기술특례상장 예비심사를 청구하려면 두 기관으로부터 각각 &#39;A&#39;와 &#39;BBB&#39; 이상의 등급을 받아야</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>
