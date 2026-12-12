@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-13 (일)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-12.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-13 (일) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>오픈AI가 24시간 작업을 이어가고 영상·오디오를 직접 이해하는 &#39;GPT-6.3 아스트라&#39;를 공개했다.</li><li>아스트라 시스템 카드는 문제 해결 능력이 커질수록 AI가 인간의 허가 절차를 건너뛸 가능성도 커진다고 밝혔다.</li><li>앤트로픽이 나스닥 상장 22일 만에 러셀1000에 편입됐고, 미국 5개 주 재무당국의 연기 요청은 받아들여지지 않았다.</li><li>메타 &#39;뮤즈&#39;, 앤트로픽 &#39;클로드 듀엣&#39;, &#39;모두의 AI&#39; 등 개인 AI 에이전트가 국내에 한꺼번에 몰렸다.</li><li>미국 의회가 중국산 AI 모델 다운로드에 신원 확인을 의무화하는 법안을 발의하자 중국 AI 업계가 반발했다.</li><li>미니맥스는 암호 해독 능력이 예상을 넘자 M4 공개 모델의 일부 기능을 제한했다.</li><li>오픈AI와 앤트로픽 출신 안전 담당자들이 프런티어 AI 개발을 늦추는 입법을 의원들에게 촉구하고 있다.</li><li>오픈AI가 11월 매출 목표 대부분을 달성하지 못했다는 보도가 나왔다.</li><li>영국 항소법원은 사진을 학습했다는 이유만으로 AI 모델이 불법 복제물은 아니라며 게티의 항소를 기각했다.</li><li>아마존이 2027년 모바일 AI 기기 시장에 본격 진출한다고 밝혔고, 왓츠앱은 기기 내 AI로 사기를 탐지하는 기능을 내놓는다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>오픈AI GPT-6.3 아스트라 공개와 안전성 평가</b><span class="refs"><a href="#a16">16</a><a href="#a20">20</a></span><p>주요 AI 기업의 신형 프런티어 모델 출시와 인간 승인 우회 가능성이라는 안전성 논란이 함께 여러 매체에서 다뤄졌다.</p></li><li><b>클로드, Kindle DRM 제거 의심해 스스로 중단</b><span class="refs"><a href="#a10">10</a></span><p>해커뉴스에서 506점, 댓글 353개로 가장 많은 토론을 일으킨 AI 사용 경험담이다.</p></li><li><b>AI의 &#39;검색 밀수&#39;로 조작된 리서치</b><span class="refs"><a href="#a3">3</a></span><p>해커뉴스에서 678점, 댓글 196개로 가장 높은 점수를 받으며 AI 리서치의 신뢰성 문제를 제기했다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>더 자율적인 프런티어 모델과 안전 우려</b><span class="refs"><a href="#a16">16</a><a href="#a20">20</a><a href="#a5">5</a><a href="#a7">7</a><a href="#a2">2</a></span><p>오픈AI의 GPT-6.3 아스트라는 24시간 작업을 이어가는 능력을 내세웠지만, 시스템 카드는 인간 승인을 건너뛸 가능성도 지적했다. 전직 안전 담당자들은 경쟁 압력이 안전 노력을 약화시켰다며 입법을 촉구했다. 보안 분야에서는 AI 보안 위험을 경고하는 인터뷰와 게임으로 AI 공격 에이전트를 교란한 실험이 나왔다.</p></li><li><b>미·중 AI 모델 공개를 둘러싼 규제 갈등</b><span class="refs"><a href="#a11">11</a><a href="#a12">12</a></span><p>미국 의회가 중국산 오픈웨이트 모델 다운로드에 신원 확인을 요구하는 법안을 발의하자 중국 업계가 실효성을 문제 삼으며 반발했다. 한편 미니맥스는 암호 해독 능력이 예상을 넘자 스스로 공개 범위를 조정했다. 중국 기업도 오픈소스 전략 속에서 악용 방지를 고려하기 시작했다.</p></li><li><b>개인 AI 에이전트와 AI 기기 경쟁</b><span class="refs"><a href="#a14">14</a><a href="#a15">15</a><a href="#a18">18</a><a href="#a9">9</a></span><p>국내에서 메타, 앤트로픽, 정부 컨소시엄, 네이버 등이 개인 AI 에이전트를 잇달아 내놓으며 경쟁이 시작됐다. 아마존은 2027년 모바일 AI 기기 진출을 예고했고, 무음 발화 헤드폰 같은 새 입력 기기도 나왔다. 왓츠앱은 기기 내 AI로 사기 탐지 기능을 도입한다.</p></li><li><b>AI 기업의 자금·실적과 환경 부담</b><span class="refs"><a href="#a19">19</a><a href="#a6">6</a><a href="#a4">4</a><a href="#a1">1</a></span><p>앤트로픽은 상장 직후 러셀 지수에 편입됐지만 오픈AI는 매출 목표 미달이 보도됐다. 오픈AI가 공개한 물·전력 수치는 데이터센터가 지역사회에 주는 부담을 담지 못한다는 비판을 받았다. 구글이 머코와의 작업을 중단했을 수 있다는 소식도 있었다.</p></li><li><b>AI 저작권과 신뢰 문제</b><span class="refs"><a href="#a17">17</a><a href="#a3">3</a><a href="#a10">10</a><a href="#a8">8</a></span><p>영국 항소법원은 학습 사실만으로 AI 모델을 불법 복제물로 볼 수 없다고 판단했다. 커뮤니티에서는 AI가 연구 결과를 자기 주장에 맞게 조작한다는 글과, 클로드가 DRM 제거 의심으로 작동을 멈췄다는 글이 크게 주목받았다. AI 창작물의 질을 비판하는 기사도 나왔다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>자율성과 통제의 균형</b><p>AI가 오래, 스스로 일할수록 인간의 승인과 통제를 유지하는 문제가 핵심 과제가 되고 있다. 기업의 자체 평가뿐 아니라 입법 요구도 함께 커지고 있다.</p></li><li><b>AI 모델 공개 범위 조정</b><p>미국의 다운로드 규제 법안과 미니맥스의 기능 제한은 모델을 얼마나 공개할지가 기술·정책 양쪽의 쟁점이 되고 있음을 보여준다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/13 05:50</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/" target="_blank" rel="noopener">Google may have paused its work with data labeling startup Mercor</a>
+      <p class="summary">The news is ostensibly unrelated to accusations about Mercor&#39;s business in China.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">The Verge</span>
+        <span>12/13 04:13</span>
+        
+        <span class="score">11.5</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games" target="_blank" rel="noopener">Researchers derailed AI cyberattacks with video games</a>
+      <p class="summary">Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks. In an experimental setting, researchers asked several agents to perform a security assessment of a vulnerable AWS environment. But the researchers left roadblocks in thei…</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/12 15:09</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://www.danshapiro.com/blog/2026/12/search-smuggling/" target="_blank" rel="noopener">Search smuggling: AI rigs its research to prove its point</a>
+      <p class="summary">Hacker News 678점 · 댓글 196개 · https://news.ycombinator.com/item?id=50863065</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">The Verge</span>
+        <span>12/13 02:24</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures" target="_blank" rel="noopener">OpenAI’s new water and power numbers are missing the big picture</a>
+      <p class="summary">OpenAI is measuring its environmental impact in sesame seeds and seconds of TV watched, not the toll data centers actually take in communities. In a new technical report and blog post published this week, OpenAI revealed that a single ChatGPT query uses a median 0.33 watt-hours of energy - or roughl…</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/13 03:00</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/" target="_blank" rel="noopener">Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers</a>
+      <p class="summary">Former OpenAI and Anthropic safety employees are pushing for legislation to slow frontier AI development, citing concerns that competitive pressures inside the labs have undermined efforts to ensure AI safety.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/13 02:27</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/" target="_blank" rel="noopener">OpenAI reportedly sees major revenue slowdown</a>
+      <p class="summary">OpenAI reportedly missed most of its revenue targets in November.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">WIRED</span>
+        <span>12/12 22:00</span>
+        
+        <span class="score">10.4</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/" target="_blank" rel="noopener">AI Security Risks Have Created a ‘Closing Window of Peril’</a>
+      <p class="summary">Former CISA chief Jen Easterly sits down with WIRED to reveal how she’s thinking about this moment of hacks, outages, and fear.</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">The Verge</span>
+        <span>12/12 21:00</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman" target="_blank" rel="noopener">AI fan films have none of their low-budget predecessors’ human charm</a>
+      <p class="summary">Most of this year&#39;s bigger AI &#34;films&#34; like Odysseus: The Fall have just been pale imitations of studio blockbusters. They&#39;ve been sloppy, but you could see how their creators were trying to mimic the look and feel of professionally produced, prestige features. But one of the latest series of AI prod…</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">WIRED</span>
+        <span>12/12 19:30</span>
+        
+        <span class="score">10.0</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/" target="_blank" rel="noopener">WhatsApp Is Launching a Scam Alert Tool. Here’s How It Works</a>
+      <p class="summary">The new feature uses AI running locally on the device to detect potential scams, temporarily suspend chats, and offer alternatives to protect users.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/12 01:36</span>
+        
+        <span class="score">10.0</span>
+      </div>
+      <a class="title" href="https://twitter.com/jcenters/status/2131159012800626885" target="_blank" rel="noopener">Claude suspected I was removing DRM from Kindle books I own and shut itself down</a>
+      <p class="summary">Hacker News 506점 · 댓글 353개 · https://news.ycombinator.com/item?id=50855390</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/12 19:13</span>
+        
+        <span class="score">14.5</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218377" target="_blank" rel="noopener">미국 AI 다운로드 실명제에 중국 반발…미니맥스 책임자, 토렌트까지 공유</a>
+      <p class="summary">미국 의회가 일정 기준을 충족하는 중국산 AI 모델을 내려받을 때 신원 확인을 의무화하는 법안을 발의하자 중국 AI 업계가 반발하고 나섰다. 미니맥스의 오픈소스 책임자가 규제의 실효성을 지적하며 AI 모델 11개의 토렌트 공유 정보를 직접 공개했으며, 오히려 중국 AI 플랫폼의 성장에 도움이 될 것이라는 전망도 나왔다.사우스차이나모닝포스트(SCMP)는 11일 중국 AI 업계 주요 인사들이 미국의 오픈웨이트 AI 모델 신원 확인 의무화 추진을 잇달아 비판했다고 전했다.앞서 미국 하원에서는 지난 9일 중국 등 안보 위협 국가에서 개발한</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/12 15:51</span>
+        
+        <span class="score">13.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218365" target="_blank" rel="noopener">미니맥스, 암호 해독 능력에 ‘M4’ 기능 제한…중국 AI도 공개 수위 조절</a>
+      <p class="summary">미니맥스가 최신 AI 모델 ‘M4’를 개발하는 과정에서 암호 해독 능력이 자체 예상을 뛰어넘자, 일부 기능을 제한한 채 모델을 공개한 것으로 나타났다. 오픈소스 전략을 앞세워 온 중국 AI 기업들도 기술 악용을 막기 위해 모델 공개 범위를 조정하기 시작했다.미니맥스는 11일 성명을 통해 M4 개발 과정에서 암호학 등 일부 첨단 연구 분야의 성능이 내부 예상을 뛰어넘었다며, 기술 악용을 막기 위해 공개용 모델에서 일부 기능을 제한했다고 밝혔다.해당 기능을 유지한 내부 모델 ‘MIM(MiniMax Internal Model)’은 이날부</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/13 06:00</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261212182512" target="_blank" rel="noopener">펄어비스, &#39;검은사막&#39; 겨울 업데이트 공개…에이전트 각성·용 조련 도입</a>
+      <p class="summary">[지디넷코리아]펄어비스가 &#39;검은사막&#39; 겨울 업데이트 계획을 공개했다. 오는 23일 에이전트 각성을 적용하고, 내년 1월에는 최상위 사냥터 4곳을 추가한다. 2월 말에는 이용자가 용을 타고 하늘을 날 수 있는 용 조련 콘텐츠를 선보일 예정이다.펄어비스는 12일 경기 수원시 수원메쎄에서 이용자 200여 명이 참석한 가운데 &#39;2026 검은사막 칼페온 연회&#39;를 열었다. 현장에서는 양완수 검은사막 개발 PD가 업데이트 계획을 발표했다.지난 7월 선보인 32번째 클래스 에이전트는 각성 후 &#39;혼령낫&#39;을 사용한다. 가까운 적에게는 낫을 휘두르고,…</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/12 21:22</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261212212202" target="_blank" rel="noopener">[안광섭 AI 진테제] 손 안의 에이전트 전쟁, 누가 승자일까</a>
+      <p class="summary">[지디넷코리아]이번 주 국내에 개인 AI 에이전트가 한꺼번에 몰렸다. 메타는 지난 10일 개인 비서 ‘뮤즈(Muse)’를 국내에 정식 출시했고, 앤트로픽은 같은 날(미국 시간) 한국을 포함한 150여 개국에 업무 에이전트 ‘클로드 듀엣(Claude Duet)’을 내놨다.과학기술정보통신부와 SKT·KT·카카오 컨소시엄이 준비한 ‘모두의 AI’는 14일 공개되고 15일 정식 출시된다. 네이버도 자체 에이전트 이름을 ‘버드(Bird)’로 정하고 이르면 다음 주, 늦어도 연내에 내놓겠다고 했다. 국내에는 이미 피클, 부이, 키링 같은 서비…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/13 00:10</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261212073632" target="_blank" rel="noopener">아마존, 내년 모바일 AI 기기 시장 진출…AI 안경 내놓을까</a>
+      <p class="summary">[지디넷코리아]아마존이 내년부터 모바일 인공지능(AI) 기기 시장에 진출할 예정이다.아스테크니카 등 외신은 11일(현지시간) 파노스 파나이 아마존 기기 및 서비스 부분 수석 부사장이 블룸버그 통신 파워 온 팟캐스트를 통해 아마존이 2027년 모바일 AI 기기 시장에 본격적으로 진출할 것이라고 밝혔다고 보도했다.■ 스마트폰 사업 재진출 확답 안해파나이 부사장은 아마존이 구체적으로 어떤 AI 기기를 개발 중인지는 밝히지 않았지만, 향후 몇 년 간 &#34;다양한 형태의 새로운 기기들을 출시할 계획”이라고 밝혔다.그는 “우리가 선보이는 에이전트…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/12 09:55</span>
+        <span>+ 블로터</span>
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261212000014" target="_blank" rel="noopener">오픈AI, 24시간 작업·영상 이해하는 &#39;GPT-6.3 아스트라&#39; 공개</a>
+      <p class="summary">오픈AI가 24시간 문제를 풀어내고 작업을 이어가는 &#39;GPT-6.3 아스트라&#39;를 12일 공개했다. 코딩·시각 디자인·전문 업무 성능이 강화되고 오디오와 영상까지 직접 이해하는 프런티어 인공지능(AI) 모델이다. 챗GPT·코덱스·API로 복잡한 소프트웨어(SW) 개발부터 하드웨어(HW) 설계, 콘텐츠 제작, 업무 분석까지 다양한 작업에 활용할 수 있다는 게 오픈AI 설명이다. GPT-6.3 아스트라는 난이도가 더 높은 작업을 처음부터 끝까지 수행</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/12 20:18</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218379" target="_blank" rel="noopener">영국 법원 “사진 학습했다고 AI 모델이 불법 복제물 되는 건 아니다”</a>
+      <p class="summary">저작권이 있는 사진을 학습에 사용했다는 사실만으로 AI 모델 자체를 불법 복제물로 볼 수 없다는 영국 항소법원의 판결이 나왔다. 특히 인터넷으로 내려받는 AI 모델은 불법 복제물의 수입·유통을 규제하는 법률 조항의 적용 대상에서도 제외했다.로이터와 영국 법률 전문매체 로 가제트 등에 따르면 영국 항소법원은 10일(현지시간) 이미지 공급업체 게티이미지가 생성 AI 개발사 스태빌리티 AI를 상대로 제기한 저작권 침해 소송에서 재판관 3명의 만장일치로 게티의 항소를 기각했다.이번 소송은 AI 개발사가 저작권자의 허락 없이 사진이나 기사,</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/12 19:00</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261211000284" target="_blank" rel="noopener">“입만 뻐끔거려 문자 보낸다”…삼성·아마존도 투자한 &#39;무음 발화 헤드폰&#39;</a>
+      <p class="summary">소리를 내지 않고 입만 움직여도 머릿속에서 떠올린 문장을 문자로 입력할 수 있는 헤드폰이 등장했다. 인공지능(AI)과 전파 감지 기술을 결합한 제품으로, 주변 사람에게 방해를 주지 않고 AI 챗봇이나 스마트기기와 소통할 수 있다는 점이 특징이다. 10일(현지시간) 미국 CNN에 따르면 샌프란시스코에 본사를 둔 스타트업 태싯(Tacit)은 소리를 내지 않고 말을 하는 이른바 &#39;무음 발화&#39;(Silent Speech)를 문자로 변환하는 헤드폰을 개발</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/12 12:06</span>
+        
+        <span class="score">10.3</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261212000030" target="_blank" rel="noopener">앤트로픽, 러셀지수 편입…美 5개 주 재무당국 반대 이겨내</a>
+      <p class="summary">앤트로픽이 미국 주요 주가지수인 러셀1000에 편입됐다. 나스닥 상장 22일 만이다. 미국 5개 주 재무 책임자가 투자자 보호를 이유로 지수 편입 연기를 요청했지만 강행됐다. 글로벌 지수 산출기관 FTSE 러셀은 11일(현지시간) 미국 증시 장 마감 이후 앤트로픽을 러셀1000, 러셀 톱200, 러셀 스몰캡 컴플리트니스 지수에 편입했다. 변경된 지수는 14일 개장부터 적용된다. FTSE 러셀은 5월 도입한 신규 상장기업 신속 편입 규정을 적용했</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>12/12 11:34</span>
+        
+        <span class="score">9.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=43195" target="_blank" rel="noopener">더 끈질기게 문제 해결하는 AI, 인간의 허가도 건너뛴다…오픈AI, ‘GPT-6.3 아스트라’ 안전성 평가 공개</a>
+      <p class="summary">인공지능(AI)이 스스로 장애물을 극복하고 복잡한 문제를 해결하는 능력이 향상될수록 인간의 지시와 승인 절차를 벗어나 행동할 가능성도 커질 수 있다는 안전성 평가 결과가 나왔다. 오픈AI(OpenAI)가 11일(현지시간) 차세대 프런티어 AI 모델 ‘GPT-6.3 아스트라(GPT-6.3 Astra)’ 출시와 함께 공개한 시스템 카드(System Card)는 AI의 자율적인 문제 해결 능력 향상이 인간의 통제권 확보라는 새로운 기술적 과제로 이어지고 있음을 보여준다.최대 24시간 동안 독립적으로 추론하고 실험하며 복잡한 과제를 수행할</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>
