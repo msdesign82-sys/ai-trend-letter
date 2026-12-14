@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-15 (화)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
+  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-14.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-15 (화) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>구글이 이메일·일정을 관리하고 먼저 알려주는 개인용 제미나이 에이전트를 한국 등 4개국에 무료 출시했다.</li><li>OpenAI가 GPT-6.1 Terra 기반 &#39;스카이다이브&#39;로 ChatGPT가 맥을 실시간으로 보고 조작하도록 했다.</li><li>DeepSeek-v4.1-Flash-1214가 해커뉴스에서 1705점을 받으며 큰 관심을 끌었다.</li><li>퍼플렉시티가 엔비디아 참여로 350억 달러 가치에 투자를 유치했고, 기업용 AI 전환이 성과를 내고 있다.</li><li>미국 AI 데이터센터 건설이 전력난과 지역 반발, 인허가에 이어 자금 조달 문제까지 겪고 있다.</li><li>미국이 추진하는 매치법 등 수출규제 강화에 네덜란드가 반대 입장을 전달할 계획이어서 ASML이 갈등에 휘말렸다.</li><li>화웨이는 미국 규제에도 자체 칩과 소프트웨어로 내년 중국 AI 모델이 10조 매개변수에 이를 것이라 전망했다.</li><li>삼성전자의 리벨리온 약 2억 달러 투자 검토와 수출입은행의 딥엑스 200억 원 투자로 국내 AI 반도체 팹리스에 자금이 몰린다.</li><li>개인정보위 간담회에서 카카오는 AI 에이전트 시대에 맞는 개인정보 법체계 정비를 요청했다.</li><li>애플이 Apple Watch를 상시 청취 기기로 만들 Siri Recap과 Live Rewind의 공개를 미뤘다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>DeepSeek-v4.1-Flash-1214 공개</b><span class="refs"><a href="#a10">10</a></span><p>해커뉴스 1705점, 댓글 748개로 오늘 목록에서 커뮤니티 반응이 가장 컸다.</p></li><li><b>구글 개인용 제미나이 에이전트 출시</b><span class="refs"><a href="#a6">6</a><a href="#a12">12</a></span><p>TechCrunch와 WIRED 등 여러 매체가 다뤘고 한국 포함 4개국에 무료로 제공돼 국내 관심도 높다.</p></li><li><b>OpenAI ChatGPT 맥 제어 기능 &#39;스카이다이브&#39;</b><span class="refs"><a href="#a3">3</a><a href="#a7">7</a></span><p>ChatGPT가 컴퓨터를 직접 조작한다는 점에서 대중적 관심이 크고 The Verge 등 주요 매체가 다뤘다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>컴퓨터를 직접 쓰는 AI 에이전트 경쟁</b><span class="refs"><a href="#a3">3</a><a href="#a6">6</a><a href="#a7">7</a><a href="#a12">12</a><a href="#a17">17</a><a href="#a19">19</a></span><p>구글은 이메일·일정을 관리하는 개인용 에이전트를 한국 등 4개국에 내놨고, OpenAI는 ChatGPT가 맥을 직접 조작하는 스카이다이브를 선보였다. 사용자를 대신해 행동하는 에이전트가 주력 제품이 되면서 사용자 확보 경쟁이 벌어지고 있다. 폐쇄망용 에이전트(라온피플)와 제약업계의 업무 도입도 같은 흐름이다.</p></li><li><b>AI 반도체 지정학과 국내외 칩 투자</b><span class="refs"><a href="#a13">13</a><a href="#a15">15</a><a href="#a16">16</a><a href="#a18">18</a></span><p>미국의 수출규제 강화 움직임이 ASML 등 장비업체를 끌어들이고 있다. 화웨이는 규제 속에서도 자체 칩으로 초대형 모델을 지원하겠다는 구상을 밝혔다. 국내에서는 삼성전자와 수출입은행이 AI 팹리스에 투자하며 대응하고 있다.</p></li><li><b>AI 인프라 확장의 현실적 제약</b><span class="refs"><a href="#a5">5</a><a href="#a20">20</a></span><p>미국 데이터센터 건설이 전력 부족, 지역 반발, 인허가 규제에 이어 자금난까지 겪으며 투자 수익성 우려가 커지고 있다. 반면 퍼플렉시티는 기업용 AI 전환으로 큰 투자를 유치했다. 인프라 수요와 자금 조달 사이의 긴장이 드러난다.</p></li><li><b>새 모델 공개와 오픈웨이트 흐름</b><span class="refs"><a href="#a10">10</a><a href="#a11">11</a></span><p>DeepSeek 새 모델이 커뮤니티에서 큰 반응을 얻었고, 이디오그램은 93억 매개변수 오픈웨이트 이미지 모델을 공개했다. 개발자가 직접 쓸 수 있는 모델 공개가 이어지고 있다.</p></li><li><b>AI 시대의 개인정보·안전·불안</b><span class="refs"><a href="#a4">4</a><a href="#a8">8</a><a href="#a9">9</a><a href="#a14">14</a></span><p>AI 에이전트 등장으로 기존 개인정보 보호 법체계에 한계가 있다는 요청이 나왔다. 애플은 상시 청취 기능 출시를 고객 의견을 반영해 미뤘다. 한편 AI 불안에 대한 개인적 고민이 커뮤니티에서 활발히 논의되고, 프런티어 AI 통제 상실 위험을 보험으로 다루자는 논의도 있다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>에이전트 시대의 신뢰와 규제</b><p>AI가 사용자 대신 판단하고 행동하는 단계로 가면서 개인정보 보호 체계와 상시 청취 기능 같은 신뢰 문제가 제품 출시와 제도 논의의 중심이 되고 있다.</p></li><li><b>AI 경쟁의 병목은 인프라와 공급망</b><p>모델과 에이전트 경쟁이 뜨거워도 전력, 자금, 수출규제 같은 물리적·정책적 제약이 성장 속도를 좌우할 수 있음이 기사에서 읽힌다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/15 05:00</span>
+        
+        <span class="score">13.6</span>
+      </div>
+      <a class="title" href="https://openai.com/index/norad-tracks-santa-2026" target="_blank" rel="noopener">OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”</a>
+      <p class="summary">Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>12/15 03:07</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/" target="_blank" rel="noopener">The AI clone economy</a>
+      <p class="summary">This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. In October, I had a lovely yet unsettling phone call with Brian Michel, a semi-retired nephrologist (that is, a doctor who works on kidneys), from his home in New…</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/15 03:00</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener">Meet Skydive</a>
+      <p class="summary">Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/15 03:00</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/is-insurance-the-answer" target="_blank" rel="noopener">Is insurance the answer?</a>
+      <p class="summary">Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/15 05:41</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/" target="_blank" rel="noopener">Perplexity raises at $35 billion valuation with participation from Nvidia</a>
+      <p class="summary">Perplexity&#39;s pivot to enterprise AI is working.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/15 02:00</span>
+        <span>+ WIRED</span>
+        <span class="score">13.1</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/" target="_blank" rel="noopener">Google’s new Gemini agent takes on Muse and Instinct</a>
+      <p class="summary">Google is making the new Gemini agent available to users in the U.S., Canada, Australia, and South Korea.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">The Verge</span>
+        <span>12/15 04:00</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use" target="_blank" rel="noopener">OpenAI claims ChatGPT will use your computer faster than you can with Skydive</a>
+      <p class="summary">OpenAI is rolling out a big upgrade to ChatGPT&#39;s macOS desktop app, saying it can now control your computer to get things done &#34;in a fraction of the time it would take a human.&#34; It&#39;s calling the speedier interface Skydive, and it operates using OpenAI&#39;s new GPT-6.1 Terra model, allowing it to click…</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">The Verge</span>
+        <span>12/15 03:16</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind" target="_blank" rel="noopener">Apple is delaying Siri Recap and Live Rewind</a>
+      <p class="summary">Apple is delaying Siri Recap and Live Rewind, two features that would&#39;ve let users turn the Apple Watch Series 12 and Ultra 4 into always-listening devices. &#34;We are delaying the public release of Siri Recap and Live Rewind while we continue to refine them and address feedback from customers and the…</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/14 23:50</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://news.ycombinator.com/item?id=50890747" target="_blank" rel="noopener">Ask HN: How do you deal with AI anxiety?</a>
+      <p class="summary">Hacker News 479점 · 댓글 606개 · https://news.ycombinator.com/item?id=50890747</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/14 21:40</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener">DeepSeek-v4.1-Flash-1214</a>
+      <p class="summary">Hacker News 1705점 · 댓글 748개 · https://news.ycombinator.com/item?id=50889013</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/14 16:25</span>
+        
+        <span class="score">14.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218439" target="_blank" rel="noopener">[AI 모델 신작] 아이디오그램의 이미지 모델·자이프라의 확산 LLM 등 5종</a>
+      <p class="summary">■ 이디오그램, 93억 매개변수 오픈웨이트 이미지 생성·편집 모델 출시이미지 생성 전문 이디오그램은 93억개 매개변수 규모의 오픈웨이트 모델 &#39;이디오그램 4.6 데브(Ideogram 4.6 Dev)&#39;를 출시했다.텍스트를 입력해 이미지를 생성하는 것은 물론, 자연어 지시로 기존 이미지를 수정하는 편집 작업도 지원한다. 개발자가 자체 환경에서 모델을 실행하고 이미지 생성 서비스에 활용할 수 있도록 가중치를 공개했다.Introducing our new open image model: Ideogram 4.6 Dev.It&#39;s a 9B dif</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/15 05:50</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218445" target="_blank" rel="noopener">구글, 개인용 &#39;제미나이 에이전트&#39; 무료 출시...한국 등 4개국 우선 제공</a>
+      <p class="summary">구글이 이메일과 일정을 관리하고 사용자가 지시하지 않아도 필요한 일을 먼저 알려주는 개인용 AI 에이전트를 출시했다. 한국을 포함한 4개국에 무료로 우선 제공하는 것으로, 메타의 &#39;뮤즈(Muse)&#39;와 오픈AI의 &#39;닷츠(Dots)&#39; 등 개인용 AI 에이전트는 물론 국내 &#39;모두의 AI&#39;와도 사용자 확보 경쟁을 벌이게 됐다.구글은 14일(현지시간) 공식 블로그를 통해 새로운 개인용 &#39;제미나이 에이전트(Gemini agent)&#39;를 미국과 캐나다, 호주, 한국에 출시한다고 발표했다.조시 우드워드 구글 제미나이 앱 담당 부사장은 이번 출시가</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/14 11:53</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218402" target="_blank" rel="noopener">화웨이 &#34;중국 AI 모델, 내년 10조 매개변수 시대 진입&#34;</a>
+      <p class="summary">화웨이가 내년 중국의 대규모 AI 모델이 10조개 매개변수 규모로 성장할 것이라고 전망했다. 미국의 첨단 AI 반도체 수출 규제에도 자체 AI 칩과 소프트웨어를 기반으로 초대형 모델의 사전 학습까지 지원하겠다는 구상이다.IT홈에 따르면, 장시웨이 화웨이 부사장 겸 컴퓨팅 사업부 사장은 12일 베이징에서 열린 &#39;2026 어센드(Ascend) 오픈소스 소프트웨어 컨퍼런스&#39;에서 &#34;내년에는 중국 AI 모델의 매개변수 규모가 1조개에서 10조개 수준으로 빠르게 확대될 것&#34;이라고 밝혔다.현재 매개변수 규모가 공개된 중국 AI 모델 중 가장 큰</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/14 19:05</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261214184417" target="_blank" rel="noopener">최수연 &#34;세제 혜택&#34;·정신아 &#34;AI 규제 정비&#34;…개보위원장 만난 플랫폼 대표들</a>
+      <p class="summary">[지디넷코리아]최수연 네이버 대표가 개인정보 유출 사고를 예방하기 위해 투자하는 기업에 세제 혜택을 제공해달라고 정부에 제안했다. 정신아 카카오 대표는 이용자를 대신해 판단하고 행동하는 인공지능(AI) 에이전트의 등장으로 기존 개인정보 보호 법체계를 적용하는 데 한계가 있다며 제도 개선을 요청했다.개인정보보호위원회는 14일 오전 서울 중구 한국프레스센터에서 주요 플랫폼 기업 최고경영자(CEO)들과 정책 소통 간담회를 열고 개인정보 유출 예방과 AI 시대 개인정보 보호 방안을 논의했다.이날 간담회에는 송경희 개인정보위원장을 비롯해 최…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/14 17:52</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261214162400" target="_blank" rel="noopener">삼성전자, 리벨리온 투자 검토에 차세대 &#39;R200&#39; 칩 파운드리 향방 주목</a>
+      <p class="summary">[지디넷코리아]삼성전자가 국내 인공지능(AI) 반도체 팹리스(반도체 설계 전문) 리벨리온에 지분 투자를 검토하면서, 차세대 칩 ‘R200’를 제조할 파운드리(반도체 위탁생산) 향방에 관심이 쏠린다. 업계에서는 삼성전자가 스타 팹리스로 성장이 예상되는 리벨리온을 미래 고객으로 확보하는 것이 이번 투자의 핵심이라고 분석한다.14일 업계에 따르면 삼성전자는 전략적 벤처 투자조직인 삼성카탈리스트펀드(SCF)를 통해 약 2억달러(약 2655억원)를 투자하는 방안을 검토 중이다. 국내외 벤처캐피털 투자분 1억달러를 더하면 유치 규모는 총 3억…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/14 17:51</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261214174542" target="_blank" rel="noopener">수출입은행, 온디바이스 AI 반도체 기업 딥엑스에 200억원 투자</a>
+      <p class="summary">[지디넷코리아]한국수출입은행이 국내 온디바이스 인공지능(AI) 팹리스(반도체 설계전문) 딥엑스에 200억원을 직접 투자한다고 14일 밝혔다. 수출입은행은 이번 투자로 딥엑스의 차세대 AI 반도체 개발과 글로벌 수출 확대를 뒷받침할 계획이다.2018년 설립된 딥엑스는 로봇과 산업용 장비 등에 탑재하는 저전력 AI 반도체를 독자 설계하는 팹리스 기업이다. 현재 1세대 주력 제품 &#39;DX-M1&#39;을 삼성전자 파운드리의 5nm(나노미터, 10억분의 1m) 공정에서 양산하며 상용화 성과를 내고 있다.이번 투자를 계기로 수출입은행의 AI 분야 금…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/14 16:00</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261214000298" target="_blank" rel="noopener">제약업계, 품질관리·인허가에 AI 전면배치…실무AX &#39;박차&#39;</a>
+      <p class="summary">제약업계가 규제 대응·전사 업무에 인공지능(AI)을 전면 배치하며 일하는 방식을 바꾸고 있다. 포장·설비 관제 등 공장 자동화에 머물던 AI 전환(AX)이 본사 핵심 운영 영역으로 확산하는 모습이다. 14일 관련업계에 따르면 보령은 최근 미국의 제약사 특화 AI 운용체계(OS) 개발사 케이론 플랫폼을 전사 업무에 도입하고, 지분 투자도 병행하기로 했다. 사업전략 조직이 프로젝트를 직접 주도해 연구개발(R&amp;D)부터 허가, 사업 운영 등 전 과정으</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">블로터</span>
+        <span>12/15 03:52</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=681363" target="_blank" rel="noopener">ASML, 미중 수출규제 갈등에 휘말려…G20서 논의 전망</a>
+      <p class="summary">네덜란드가 미국 플로리다에서 열리는 주요 20개국(G20) 정상회의를 계기로 자국 반도체 장비업체인 ASML의 중국 사업에 타격을 줄 수 있는 도널드 트럼프 행정부의 수출규제 강화 방안에 반대 입장을 전달할 계획이다.14일(현지시간) 경제전문 매체 CNBC에 따르면 ASML은 미국이 중국의 인공지능(AI) 반도체 개발을 차단하기 위해 추진 중인 ‘하드웨어 기술 통제 다자간 동조법(MATCH·매치법)’의 영향을 직접적으로 받을 것으로 전망된다. ASML의 극자외선(EUV) 노광장비는 엔비디아를 비롯한 주요 반도체 기업들의 첨단 AI</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>12/14 21:56</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=43219" target="_blank" rel="noopener">폐쇄망에서도 AI가 코드 작성·실행·검증…라온피플, ‘하이펜 데스크톱’ 출시</a>
+      <p class="summary">라온피플(대표 이석중)이 외부 인터넷 연결이 제한된 기업 환경에서도 인공지능(AI)을 활용해 소프트웨어를 개발하고 업무를 자동화할 수 있는 AI 에이전트 ‘하이펜 데스크톱(Hi FENN Desktop)’을 14일 출시했다.하이펜 데스크톱은 임직원 PC에 설치돼 자연어 명령을 기반으로 작업 계획 수립부터 파일 분석, 코드 작성·실행·검증까지 수행한다. 사내 GPU 서버에서 AI 모델을 구동해 소스 코드와 업무 데이터를 외부로 전송하지 않고 활용할 수 있어 반도체·금융·방산·조선 등 보안이 중요한 산업에 적합하다.비개발자도 자연어 명령</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>12/14 21:09</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=43218" target="_blank" rel="noopener">美, AI 데이터센터 건설 열풍에 제동…전력난 넘어 자금난까지, 흔들리는 인프라 투자</a>
+      <p class="summary">미국이 인공지능(AI) 기술 패권을 확보하기 위해 추진해 온 대규모 데이터센터 건설 사업이 전력 공급 부족과 지역사회의 반발, 건설 인허가 규제에 이어 자금 조달이라는 복합적인 난관에 직면했다.AI 연산 수요가 지속적으로 증가하는 가운데 수백억 달러 규모의 데이터센터 프로젝트가 건설에 차질을 빚고, 전력망 연결을 신청한 대규모 시설의 상당수가 아직 고객조차 확보하지 못한 것으로 나타나면서 AI 인프라 산업의 성장 지속 가능성과 투자 수익성에 대한 우려가 확산하고 있다.지난해까지 GPU를 얼마나 많이 확보하느냐가 글로벌 AI 기업의</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>
