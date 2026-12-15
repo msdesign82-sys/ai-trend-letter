@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>앤트로픽이 나스닥에 상장해 역대 최대 규모 IPO를 기록했고, 첫날 기업가치가 2조달러를 넘어섰다.</li><li>앤트로픽은 공모가를 희망 범위(70~78달러)보다 높은 83달러로 확정했고, 기관 수요는 공모 물량의 약 7배에 달했다.</li><li>상장 첫날 앤트로픽 주가는 시초가 111.50달러에서 장중 38%까지 올랐다가 시초가 대비 약 15% 하락하며 출렁였다.</li><li>앤트로픽 상장에도 AI 인프라 투자 비용과 수익성 우려로 미국 증시와 AI 관련주는 하락했다.</li><li>아모데이 CEO는 상장 후에도 사업·정치적 압력에 굴복하지 않고 안전 확신이 설 때까지 모델 개발 속도를 조절하겠다고 밝혔다.</li><li>젠슨 황이 엔비디아 CEO에서 물러난 뒤 엔비디아 주가는 고점 대비 약 40% 하락했고, 콜레트 크레스가 임시 CEO를 맡고 있다.</li><li>항공 예약, 은행, 생산성 플랫폼 등에서 최근 장애가 잇따랐고, 보안 전문가들은 AI 에이전트와 관련된 더 깊은 원인이 있을 수 있다고 본다.</li><li>올트먼과 브록먼은 딜북 서밋에서 앤트로픽의 강점을 겨냥하며 오픈AI의 차별성과 업계 주도권에 대한 자신감을 드러냈다.</li><li>Claude가 블랙홀 물리학의 미해결 문제 두 개를 풀었다는 소식이 화제가 됐다.</li><li>메타는 AI 에이전트 Muse와 대화하는 화면 달린 기기 Muse Charm을 300달러로 책정할 계획이다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>AI 자본시장 시험대</b><p>앤트로픽 IPO는 AI 기업에 대한 수요가 강하다는 것을 보여 주었다. 그러나 인프라 비용과 수익성 우려로 시장 전반은 하락해, 투자자의 기대와 의구심이 함께 나타난다.</p></li><li><b>AI 의존 인프라의 안정성</b><p>서비스 장애가 잇따르고 AI 에이전트가 원인으로 거론되면서, AI가 핵심 시스템에 깊어질수록 안정성과 안전 관리가 중요해진다. 상장사가 된 AI 기업의 안전 약속이 지켜지는지도 지켜볼 대목이다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

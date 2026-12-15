@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>젠슨 황 엔비디아 CEO가 12시간 비공개 청문회에서 중국으로의 칩 유출을 인정하고, JD 밴스가 이사회에 복직을 압박했다고 증언했다.</li><li>트럼프 대통령이 인텔에 이어 엔비디아 지분 인수를 검토 중이라는 보도가 나와 정부의 반도체 산업 개입 범위가 주목된다.</li><li>버니 샌더스 상원의원이 AI를 &#39;국가 비상사태&#39;로 규정하고 의회에 대응을 촉구했다.</li><li>Perplexity가 오픈소스 도구 Cairn을 쓴 자율 AI 해커의 토큰 탈취 시도를 적발했다.</li><li>구글이 이전 세대보다 3배 빠른 음성 모델 Gemini 4 Live를 내놓고, 개발자용 &#39;프로액티브 비디오&#39; 옵션을 도입한다.</li><li>OpenAI 경제연구팀이 기업의 프론티어 추론 모델 사용이 늘고 있으며 직무와 역량별로 사용 양상이 다르다고 분석했다.</li><li>아마존이 두 종류의 AI 반도체를 결합한 추론 시스템 트레이니엄3SR을 공개하고, 2027년 출시할 트레이니엄4의 개발 성과도 발표했다.</li><li>삼성전자는 온디바이스용 &#39;zNAND-O&#39;, SK하이닉스는 데이터센터·에이전틱 AI용 &#39;HBF&#39;를 앞세워 포스트 HBM 낸드 경쟁에 들어갔다.</li><li>메타의 AI 에이전트 서비스 &#39;뮤즈&#39;가 이르면 이달 한국에 출시될 예정이어서, 네이버·카카오와 에이전트 시장 선점 경쟁이 예상된다.</li><li>EU의 금지 조치에도 딥페이크 &#39;누디파이&#39; 앱이 여전히 유통되고 있다고 WIRED가 지적했다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>기술 경쟁과 규제</b><p>AI 반도체는 기업 간 경쟁을 넘어 정부 지분 검토와 청문회 같은 정치·안보 사안이 되고 있다. 기업은 공급망과 수출 관리, 정부 관계를 더 신중하게 다뤄야 한다.</p></li><li><b>신뢰와 안전이 속도를 좌우</b><p>기업 현장에서는 데이터·보안 기반을 먼저 다진 쪽이 더 빨리 성과를 냈다. 한편 자율 AI 공격과 딥페이크 사례는 안전 대책이 도입 속도만큼 중요해졌음을 보여 준다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

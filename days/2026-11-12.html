@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>앤트로픽이 IPO 로드쇼를 시작하고 42분 영상으로 1조달러 넘는 기업가치의 근거를 투자자에게 설명했다.</li><li>TSMC가 자체 칩 개발에 나선 오픈AI와 앤트로픽에 각각 최대 5억달러, 총 10억달러까지 투자하기로 했다.</li><li>AI 에이전트가 미지의 마야 유적지를 찾아냈다는 글이 해커뉴스에서 890점을 얻으며 크게 화제가 됐다.</li><li>구글이 멀티모달 의사결정용 Gemini Decisions API를 공개했다.</li><li>구글 딥마인드가 DNA 변이가 세포 유형별로 질병에 미치는 영향을 예측하는 AlphaGenome 2를 발표했다.</li><li>데이터센터 붐이 지역 반대, 인허가 지연, 전력 부족에 부딪혀 발표된 프로젝트 상당수가 건설되지 못할 수 있다.</li><li>삼성 계열사가 추진하는 미국 AI 인프라 사업에서 전력 공급사 비스트라가 자금 납입을 연기하는 등 불확실성이 커졌다.</li><li>중국 문샷AI가 수출 규제 대상인 엔비디아 B300을 중국 내에서 임대하려 했다는 금융 문서가 블룸버그 보도로 드러났다.</li><li>젠슨 황 CEO의 혼외 관계 인정과 중국 정보기관 연루 의혹으로 엔비디아 내부에서 리더십 우려가 커지고 있다.</li><li>유나이티드항공이 개인정보와 규제 문제를 이유로 개인 AI 에이전트의 항공권 예약을 허용하지 않겠다고 밝혔다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>AI 인프라의 병목</b><p>AI 경쟁의 변수가 모델 성능을 넘어 전력, 인허가, 칩 공급, 수출 규제로 옮겨가고 있다. 막대한 투자 발표가 실제 가동으로 이어질지는 이런 현실적 제약에 달려 있다.</p></li><li><b>에이전트 시대의 신뢰와 규제</b><p>AI 에이전트가 서비스를 대신 이용하는 방식에 대해 기업들이 개인정보와 규제를 이유로 선을 긋고 있다. 기술 도입 속도는 제도와 신뢰 문제에 좌우될 수 있다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

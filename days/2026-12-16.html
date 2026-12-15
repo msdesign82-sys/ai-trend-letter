@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-16 (수)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-15.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-16 (수) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight today">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>미 상원의원이 중국 AI 개발에 대한 기술·자본 지원을 전면 금지하는 &#39;중국 AI 칩 금지법&#39;을 발의했다.</li><li>엔비디아가 현행 미국 수출 규제상 판매가 가능한데도 일부 AI 칩의 중국 출하를 중단한 것으로 알려졌다.</li><li>SEMI는 올해 세계 반도체 장비 매출이 35.1% 늘어 약 1820억달러로 역대 최대가 되고, 2028년까지 5년 연속 최고치를 낼 것으로 전망했다.</li><li>한국무역협회 세미나에서 내년 글로벌 D램 매출이 사상 처음 1조달러를 넘고 한국 수출도 2년 연속 1조달러를 달성할 것이라는 전망이 나왔다.</li><li>LG이노텍이 서버용 CPU 시장 진출을 위해 FC-BGA 반도체 기판에 3조원을 추가 투자한다.</li><li>구글 딥마인드가 Gemini 4 기반 과학 연구 지원 사례, Gemini Decision 2, Lyria 4를 잇달아 공개했다.</li><li>엔비디아가 첫 오픈 웨이트 결정(decision) 모델을 내놓으며 이 분야 경쟁에 합류했다.</li><li>콰이쇼우가 한 번에 최대 45초 영상을 만드는 &#39;클링 4.5 프리뷰&#39;를 유료 구독자에게 공개했다.</li><li>카카오 플레이MCP의 공개 서버가 500개를 넘어서며 AI 에이전트 생태계가 커지고 있고, 메타 Muse도 윈도우 앱을 내놨다.</li><li>OpenAI가 GPT-6 Cyber로 NGINX HTTP/2 취약점을 분석해 일부 결함이 생각보다 안정적으로 악용될 수 있다고 밝혔다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>미국 &#39;중국 AI 칩 금지법&#39; 발의와 엔비디아 중국 출하 중단</b><span class="refs"><a href="#a11">11</a><a href="#a9">9</a></span><p>미중 기술 갈등과 세계 최대 AI 칩 기업의 행보가 맞물려 있어 TechCrunch 등 주요 매체와 대중의 관심이 모인다.</p></li><li><b>LG이노텍 FC-BGA 3조원 투자</b><span class="refs"><a href="#a14">14</a><a href="#a16">16</a><a href="#a20">20</a></span><p>국내 매체 네 곳이 같은 소식을 다뤄 오늘 기사 중 보도 출처가 가장 많고, 국내 대기업의 AI 반도체 투자라 관심이 높다.</p></li><li><b>구글 딥마인드 Gemini 4와 신규 모델 공개</b><span class="refs"><a href="#a1">1</a><a href="#a2">2</a><a href="#a3">3</a></span><p>구글이 Gemini 4 과학 활용 사례와 Gemini Decision 2, Lyria 4를 함께 내놓았고 Google AI 출처 두 곳이 다뤘다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>미중 AI 칩 규제 강화</b><span class="refs"><a href="#a11">11</a><a href="#a9">9</a></span><p>미 의회에서 중국의 AI 개발 지원을 전면 차단하는 법안이 나왔다. 엔비디아는 판매가 허용된 칩까지 중국 출하를 멈춘 것으로 전해졌다. 규제가 칩 수출을 넘어 투자와 공동 연구로 넓어지는 흐름이다.</p></li><li><b>AI 투자가 이끄는 반도체 초호황</b><span class="refs"><a href="#a14">14</a><a href="#a15">15</a><a href="#a16">16</a><a href="#a18">18</a><a href="#a20">20</a></span><p>AI 연산 수요가 늘면서 장비, 메모리, 기판 전반에서 설비 투자와 매출 전망이 커지고 있다. SEMI는 장비 매출 신기록을, KITA 세미나는 D램 1조달러 돌파를 전망했다. LG이노텍도 서버용 기판 수요에 대응해 3조원을 투자한다.</p></li><li><b>빅테크의 모델·제품 출시 경쟁</b><span class="refs"><a href="#a1">1</a><a href="#a2">2</a><a href="#a3">3</a><a href="#a4">4</a><a href="#a7">7</a><a href="#a8">8</a></span><p>구글은 Gemini 4와 Decision 2, Lyria 4, Flow 에이전트를 내놨다. 엔비디아는 첫 오픈 웨이트 결정 모델을 냈고, 메타는 Muse 윈도우 앱을 출시했다. 모델과 에이전트 제품이 빠르게 늘고 있다.</p></li><li><b>영상·음악 생성 AI 고도화</b><span class="refs"><a href="#a12">12</a><a href="#a3">3</a><a href="#a8">8</a></span><p>클링 4.5는 생성 길이를 45초로 늘리고 장면 일관성과 음향 생성을 개선해 완결된 이야기 제작을 겨냥한다. 구글의 Lyria 4와 Flow도 창작 도구를 강화하는 방향이다.</p></li><li><b>에이전트·기업용 AI 확산</b><span class="refs"><a href="#a17">17</a><a href="#a13">13</a><a href="#a10">10</a><a href="#a19">19</a></span><p>카카오 플레이MCP는 서버 500개 이상, 툴 3000개 이상으로 커졌다. 제네시스네스트는 고객사별 맞춤 AI 솔루션을 내놨고, Freebuff는 광고로 무료 AI 도구 비용을 충당하는 모델을 시도한다. 국내 SW 업계는 정부 AI 투자가 국산 SW 성장으로 이어져야 한다고 주장한다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>기술 경쟁과 규제</b><p>AI 칩 규제가 수출 통제에서 투자·공동 연구 금지로 넓어지고, 기업도 허용 범위 안에서 스스로 출하를 줄이고 있다. 공급망과 사업 전략에서 지정학 변수의 비중이 커지고 있다.</p></li><li><b>산업 구조와 투자</b><p>AI 수요가 칩을 넘어 장비, 메모리, 기판까지 투자 사이클을 끌어올리고 있다. 한국 부품·소재 기업에는 기회지만 수요가 빅테크 투자에 크게 기대는 구조이기도 하다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  <section class="insight">
+    <h2>빅테크 주가 추이 <span class="day">최근 종가 기준 · 1주=5거래일, 1달=21거래일 전 대비</span></h2>
+    <div class="stocks-wrap"><table class="stocks">
+      <tr><th>종목 · 종가</th><th style="text-align:center">1일</th><th style="text-align:center">1주</th><th style="text-align:center">1달</th></tr>
+      
+      <tr><td><b>앤트로픽</b><br><span class="day" style="margin:0">$129.22 · 12/15</span></td>
+        <td class="move"><div class="val up">+4.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+10.6%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:93%;background:#d6322b"></i></span></div></td><td class="move"><div class="val ">-</div>
+    <div class="bars"><span></span><span></span></div></td></tr>
+      
+      <tr><td><b>엔비디아</b><br><span class="day" style="margin:0">$119.22 · 12/15</span></td>
+        <td class="move"><div class="val down">-3.6%</div>
+    <div class="bars"><span><i class="down" style="width:73%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-8.2%</div>
+    <div class="bars"><span><i class="down" style="width:72%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-26.8%</div>
+    <div class="bars"><span><i class="down" style="width:100%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>마이크로소프트</b><br><span class="day" style="margin:0">$422.28 · 12/15</span></td>
+        <td class="move"><div class="val down">-1.4%</div>
+    <div class="bars"><span><i class="down" style="width:28%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-11.4%</div>
+    <div class="bars"><span><i class="down" style="width:100%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-19.4%</div>
+    <div class="bars"><span><i class="down" style="width:72%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>애플</b><br><span class="day" style="margin:0">$327.68 · 12/15</span></td>
+        <td class="move"><div class="val down">-1.5%</div>
+    <div class="bars"><span><i class="down" style="width:31%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-7.4%</div>
+    <div class="bars"><span><i class="down" style="width:65%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-8.0%</div>
+    <div class="bars"><span><i class="down" style="width:30%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>알파벳</b><br><span class="day" style="margin:0">$262.57 · 12/15</span></td>
+        <td class="move"><div class="val down">-1.5%</div>
+    <div class="bars"><span><i class="down" style="width:31%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-7.7%</div>
+    <div class="bars"><span><i class="down" style="width:67%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-11.2%</div>
+    <div class="bars"><span><i class="down" style="width:42%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>아마존</b><br><span class="day" style="margin:0">$250.87 · 12/15</span></td>
+        <td class="move"><div class="val down">-1.0%</div>
+    <div class="bars"><span><i class="down" style="width:20%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-3.3%</div>
+    <div class="bars"><span><i class="down" style="width:29%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-5.9%</div>
+    <div class="bars"><span><i class="down" style="width:22%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>메타</b><br><span class="day" style="margin:0">$657.72 · 12/15</span></td>
+        <td class="move"><div class="val down">-0.2%</div>
+    <div class="bars"><span><i class="down" style="width:4%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-0.4%</div>
+    <div class="bars"><span><i class="down" style="width:4%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val up">+2.5%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:9%;background:#d6322b"></i></span></div></td></tr>
+      
+      <tr><td><b>테슬라</b><br><span class="day" style="margin:0">$366.18 · 12/15</span></td>
+        <td class="move"><div class="val up">+1.0%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:20%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+0.4%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:4%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-6.2%</div>
+    <div class="bars"><span><i class="down" style="width:23%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>삼성전자</b><br><span class="day" style="margin:0">171,700원 · 12/15</span></td>
+        <td class="move"><div class="val down">-2.2%</div>
+    <div class="bars"><span><i class="down" style="width:44%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-8.2%</div>
+    <div class="bars"><span><i class="down" style="width:71%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-12.8%</div>
+    <div class="bars"><span><i class="down" style="width:48%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>SK하이닉스</b><br><span class="day" style="margin:0">1,155,000원 · 12/15</span></td>
+        <td class="move"><div class="val down">-3.0%</div>
+    <div class="bars"><span><i class="down" style="width:62%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-9.1%</div>
+    <div class="bars"><span><i class="down" style="width:79%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val up">+3.1%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:12%;background:#d6322b"></i></span></div></td></tr>
+      
+    </table></div>
+    <p class="day" style="margin:8px 0 0">막대 길이는 기간마다 가장 크게 움직인 종목을 기준으로 합니다. 상승은 빨강, 하락은 파랑입니다.</p>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>12/16 02:53</span>
+        <span>+ Google AI</span>
+        <span class="score">15.2</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/" target="_blank" rel="noopener">How Gemini 4 is helping scientists accelerate their research</a>
+      
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>12/15 18:55</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/" target="_blank" rel="noopener">Gemini Decision 2: A frontier decision model</a>
+      
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>12/16 03:01</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/" target="_blank" rel="noopener">Lyria 4: Evolving music generation into co-production</a>
+      
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/16 06:34</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/" target="_blank" rel="noopener">Nvidia is latest to challenge Jev with its first open weight decision model</a>
+      <p class="summary">While much of the world is still pondering the Nvidia CEO&#39;s fall from grace, its employees remain working away, shipping products, including its first decision model.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/16 03:00</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/the-judgement-bubble" target="_blank" rel="noopener">The judgement bubble</a>
+      <p class="summary">Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/16 03:00</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/dynamic-weird-machine-programming" target="_blank" rel="noopener">Dynamic Weird Machine Programming</a>
+      <p class="summary">OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">The Verge</span>
+        <span>12/16 03:46</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/games/1056824/meta-muse-windows-app" target="_blank" rel="noopener">Muse AI now has a Windows app</a>
+      <p class="summary">Meta is now rolling out a Windows app for Muse, its buzzy AI agent, and you can download the app from the Microsoft Store. Meta initially promised in October that the Muse app for Windows was on the way, and the official launch comes months after Meta released a Muse app for Mac in September. […]</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">Google AI</span>
+        <span>12/16 03:00</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/" target="_blank" rel="noopener">A more helpful creative agent in Google Flow</a>
+      <p class="summary">a video showing the flow launch film</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/16 00:11</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/" target="_blank" rel="noopener">Nvidia reportedly pauses AI chip shipments to China</a>
+      <p class="summary">Nvidia is pausing shipments of several AI chips to China, even though it is technically permitted to sell these chips under current U.S. export-control laws.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/15 23:00</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools/" target="_blank" rel="noopener">Freebuff raises $15M as it bets ads can pay for free AI tools</a>
+      <p class="summary">The Y Combinator-backed startup says it has 1 million users and a $7.5 million annual run rate.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/15 14:16</span>
+        
+        <span class="score">13.6</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218466" target="_blank" rel="noopener">미 상원의원, 중국 AI 개발 지원 전면 금지 추진...&#34;역대 최강 칩 금지법&#34;</a>
+      <p class="summary">미국 의회에서 중국의 AI 개발에 대한 미국의 기술·자본 지원을 전면 차단하는 법안이 발의됐다. 첨단 반도체와 특정 기술을 중심으로 적용해 온 기존 규제를 강화하고, AI 공동 연구와 투자까지 금지하는 내용이다.조시 홀리 미국 공화당 상원의원은 14일(현지시간) 공식 발표를 통해 &#39;중국 AI 칩 금지법(No AI Chips to China Act)&#39;을 발의했다고 밝혔다.법안은 AI 칩과 관련 기술, 지식재산권을 중국에 수출하거나 제3자를 통해 우회 이전하는 행위를 금지한다. 제3국 데이터센터를 통한 컴퓨팅 서비스 제공과 미국 기업의</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/15 18:15</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218475" target="_blank" rel="noopener">&#39;클링 4.5 프리뷰&#39; 공개...한 번에 최대 45초 영상 생성</a>
+      <p class="summary">콰이쇼우가 한 번에 최대 45초 분량의 영상을 생성할 수 있는 AI 모델 &#39;클링 4.5 프리뷰(Kling 4.5 Preview)&#39;를 공개했다. 장면 간 일관성과 인물의 감정 표현, 음향 생성 능력 등을 개선해 짧은 영상 클립을 넘어 완결된 이야기를 제작하는 데 초점을 맞췄다.클링은 14일(현지시간) 유료 구독자를 대상으로 4.5 프리뷰를 출시했다고 밝혔다. 최대 영상 생성 길이는 전작 클링 4.0의 30초에서 45초로 50% 늘었다. 프롬프트도 최대 1만6000토큰까지 입력할 수 있어 장면 순서와 인물의 행동, 이야기 전개 속도 등</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/15 15:26</span>
+        <span>+ 인공지능신문</span>
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218472" target="_blank" rel="noopener">제네시스네스트, 기업 맞춤형 AI 지식 솔루션 &#39;앤서픽&#39; 출시</a>
+      <p class="summary">제네시스네스트(대표 이동수)가 자체 개발한 AI 지식 솔루션 &#39;앤서픽(AnsPick)&#39;을 선보이고 기업용 AI 시장 공략에 나선다.앤서픽은 &#39;답(Answer)&#39;과 &#39;고르다(Pick)&#39;를 합쳐 명명한 것으로 고객사에 꼭 필요한 답을 골라 주는 AI를 목표로 개발됐다.범용 생성 AI는 회사마다 다른 상품·규정·업무 방식을 알지 못해 실제 업무와 맞지 않는 답을 내놓는 경우가 많다. 사내 데이터를 외부로 보내야 하는 보안 부담도 있다. 앤서픽은 이 두 가지 문제를 함께 해결하는 데 초점을 뒀다.앤서픽은 고객사마다 별도의 AI를 구축한다.</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/15 17:34</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261215172527" target="_blank" rel="noopener">LG이노텍, FC-BGA에 3조원 추가투자…서버용 겨냥</a>
+      <p class="summary">[지디넷코리아]LG이노텍이 2030년까지 고부가 반도체 기판 플립칩-볼그리드어레이(FC-BGA)에 3조원을 추가 투자한다고 15일 밝혔다. PC 중앙처리장치(CPU)에 이어 서버 CPU용 FC-BGA 시장에 진출하기 위한 결정이다. FC-BGA는 반도체 칩과 메인보드를 전기적으로 연결하고 칩을 안정적으로 지지하는 기판이다. PC용 칩셋과 CPU, 자율주행차, 인공지능(AI) 서버용 CPU·그래픽처리장치(GPU) 등에 주로 쓰인다. 서버용 FC-BGA는 PC용보다 기판 면적이 넓고 적층 수가 두 배 가까이 많다. 이 때문에 휨 제어와…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/15 16:59</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261215163052" target="_blank" rel="noopener">&#34;올 세계 반도체 장비 매출 244조원&#34;…역대 최대치 경신</a>
+      <p class="summary">[지디넷코리아]올해 전 세계 반도체 제조 장비 매출이 지난해보다 35.1% 늘어난 약 1820억달러(244조원)에 달할 전망이다.15일 국제반도체장비재료협회(SEMI)에 따르면 세계 반도체 장비 매출은 2027년 2400억달러(322조원), 2028년 약 2790억달러(374조원)로 5년 연속 최고치를 경신할 것으로 예측된다. 인공지능(AI) 연산 수요 증가로 웨이퍼 가공부터 테스트·패키징까지 공정 전반에 걸쳐 설비 투자가 확대된 결과다.부문별로는 올해 웨이퍼 팹 장비(WFE) 매출이 전년 대비 34.1% 증가한 1567억달러(20…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/15 17:16</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261215000414" target="_blank" rel="noopener">LG이노텍, 반도체 기판에 3조원 설비 투자…“AI 하이엔드 시장 공략”</a>
+      <p class="summary">LG이노텍이 인공지능(AI) 시대를 맞아 급증하는 고성능 반도체 기판 수요에 선제 대응하기 위해 총 3조원 규모 대규모 투자를 단행한다. LG이노텍 플립칩-볼그리드어레이(FC-BGA) 신공장 구축 및 기존 설비 고도화에 약 3조원을 투입한다고 15일 밝혔다. 구체적으로 오는 2029년까지 FC-BGA 기판 신규 생산 인프라 확보에 약 2조3000억원을 집행한다. 이 중 국내 신공장 구축에 약 1조1000억원, 베트남 생산법인 생산 설비 및 인프</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/15 16:26</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261215000269" target="_blank" rel="noopener">카카오 플레이MCP 서버 500개 돌파…AI 에이전트 생태계 확장 채비</a>
+      <p class="summary">카카오의 개방형 인공지능(AI) 에이전트 플랫폼 &#39;플레이MCP&#39;에 공개 등록된 서버가 500개를 돌파했다. AI가 활용할 수 있는 도구(툴) 수도 3000개를 넘어섰다. 카카오는 15일 &#39;모두의 AI&#39;를 시작으로 AI 에이전트 서비스를 잇달아 출시하면서 외부 서비스를 바탕으로 한 에이전틱 AI 생태계도 확대한다는 방침이다. 15일 카카오 플레이MCP를 집계한 결과 공개 등록된 서버는 536개, 툴은 3301개로 집계됐다. 누적 호출 수는 12만</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/15 14:50</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261215000291" target="_blank" rel="noopener">“내년 글로벌 D램 매출 사상 첫 1조달러 돌파”…韓 수출 2년 연속 1조달러 기대</a>
+      <p class="summary">인공지능(AI) 투자 특수로 내년 D램 공급 부족이 심화하며 글로벌 D램 시장 매출이 사상 처음 1조달러를 돌파할 것이라는 전망이 나왔다. 반도체 초호황에 힘입어 한국 수출도 내년 18.6% 증가하며 2년 연속 1조달러를 달성할 것으로 기대된다. 한국무역협회(KITA)가 15일 서울 삼성동 트레이드타워에서 연 2027 세계경제통상전망 세미나에선 이러한 전망이 쏟아졌다. 송명섭 옴디아 상무는 빅테크 기업들의 AI 투자로 서버용 D램 수요가 늘지만</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/15 19:07</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261215190520" target="_blank" rel="noopener">어윤호 한국상용AI소프트웨어협회장 &#34;AI 투자, 국산 SW 성장으로 이어져야&#34;</a>
+      <p class="summary">[지디넷코리아]&#34;정부 AI 정책은 예산을 얼마나 투자했느냐뿐 아니라 국내 소프트웨어 기업이 얼마나 성장하고 새로운 시장을 확보했는지도 함께 살펴봐야 합니다.&#34;어윤호 한국상용인공지능소프트웨어협회 회장은 15일 서울 삼정호텔에서 열린 &#39;2026 송년의 밤&#39;에서 정부 인공지능(AI) 투자가 국내 소프트웨어(SW) 기업 성장으로 이어져야 한다고 강조했다.이날 행사에는 남철기 과학기술정보통신부 소프트웨어정책관과 회원사 대표, 유관기관 관계자 등이 참석했다. 협회는 올해 사업 성과를 공유하고 내년 창립 20주년을 앞두고 SW 기업 경쟁력 확보…</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">블로터</span>
+        <span>12/15 18:02</span>
+        
+        <span class="score">10.8</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=681463" target="_blank" rel="noopener">LG이노텍, 기판 추격전에 3조 승부수…한·베트남 동시 투자</a>
+      <p class="summary">LG이노텍이 반도체 기판 사업에 3조원을 투자하기로 했다. AI(인공지능) 열풍이 반도체를 넘어 기판 시장으로 번지면서 한국과 베트남에 대규모 생산시설을 마련하기로 했다. 후발주자로 출발한 만큼 그간 기술 격차를 좁히는 데 주력했다면 이제는 대규모 투자를 발판 삼아 고부가가치 시장에서 입지를 넓힌다. 국내 1.8조·베트남 1.2조…빅테크 장기 물량 겨냥15일 LG이노텍에 따르면 2029년까지 국내외 FC-BGA(플립칩 볼그리드어레이) 기판 생산시설 확충에 2조3000억원을 투입한다. 국내 신규 공장 건설에 1조1000억원, 베트남</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>

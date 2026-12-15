@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>젠슨 황이 사임 10일 만에 엔비디아 CEO로 복귀했고, 이사회는 5일 전 복귀 불가 방침을 뒤집었다.</li><li>황 복귀 발표 후 엔비디아 주가가 31% 급등해 시가총액이 약 9500억달러 늘었고, 나스닥도 6% 넘게 올랐다.</li><li>엔비디아는 미국 정부 고위 관계자들로부터 이번 조치에 국가안보 위험이 없다고 확인받았다고 밝혔다.</li><li>머스크·알트먼 등 업계 인사들과 엔비디아 직원 수백 명이 황의 복귀를 환영했다.</li><li>미국 기술주 폭락으로 코스피가 4700선에 턱걸이했고 코스닥은 약 2년 만에 최저치로 떨어졌다. AI 투자 수익성 우려가 배경이다.</li><li>중국 AI 열풍이 식으면서 중국 기술주 시가총액이 5개월간 1조7000억달러 증발했다.</li><li>오리건·버지니아주가 그록의 딥페이크 포르노 문제로 스페이스X를 소비자 보호법 위반으로 제소했다.</li><li>Anthropic이 AI 에이전트가 코드 변경을 검토·수정·승인하는 Claude Ship을 내놨다.</li><li>OpenAI와 시스코가 패치 배포 중 운영 시스템을 보호하는 오픈소스 런타임 Shirudo를 공개했다.</li><li>INSS는 한국이 프런티어 AI 출시 전 평가에 접근하지 못해 AI 속도조절 논의에서 영향력이 제한된다고 분석했다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>AI 산업의 인물 의존 리스크</b><p>한 CEO의 거취가 엔비디아 주가와 AI 관련주, 나스닥, 한국 증시까지 흔들었다. AI 인프라 생태계가 소수 핵심 기업과 인물에 크게 의존함을 보여준다.</p></li><li><b>AI 안전·책임의 제도화</b><p>딥페이크 소송과 속도조절 논의는 AI 위험에 대한 법적·정책적 대응이 본격화되고 있음을 보여준다. 출시 전 평가 접근권 같은 제도적 위치가 국가 영향력을 좌우할 수 있다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

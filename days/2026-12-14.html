@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -134,7 +152,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>오픈AI가 확장 리만 가설·abc 추측·샤누엘 추측 증명 원고와 형식 증명 코드를 공개했고, 외부 기계 검증에서 긍정적 결과가 보고됐다.</li><li>오픈AI가 내년 상반기 IPO를 목표로 상장 준비를 업계에 알렸고, AI 기기 출시는 내년으로 연기됐다.</li><li>오픈AI의 매출이 크게 둔화했다는 보도가 나와 해커뉴스에서 203점을 얻었다.</li><li>오픈AI의 GPT-6.3 아스트라가 출시 직후 3D 게임 제작, 전자회로 설계 등 활용 사례로 개발자 호평을 받고 있다.</li><li>삼성전자가 국내 AI 반도체 팹리스 리벨리온에 2억 달러 지분 투자를 검토 중이며, 성사 시 기업가치는 5조원이다.</li><li>화웨이 어센드 AI 칩 출하량이 올해 100만 개를 넘었고, 공급 부족 속에서도 5년 내 10배 증가를 전망했다.</li><li>구글 나노 바나나 3가 조명·레이어·텍스트를 정밀 편집해 AI 이미지 편집 시대를 열었지만, 합성물을 진짜처럼 내놓기도 쉬워졌다.</li><li>AI 에이전트가 HDMI HDCP 2.x 암호를 303개 모니터의 키로 뚫었다는 소식이 해커뉴스에서 255점을 받았다.</li><li>기업들이 외부 AI 에이전트 접근을 잇따라 차단하면서 API 보안이 부상하고, 앱을 대신 조작하는 모바일 에이전트도 공개됐다.</li><li>엔비디아 AI 칩 중국 밀수 파문의 여파로 소프트뱅크가 인수한 데이터센터 기업 스카이볼트를 되팔았다.</li></ol>
 
@@ -153,6 +171,9 @@
       <li><b>AI 투자와 수익성 검증</b><p>오픈AI의 매출 둔화 보도와 IPO 추진, 코스닥 AI 기업들의 엇갈린 평가는 시장이 성장 기대보다 수익 능력을 따지기 시작했음을 보여준다.</p></li><li><b>AI 신뢰와 보안</b><p>합성 이미지 편집이 정교해지고 에이전트 접근 차단이 늘면서, 진위 확인과 접근 통제가 AI 확산의 전제 조건이 되고 있다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

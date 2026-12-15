@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>구글이 15초 영상 생성에 가격을 30% 낮춘 제미나이 옴니 1.2 플래시를 출시해 영상 생성 AI의 상용화 경쟁이 달아올랐다.</li><li>DeepSeek·GLM 등 무료 중국 AI 모델의 해킹 능력이 OpenAI의 비공개 최고 사이버 모델에 근접했다는 실험 결과가 나왔다.</li><li>Chainalysis가 AI 에이전트가 동원된 다면 공격으로 전 고객의 자격증명과 토큰을 탈취당했다고 밝혔다.</li><li>AI 해킹 도구 Artex 서버 수백 대가 인터넷에 노출돼 누구나 접근할 수 있는 상태였다.</li><li>AI 데이터센터 투자로 반도체 수요가 몰리면서 자동차업계는 내년 반도체 가격 급등을 경고했다.</li><li>엔비디아가 네이버에 1.3조원을 납입해 3대 주주가 되면서 AI 팩토리 사업이 속도를 낸다.</li><li>구글 클라우드가 에이전트 실행 밀도를 최대 10배 높이는 오픈소스 인프라 &#39;에이전트 서브스트레이트&#39; 1.0을 공개했다.</li><li>애질리티 로보틱스가 미국 휴머노이드 기업 최초로 나스닥에 상장했지만 적자 해소가 과제다.</li><li>메타가 개인용 AI 에이전트 뮤즈에 표정과 몸짓을 보여주는 실시간 아바타 영상 통화 기능을 추가했다.</li><li>마이크론의 대만 공장 건설이 노사 갈등으로 중단돼 메모리 공급 부족 속에 삼성전자·SK하이닉스가 반사이익을 얻을 수 있다는 전망이 나왔다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>보안 위협의 확산</b><p>무료 모델의 공격 능력이 높아지고 AI 에이전트가 실제 침해에 쓰이면서, 방어 쪽도 AI를 활용한 취약점 탐색과 관리 강화가 필요해졌다.</p></li><li><b>AI 인프라가 만드는 파급 효과</b><p>데이터센터 수요가 반도체 가격과 공급망을 흔들어 자동차 같은 다른 산업의 비용 부담으로 번지고 있다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

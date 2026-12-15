@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -97,7 +115,7 @@
   
   <nav class="site-nav">
     <a href="../index.html">← 전체 목록</a>
-    <span><a href="2026-12-14.html">이전 날</a></span>
+    <span><a href="2026-12-16.html">다음 날</a> · <a href="2026-12-14.html">이전 날</a></span>
   </nav>
   
   <header>
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>구글이 이메일·일정을 관리하고 먼저 알려주는 개인용 제미나이 에이전트를 한국 등 4개국에 무료 출시했다.</li><li>OpenAI가 GPT-6.1 Terra 기반 &#39;스카이다이브&#39;로 ChatGPT가 맥을 실시간으로 보고 조작하도록 했다.</li><li>DeepSeek-v4.1-Flash-1214가 해커뉴스에서 1705점을 받으며 큰 관심을 끌었다.</li><li>퍼플렉시티가 엔비디아 참여로 350억 달러 가치에 투자를 유치했고, 기업용 AI 전환이 성과를 내고 있다.</li><li>미국 AI 데이터센터 건설이 전력난과 지역 반발, 인허가에 이어 자금 조달 문제까지 겪고 있다.</li><li>미국이 추진하는 매치법 등 수출규제 강화에 네덜란드가 반대 입장을 전달할 계획이어서 ASML이 갈등에 휘말렸다.</li><li>화웨이는 미국 규제에도 자체 칩과 소프트웨어로 내년 중국 AI 모델이 10조 매개변수에 이를 것이라 전망했다.</li><li>삼성전자의 리벨리온 약 2억 달러 투자 검토와 수출입은행의 딥엑스 200억 원 투자로 국내 AI 반도체 팹리스에 자금이 몰린다.</li><li>개인정보위 간담회에서 카카오는 AI 에이전트 시대에 맞는 개인정보 법체계 정비를 요청했다.</li><li>애플이 Apple Watch를 상시 청취 기기로 만들 Siri Recap과 Live Rewind의 공개를 미뤘다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>에이전트 시대의 신뢰와 규제</b><p>AI가 사용자 대신 판단하고 행동하는 단계로 가면서 개인정보 보호 체계와 상시 청취 기능 같은 신뢰 문제가 제품 출시와 제도 논의의 중심이 되고 있다.</p></li><li><b>AI 경쟁의 병목은 인프라와 공급망</b><p>모델과 에이전트 경쟁이 뜨거워도 전력, 자금, 수출규제 같은 물리적·정책적 제약이 성장 속도를 좌우할 수 있음이 기사에서 읽힌다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

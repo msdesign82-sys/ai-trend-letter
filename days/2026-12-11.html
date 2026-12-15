@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>젠슨 황 CEO가 칩 밀수 우려에 대응해 지역 클라우드 업체에 공급하는 AI 시스템의 소유권을 엔비디아가 유지하겠다고 밝혔다.</li><li>황 CEO는 이달 세 번째로 의회에 출석했고, 엔비디아는 일부 고객에게 첨단 AI 시스템을 직접 판매하지 않기로 해 사업 모델이 바뀌고 있다.</li><li>엔비디아가 분기보고서를 늦게 제출했다. 내부통제 &#39;중대한 취약점&#39;을 밝혔으나 재무제표 정정은 필요 없다고 했다.</li><li>대중국 수출 규제 준수 조사와 황 CEO 관련 내부 조사가 이어져 엔비디아의 경영 불확실성은 여전하다.</li><li>미 하원에 오픈웨이트 AI를 겨냥한 법안 2건이 올라왔다. 신원확인(KYC)과 가중치 공개 금지가 담겼고, 해커뉴스에서 157점을 받았다.</li><li>구글의 &#39;Gemini Transcribe 1&#39;이 해커뉴스에서 335점을 받았고, 딥마인드는 실환경 음성 전사 기술을 소개했다.</li><li>DeepSeek가 상하이 IPO로 2,500억 달러 가치를 노린다는 보도가 나와 해커뉴스에서 304점을 받았다.</li><li>다리오 아모데이 앤트로픽 CEO가 타임 &#39;2026년 올해의 인물&#39;에 뽑혀 2년 연속 AI 주역이 선정됐다.</li><li>AI가 과학 연구 속도를 높이고 있다. 반년 만에 34년 치보다 많은 수학 난제가 풀렸다는 분석이 나왔고, AlphaFold Kinome은 세포 신호 체계를 지도화했다.</li><li>앤트로픽이 클로드의 업무 도구 공유 기능 &#39;익스플로어&#39;를 내놓았고, AMD 리사 수 CEO는 월드랩스 &#39;아틀라스&#39;의 내년 초 오픈소스 공개를 예고했다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>AI 반도체 통제</b><p>칩 수출 통제가 판매 후 관리로 넘어가며 공급 방식 자체가 바뀌고 있다. 기업은 규제 준수와 투명한 경영이 사업 지속성을 좌우하는 환경에 놓였다.</p></li><li><b>개방 대 통제</b><p>오픈웨이트 모델을 규제하려는 움직임과 오픈소스를 확대하려는 움직임이 동시에 나타난다. 앞으로 AI 개방 범위를 둘러싼 정책 논쟁이 커질 수 있다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

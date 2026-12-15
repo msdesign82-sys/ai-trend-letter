@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>젠슨 황 엔비디아 CEO가 상원 청문회에서 칩 밀수 의혹을 부인했지만 오히려 논란이 커졌고, 트럼프는 &#34;범죄는 없었다&#34;며 일단 옹호했다.</li><li>코스피가 5.01% 급락해 5,241.55로 마감했고, 차익실현과 AI 투자심리 악화가 겹치면서 삼성전자·SK하이닉스 등 반도체 대형주가 크게 떨어졌다.</li><li>TSMC가 미국 애리조나 공장에 1000억 달러를 추가 투자한다.</li><li>미니맥스가 중국산 AI 칩에 최적화한 2조7400억 매개변수 모델 M4를 공개했고, 미국 수출 규제 속에서도 엔비디아 GPU 기반 경쟁 모델을 넘는 효율을 냈다고 밝혔다.</li><li>인텔이 AI 반도체용 첨단 패키징 EMIB-T를 내년 본격 양산하며, 삼성전자·SK하이닉스·마이크론과 HBM 검증을 마쳤고 AWS·시스코·MS가 인텔 패키징을 채택했다.</li><li>EY 조사에서 기업 41%가 AI 에이전트에 중대한 의사결정을 맡겼고 99%가 문제나 아차사고를 겪었지만, 통제 체계를 갖춘 곳은 6%에 그쳤다.</li><li>OpenAI가 독립 평가기관의 자사 연구소 내 평가를 제한한다는 Apollo Research 임원의 문제 제기가 나왔다.</li><li>DoorDash가 &#34;자동화된 AI 도구&#34;를 쓴 해커에게 시스템을 뚫려 이용자 주소와 연락처 정보가 유출됐다고 밝혔다.</li><li>신세계그룹이 베이조스의 피지컬 AI 스타트업 프로메테우스에 투자했고, 취리히연방공대·애플의 AI 로봇견이 알프스 10km를 완주하는 등 피지컬 AI 움직임이 이어졌다.</li><li>MS는 1시간 음성을 6초 만에 변환하는 MAI Transcribe 2.5를, 카카오는 오디오 인코더 2종을 공개하는 등 음성 AI 모델 경쟁이 이어졌다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>기술 경쟁과 규제</b><p>AI 칩은 수출 규제와 밀수 논란, 대규모 현지 투자가 얽힌 정치·안보 사안이 됐다. 규제 환경이 기업의 투자와 모델 설계 방식까지 바꾸고 있다.</p></li><li><b>AI 도입과 통제</b><p>AI 에이전트 도입은 빠르지만 감독 체계는 뒤처져 있다. 에이전트 통제와 외부 평가의 독립성이 AI를 쓰는 조직의 핵심 과제로 떠올랐다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

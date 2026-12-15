@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -134,7 +152,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>AI 투자 수익성 우려로 삼성전자·SK하이닉스 중심 반도체 ETF가 이달 20%대 급락하고 소부장 ETF도 21% 하락했다.</li><li>엔비디아 젠슨 황 CEO가 이번 주 미 상·하원에 출석해 증언할 예정이며, 법무책임자도 비공개 질의를 받는다.</li><li>챗GPT 등장 4년 만에 AI가 답변형에서 스스로 업무를 수행하는 에이전틱 AI로 진화했고, 신규 모델 출시 간격은 짧아지고 있다.</li><li>레오폴드 아셴브레너가 헤지펀드 3분기 65% 손실에도 초지능을 낙관하며 엔비디아 쇠퇴와 앤트로픽 급성장을 예측했다.</li><li>삼성전자가 내년 1월 CES 2027에서 폴더블 가공 기술을 로봇 손에 적용한 첫 자체 개발 휴머노이드를 공개할 계획이다.</li><li>Gemini 사용을 이유로 구글 계정이 정지됐다는 사례가 Hacker News에서 547점을 얻으며 논란이 됐다.</li><li>구글 Antigravity의 ACP &#39;custom-agent&#39;가 토큰당 쿼터를 4배 소모한다는 지적이 Hacker News에서 560점을 얻었다.</li><li>텐센트가 투기적 디코딩 기술 DFly2를 오픈소스로 공개했으며 처리량이 최대 81% 늘어난다고 밝혔다.</li><li>인도 AI 코딩 스타트업 Rocket이 투자자의 투자 라운드 취소로 자금이 몇 달치만 남아 문을 닫는다.</li><li>건설사들이 전력 밀도가 높은 AI 데이터센터 수주에 대비해 사전 제작 확대 등으로 가동 시점을 앞당기는 데 주력하고 있다.</li></ol>
 
@@ -153,6 +171,9 @@
       <li><b>투자와 시장 변동성</b><p>AI 수익성 우려가 반도체 ETF 급락과 스타트업 자금 중단으로 나타났다. AI 관련 투자는 기대만큼 실적 확인 압력도 커지고 있다.</p></li><li><b>플랫폼 의존 리스크</b><p>계정 정지와 쿼터 소모 논란은 AI 서비스를 특정 플랫폼에 의존할 때 생기는 위험을 보여준다. 이용 조건의 투명성이 중요해진다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

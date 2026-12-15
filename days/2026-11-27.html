@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>엔비디아가 미국의 대중국 AI 칩 수출 규제 강화에 따라 말레이시아·싱가포르·태국·인도네시아로 가는 AI 서버 출하를 중단했다.</li><li>미국의 반도체 수출 규제와 증류 차단으로 Z.ai의 GLM-5.5 출시가 내년으로 밀릴 가능성이 커졌고, 문샷 AI도 모델 출시 주기가 두 배 이상 길어질 수 있다고 내다봤다.</li><li>앤트로픽이 기업공개(IPO)에서 강조한 &#39;컴퓨팅 승수&#39;가 AI 인프라 투자 규모가 적정한지에 대한 투자자들의 의문을 키우고 있다.</li><li>S&amp;P가 지배구조와 &#39;핵심 인물&#39; 리스크를 이유로 엔비디아의 신용등급을 AA-로 낮추는 방안을 검토하고 있다.</li><li>AI 데이터센터 투자로 메모리 공급 부족이 심해지면서 협상력이 공급업체로 넘어갔고, 머스크조차 삼성전자에 추가 조건을 요구받았다.</li><li>AI 데이터센터 수요가 8인치까지 흡수해 8인치 파운드리 가동률이 100% 안팎에 이르렀고, 위탁생산 가격 인상도 이어질 전망이다.</li><li>화웨이가 삼성전자·SK하이닉스 양산품보다 데이터 핀 밀도가 두 배 높은 차세대 HBM을 개발 중이라고 블룸버그가 보도했다.</li><li>OpenAI가 GPT-6.2 사용 한도를 줄여 Astra는 40%, Sol은 25% 더 빨리 한도에 도달하게 됐고, 허브 커뮤니티에서 452점을 받으며 큰 반응을 얻었다.</li><li>42개 주 법무장관이 파산보호(챕터 11) 중인 Character.AI의 사용자 대화 기록 매각을 막으려 하고 있다.</li><li>영국 금융감독청(FCA)은 Meta가 개인 에이전트 &#39;Muse&#39;의 공동 테스트 요청을 거절했다며 에이전트의 새로운 공격 위험을 경고했다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>기술 경쟁과 공급망</b><p>칩 수출 통제가 서버 출하와 클라우드 임대까지 넓어지며 중국 모델 개발 속도에 영향을 주고 있다. 동시에 메모리와 파운드리 공급 부족으로 칩을 확보하는 힘이 공급업체 쪽으로 옮겨 가고 있다.</p></li><li><b>투자와 신뢰</b><p>앤트로픽 IPO와 엔비디아 신용등급 검토는 AI 인프라 투자의 적정성을 시장이 따져 보기 시작했음을 보여준다. 이용자 데이터와 에이전트 안전성에 대한 감독 압박도 함께 커지고 있다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

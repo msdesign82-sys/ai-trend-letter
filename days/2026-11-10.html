@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>앤트로픽이 코딩·추론·시각 능력을 높인 &#39;클로드 페이블 5.2&#39;와 &#39;미소스 5.2&#39;를 공개했다.</li><li>페이블 5.2가 AI 성능 평가(AAII)에서 구글을 제치고 1위를 되찾았고, API 가격도 20% 인하했다.</li><li>젠슨 황 CEO의 중국 스파이 의혹 관련 불륜 인정으로 엔비디아 이사회가 조사에 나섰고 주가는 4% 넘게 떨어졌다.</li><li>미 의회가 젠슨 황 조사와 중국 AI 칩 수출 허가 과정, 트럼프 행정부 책임 규명을 압박하고 있다.</li><li>엔비디아 소송 가능성이 거론된다. 증권법 전문가는 &#39;정상&#39;이라던 초기 해명이 큰 부담이 될 수 있다고 본다.</li><li>메타가 에이전트 실행용 경량 모델 &#39;뮤즈 엠버&#39;를 출시했다. 입력 토큰 100만 개당 10센트로 경쟁 모델보다 크게 싸다.</li><li>중국 AI 기업들이 미국 최상위 모델을 따라잡았거나 일부 앞섰다고 내세운다. 다만 오픈AI·앤트로픽에는 미공개 모델이 있다.</li><li>모티프테크놀로지스와 업스테이지가 엔비디아 투자를 받을 예정이다. 국내 AI 기업의 글로벌 도전이 이어진다.</li><li>데이터센터에 대한 반발은 결국 전기 문제일 수 있다. 선거철 미국 데이터센터 허브에서 이 문제가 부각됐다.</li><li>영국 공공기관에 AI가 쓴 민원이 급증해 업무 과부하가 생겼다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>AI 공급망과 정치 리스크</b><p>엔비디아 사례는 AI 반도체 기업의 경영 리스크가 수출 규제와 의회 감독으로 곧바로 이어질 수 있음을 보여 준다. 칩 수출 정책은 기업과 정부 관계에 크게 좌우된다.</p></li><li><b>AI 사용 확산의 부작용</b><p>AI로 쓴 민원이 늘어 공공기관이 과부하를 겪는 것은 도입이 쉬워질수록 처리 부담이 다른 쪽으로 옮겨 갈 수 있음을 보여 준다. 이에 대한 대응 체계가 필요해진다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

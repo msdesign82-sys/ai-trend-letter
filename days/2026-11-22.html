@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>앤트로픽이 역대 최대 규모 IPO로 나스닥에 상장했지만, 이틀째 8.5% 급락해 공모가(83달러) 턱밑까지 내려왔다.</li><li>엔비디아 등 AI 관련주가 동반 하락하면서 IPO가 AI 투자 열기를 되살릴 것이라는 기대가 꺾이고 투자 회의론이 이어지고 있다.</li><li>손정의 소프트뱅크 회장이 SK하이닉스를 1조달러에 인수하는 방안을 검토하고 월가에 자금 조달을 타진했으나, 현재는 추진하지 않는 것으로 알려졌다.</li><li>스페이스X의 GPU 구매 자금을 대는 채권단이 담보 회수가 어렵다며 엔비디아 칩의 우주 반입 제한을 요구해, 머스크의 우주 데이터센터 구상에 금융 장벽이 생겼다.</li><li>AI 때문에 기업들이 보안 취약점 패치를 서둘러야 하고, 공격자도 새 취약점을 빠르게 노리면서 인터넷 장애가 늘어날 전망이다.</li><li>Signal이 AI 감시를 &#39;존재적 위협&#39;으로 보고 안드로이드·iOS 앱에서 화면 캡처를 제한하기로 했다.</li><li>UN 제네위 회의가 &#39;킬러 로봇&#39; 자율무기 규제 합의에 실패하고 &#39;옵션 논의 시작&#39;에 그쳤다.</li><li>이재명 대통령이 울산 SK AI데이터센터 건설 현장을 찾아 지방 균형 발전과 추가 투자 유치, 속도전 지원을 약속했다.</li><li>안랩이 타사 보안 제품의 데이터와 대응 기능까지 연동하는 개방형 &#39;AI 플러스 섹옵스&#39;를 다음 달 출시한다.</li><li>MIT가 기상·난류 같은 혼돈계에서도 AI 예측이 물리적 한계를 벗어나지 않도록 보장하는 머신러닝 프레임워크를 오픈소스로 공개했다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>AI 투자의 현실 점검</b><p>대형 IPO와 1조달러 규모 인수 검토가 나오지만 시장은 AI 투자 지속성에 의문을 보인다. 막대한 자금이 필요한 AI 인프라는 담보와 승인 같은 금융·규제 조건에도 좌우된다.</p></li><li><b>기술 속도와 안전장치의 격차</b><p>AI로 공격과 감시 위험은 빨라지는데 UN 자율무기 논의처럼 규범은 더디다. 기업과 서비스가 각자 보안·프라이버시 대응에 나서는 흐름이 읽힌다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>미국 중간선거에서 민주당이 압승해 데이터센터 규제와 AI 안전성 평가 의무화 입법 가능성이 커졌다.</li><li>오픈AI는 중간선거 결과와 관계없이 데이터센터 투자를 이어가겠다고 밝혔고, 백악관도 AI 인프라 확충 기조를 유지한다.</li><li>오픈AI가 추가로 110억 달러를 조달해 기업가치 1조 2,500억 달러를 인정받은 것으로 알려졌다.</li><li>미국이 H200 판매를 승인한 중국 업체 중 사무실이 빈 곳이 있다는 보도로 Nvidia 칩 수출 심사 부실 우려가 제기됐다.</li><li>중국 국가안전부가 Megaspeed 임원을 포섭해 Nvidia CEO를 감시하게 했다는 미 정보당국 메모가 보도됐다.</li><li>미라 무라티의 씽킹 머신스가 5,940억 파라미터 MoE 모델 &#39;잉클링 2 스몰&#39;을 공개하고 가중치도 공개할 계획이다.</li><li>삼성과 구글이 공동 개발한 첫 AI 안경이 12일 예약 판매를 시작하고 12월에 정식 출시된다.</li><li>수능을 앞두고 AI 스마트안경을 이용한 부정행위 우려가 커져 시험장에서 안경 소동이 벌어지고 있다.</li><li>EU가 틱톡의 AI 추천 알고리즘이 정신건강에 해로울 수 있다며 디지털서비스법 위반 예비 판단을 내렸다.</li><li>피지컬 AI 시장에서 로보터블의 스킬 이식 소프트웨어, PwC의 로봇 도입 컨설팅 등 사업 확대가 이어지고 있다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>AI 인프라의 정치화</b><p>데이터센터가 전기요금과 지역사회 반발로 선거 쟁점이 되면서, AI 투자는 기술·자금뿐 아니라 정치·규제 환경에도 좌우된다.</p></li><li><b>수출통제 실효성과 안보</b><p>칩 수출 심사 부실 우려와 정보 메모 보도는 AI 칩이 기술 경쟁이자 안보 사안임을 보여주며, 집행 방식에 대한 감시가 커질 수 있다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

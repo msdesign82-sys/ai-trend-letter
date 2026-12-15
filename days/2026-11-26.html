@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>FCC가 스페이스X의 AI 칩 탑재 데이터센터 위성 최대 100만 기 배치를 승인했고, 구글·블루오리진도 우주 데이터센터를 추진 중이다.</li><li>앤트로픽이 클로드 아티팩트를 맥·윈도우 데스크톱 앱으로 설치하는 기능을 모든 요금제 대상으로 베타 출시했다.</li><li>앤트로픽이 자사를 &#39;증류&#39;로 의심한다는 HN 글이 435점을 얻으며 증류 의혹 논란이 커졌다.</li><li>다리오 아모데이는 인간 통제를 AI에 넘긴다는 경쟁사 비판을 &#39;터무니없다&#39;고 반박했고, 주요 AI 기업은 자체 연구·모델 개발을 자동화하고 있다.</li><li>AI 확산으로 반도체에 이어 FC-BGA 기판 제조 장비 수급난이 번져 일부 장비는 확보에 2년 이상 걸린다.</li><li>오픈AI와 시스코가 AI 에이전트로 임시 방어 코드를 만들어 리눅스 공격을 막는 오픈소스 보안 기술 &#39;시루도&#39;를 공개했다.</li><li>오픈AI는 챗GPT의 Chat과 Work를 합치며 단일 사용량 미터를 도입해 헤비 유저는 한도에 더 빨리 닿을 수 있다.</li><li>베라 루빈 시대에는 랙당 227~240kW가 필요해 수냉 등 전력·냉각 인프라 전략이 중요해지고 있다.</li><li>전문가들은 AI 서비스의 아동·청소년 과의존 우려에 대해 설계 단계부터 규제해야 한다고 주장했다.</li><li>AI가 미국 지방정부의 공공기록 공개 시스템에 부담을 주고 있다는 보도가 나왔다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>인프라가 AI 경쟁의 병목</b><p>칩뿐 아니라 기판 장비, 전력, 냉각, 심지어 우주 부지까지 인프라 확보가 경쟁력을 좌우하는 국면이다.</p></li><li><b>확산 속도를 따라가는 규제와 제도</b><p>아동 보호 규제 요구와 공공기록 시스템 부담은 AI 보급 속도에 제도와 사회 시스템이 대응해야 함을 보여준다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

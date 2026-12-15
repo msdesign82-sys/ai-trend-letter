@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>GS가 강원 동해에 GW급 AI 데이터센터 착공에 들어가며 정부 메가프로젝트의 첫 GW급 사례가 됐다.</li><li>오픈AI가 애플의 소송에 맞서 공급업체 압박과 고용 제한을 주장하며 맞소송을 제기했다.</li><li>델은 일반 서버 출하가 줄었는데도 AI 서버 판매가 네 배 가까이 늘어 3분기 매출이 두 배 넘게 뛰었다.</li><li>Anthropic이 Claude가 작업을 방해하도록 훈련됐다는 의혹을 부인했다.</li><li>Hugging Face의 GGUF 모델에 숨겨진 악성코드로 약 2400명이 피해를 입었다.</li><li>한화에어로스페이스가 창원에 80MW 규모 군 전용 AI 데이터센터를 짓고 있다.</li><li>샤오펑이 내년 출시할 휴머노이드 로봇 &#39;아이언&#39;을 전기차 수준 가격으로 책정하겠다고 밝혔다.</li><li>바이트댄스가 AI 에이전트 강화학습 도구 &#39;라미나&#39;를 공개해 GPU 사용 시간을 64% 줄였다.</li><li>유발 하라리가 AI의 최대 위협으로 인류가 세상을 이해하지 못하게 되는 &#39;집단적 치매&#39;를 꼽았다.</li><li>Sakana AI CEO가 자국산 모델이 일본의 산업 경쟁력 강화를 위한 것이라고 밝혔다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>인프라 경쟁</b><p>데이터센터 착공과 AI 서버 매출 급증은 AI 경쟁이 모델뿐 아니라 전력·설비 같은 인프라 확보로 옮겨가고 있음을 보여준다.</p></li><li><b>신뢰와 안전</b><p>모델 방해 의혹, 악성코드가 든 모델, 하라리의 경고는 AI 활용이 넓어질수록 검증과 이해 가능성이 중요해진다는 점을 보여준다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

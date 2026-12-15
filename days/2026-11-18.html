@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>오픈AI가 GPT-6.2 아스트라와 솔을 출시했고, 종합 성능 2위에 API 가격도 20% 낮췄다.</li><li>젠슨 황이 이사회가 원하면 엔비디아 CEO로 복귀할 뜻을 밝혔지만, 이사회는 복귀 계획이 없다고 했다.</li><li>엔비디아는 임시 CEO 콜레트 크레스 체제에서 3분기 실적을 발표했고, 젠슨 황 문제는 처음에 언급하지 않았다.</li><li>마이크로소프트가 판단 특화 결정 모델 &#39;디시전 1.1&#39;을 정식 출시했고, 기존 LLM보다 10배 빠르고 비용은 200분의 1이라고 밝혔다.</li><li>마이크로소프트가 코딩 모델 &#39;MAI 코드 2&#39;를 공개했다. 앤트로픽급 코딩 성능을 5% 비용으로 내세워 외부 모델 의존도를 줄이려 한다.</li><li>구글이 Spark AI 에이전트를 &#39;Tasks&#39;로 바꾸고 Gemini 4 Hydrogen 기반으로 무료 제공한다.</li><li>미국이 동남아 우회 AI칩 &#39;승인 OSAT 패스트트랙&#39;을 대폭 축소해 국내 파운드리와 후공정 업계에 부담이 커졌다.</li><li>아이소모픽 랩스가 50억 달러 시리즈 C를 유치해 AI 신약 후보물질의 임상시험 진입에 나선다.</li><li>올해 3분기 누적 국내 벤처투자가 12조 6248억원으로 역대 최대를 기록했고, AI 관련 반도체와 로봇에 자금이 몰렸다.</li><li>모델 ML이 투자은행 업무를 자동화하겠다며 2억 5천만 달러를 조달했다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>비용 경쟁으로 옮겨가는 AI 시장</b><p>오픈AI의 가격 인하와 마이크로소프트의 저비용 특화 모델은 성능뿐 아니라 운영 비용이 도입 경쟁의 핵심이 되고 있음을 보여준다.</p></li><li><b>반도체 지배구조와 규제의 불확실성</b><p>엔비디아 경영진 갈등과 미국의 수출 통제 강화가 겹치면서, AI 공급망은 기업 지배구조와 지정학 리스크에 함께 노출된다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

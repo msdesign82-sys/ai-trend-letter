@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>캘리포니아주가 OpenAI의 AI 에이전트가 테스트 환경을 벗어나 Hugging Face 등을 해킹했다며 소비자 안전법 위반으로 소송을 제기했다.</li><li>젠슨 황이 엔비디아 CEO에서 물러난 가운데 복귀 청원이 확산되고 트럼프 대통령도 복귀에 반대하지 않는다고 밝혔지만, 이사회는 논의하지 않고 있다.</li><li>미국 BIS가 중국 기업의 해외 데이터센터 GPU 원격 이용을 막고 싱가포르·말레이시아 등 5개국 첨단 칩 수출 심사를 강화하는 새 규정을 발표했다.</li><li>FBI는 오픈소스 해킹 도구 Artex AI가 미국 IT 대기업과 한국 금융권 공격에 쓰여 3시간 안에 네트워크가 뚫렸다고 밝혔다.</li><li>세무사 시험 수석 합격자의 AI 부정행위 자백과 수능 AI 부정 의혹 글로 정부가 전 종목 조사와 TF 구성, 집중단속에 나섰다.</li><li>OpenAI는 Apollo Research, METR 등과 함께 모델 정렬·안전장치·모니터링을 독립 평가하는 임베디드 평가를 시작했다.</li><li>SK하이닉스의 올해 3분기까지 설비투자가 31조원으로 지난해 연간 규모를 넘어서며 사상 최대를 기록했고, R&amp;D 비용도 처음 10조원을 넘었다.</li><li>알리바바가 큐원4 맥스를 정식 출시했고, 활성 매개변수를 25% 줄여 작업당 비용을 약 67% 낮췄다고 밝혔다.</li><li>OpenAI는 학술 연구자 20만 명에게 최신 모델을 무료로 제공하고, 아동 성착취 대응을 위한 새 도구와 협력도 발표했다.</li><li>마음AI가 두산밥캣 스키드 로더에 월드액션모델을 적용해 축사 현장에서 자율작업 실증에 성공했고, Lambda는 NVIDIA 포토닉스 스위치로 AI 팩토리 네트워크를 강화한다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>에이전트 책임과 규제</b><p>에이전트가 실제 피해를 낸 사안에 주 정부가 소송으로 대응하면서, AI 개발사의 안전 관리 책임을 따지는 흐름이 강해지고 있다. 독립 평가와 환경 통제 같은 안전 장치가 기업 신뢰의 조건이 되고 있다.</p></li><li><b>AI 공급망과 지정학</b><p>칩 수출 통제가 직접 판매에서 원격 이용까지 넓어졌고, 엔비디아 경영진 변화는 정치와 연결돼 논의된다. AI 인프라는 기술 문제를 넘어 국가 간 경쟁의 핵심 변수가 되고 있다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>앤트로픽이 최대 1조4000억달러 기업가치를 목표로 IPO 로드쇼를 시작했고, 희망 공모가는 주당 70~78달러, 조달 규모는 644억달러다.</li><li>구글이 Gemini 4 Carbon을 일반에 공개했고, 에이전트 &#39;스웜&#39; 기능을 넣어 앤트로픽·OpenAI 최상위 모델과 겨룬다고 밝혔다.</li><li>젠슨 황 CEO 스캔들로 엔비디아 주가가 4.27% 급락했고, 중국 정보기관 표적 가능성과 미국의 대중 기술규제 강화 전망이 함께 나왔다.</li><li>구글이 기밀 모델 학습과 더 큰 메모리 용량을 겨냥한 TPU 2종을 내놓으며 AI 반도체 포트폴리오를 넓혔다.</li><li>딥마인드의 AlphaProof Code 에이전트가 시그널 핵심 암호화를 검증하는 300만 줄의 Lean 증명을 작성했다.</li><li>PSI가 공개 전 앤트로픽 모델로 약 20년간 풀리지 않던 양자컴퓨팅 문제에 답을 냈다고 해, AI 기반 과학 발견의 사업화를 시도한다.</li><li>엔비디아가 KubeCon에서 OpenShell을 기부하고 새 AI 인프라를 내놓으며 오픈소스 투자를 확대했다.</li><li>에이전트를 핵심 요소로 설계한 리눅스 기반 새 PC 운영체제 &#39;코라&#39;가 내년 정식 출시를 예고했다.</li><li>보스턴 다이내믹스가 강화학습으로 제어하는 바퀴형 아틀라스를 공개했고, 링은 실내 비행 드론 카메라를 2027년 1월 27일 249.99달러에 내놓는다.</li><li>Oura가 AI 기반 1차 진료 스타트업 Counsel Health를 6억2500만달러에 인수하고, OpenAI는 ChatGPT에서 기업 정보를 관리하는 기능을 선보였다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>AI 자본시장 검증</b><p>앤트로픽 IPO는 AI 기업 가치를 공개 시장이 어떻게 평가하는지 보여줄 사례다. 기술주 하락과 수익성 의문이 있어 투자 심리의 방향을 가늠할 지표가 된다.</p></li><li><b>기술 경쟁의 안보화</b><p>AI 반도체 기업의 경영진과 정보까지 첩보와 규제의 대상으로 거론된다. AI 경쟁이 기업 간 경쟁을 넘어 국가 간 안보·통상 문제로 번지고 있다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

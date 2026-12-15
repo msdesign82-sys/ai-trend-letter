@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>OpenAI와 Anthropic이 인터넷 암호 체계의 일부 약점을 공동 발표하고, 영향을 받지 않는 NIST 양자내성암호 표준의 빠른 도입을 지지했다.</li><li>젠슨 황 엔비디아 CEO가 의회 청문회에서 &#39;기억나지 않는다&#39; 138번, &#39;모른다&#39; 122번을 답했고, 조사가 회계·이사회·미 정부 개입 문제까지 확대되고 있다.</li><li>중국으로의 AI 반도체 우회 수출 의혹이 엔비디아 주가를 고점 대비 30% 넘게 떨어뜨렸고, 국내 개인투자자는 1조원 넘게 저가 매수했다.</li><li>SK하이닉스(솔리다임)가 미국의 대중국 장비 반입 승인 지연 탓에 450억달러 규모 뉴욕주 낸드 공장 건설 계획을 철회했다.</li><li>TSMC 주가가 올해 약 50% 올랐는데도 외국인 보유 비중은 20년 만의 최저인 68%로 떨어졌다.</li><li>WIRED는 모호한 발언과 추측이 퍼지며 &#39;암호가 뚫렸다&#39;는 AI 관련 공포가 번졌지만 실제로 암호가 깨진 것은 아니라고 짚었다.</li><li>AI 에이전트 &#39;피클&#39;이 한 달여 만에 40만 명을 모으자 통신사·쇼핑몰이 접근을 제한하고 정부는 AI 기본법 개정을 검토하기 시작했다.</li><li>삼성전자가 미국 데이터센터 냉각업체 모덱서스 인수 막바지 협상에 들어가, 이르면 다음 주 발표할 수 있다.</li><li>Mistral이 대형 코드베이스용 코딩 에이전트 &#39;Vibe&#39;를 내놓았고, 국내에서는 여러 코딩 에이전트의 사용량을 관리하는 무료 도구 &#39;에이전트캣&#39;이 나왔다.</li><li>YouTube가 &#39;완전 AI&#39; 음악 트랙을 구독 수익 분배에서 제외하기로 했지만, AI 음악을 삭제하거나 완전히 수익 창출을 막지는 않았다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>기술 경쟁과 규제</b><p>AI 반도체를 둘러싼 미중 규제가 기업의 투자 결정, 주가, 외국인 자금 흐름을 함께 흔들고 있다. 투자와 공급망 전략에서 정책 변수의 비중이 커졌다.</p></li><li><b>신뢰와 제도 정비</b><p>암호 불안 소동과 AI 에이전트 논란은 기술이 빨라질수록 정확한 정보 공개와 제도 정비가 뒤따라야 함을 보여 준다. 에이전트에 대한 접근 통제와 인증 기준이 새 쟁점으로 떠올랐다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

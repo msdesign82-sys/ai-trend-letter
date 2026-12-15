@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>젠슨 황 엔비디아 CEO가 불명예 퇴진하면서 AI 산업 판도와 엔비디아의 공격적 투자 전략 유지 여부에 관심이 쏠리고 있다.</li><li>엔비디아는 퇴진 이후에도 한국에 GPU 26만장 공급 계획을 유지한다고 정부 점검회의에서 재확인했다.</li><li>일본 정부는 엔비디아와 추진해 온 피지컬 AI 협력에 영향이 있을지 우려하며 상황을 주시하고 있다.</li><li>앨리스 황이 중국 국가안전부에 포섭돼 젠슨 황 관련 정보를 수집했다는 미국 정보당국 판단이 공개됐고, 딥시크·화웨이와의 연관도 드러났다.</li><li>수출이 금지된 엔비디아 칩으로 중국의 최고 성능 AI 모델이 훈련됐다는 연구 결과가 나왔다.</li><li>OpenAI가 ChatGPT Wallet을 공개해 에이전트가 사용자 승인 아래 구매를 완료하게 했고, 미국 Pro 구독자부터 제한적으로 출시한다.</li><li>Claude 서비스(claude.ai, Claude Code, 플랫폼)에서 오류가 늘어나 Hacker News에서 478점으로 큰 관심을 받았다.</li><li>Microsoft 365가 잘못된 업데이트로 24시간 장애를 겪었고, 회사는 사이버 공격이나 AI가 원인이 아니라고 밝혔다.</li><li>AI 에이전트 관리 스타트업 LangChain이 기업가치 30억 달러를 인정받았고, 고객 7,000곳을 확보했다고 밝혔다.</li><li>삼성·구글·젠틀몬스터 AI 안경이 1차 예약판매에서 완판됐고, AMD는 양자컴퓨터 오류 수정에 GPU·SW를 투입하며 엔비디아와 경쟁하게 됐다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>AI 공급망의 인물·기업 의존 위험</b><p>한 기업과 경영자에 대한 의존도가 높아 CEO 퇴진만으로도 각국 정부가 공급 계획을 점검하는 상황이 됐다. 칩 수출 통제 실효성 논란도 겹쳐 AI 인프라 확보 전략의 불확실성이 커졌다.</p></li><li><b>에이전트 확산과 신뢰·안정성 과제</b><p>AI가 결제까지 대행하고 기업 업무에 깊이 들어오면서 장애나 오류의 영향이 커지고 있다. 사용자 승인과 카드 보호 같은 안전장치와 서비스 안정성이 경쟁력의 조건이 되고 있다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

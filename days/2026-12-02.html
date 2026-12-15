@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>아마존이 첫 자체 오픈웨이트 모델 &#39;에르고&#39;를 공개하며 중국 중심의 오픈웨이트 시장에 도전장을 냈다.</li><li>앤트로픽 연구를 둘러싸고 AI가 RSA-2048 암호를 해독했다는 소문이 퍼져 암호 보안 우려가 커졌다.</li><li>오픈AI와 AWS가 re:Invent에서 보안 특화 모델 공급과 기업 AI 도입 공동 지원으로 협력을 넓혔다.</li><li>AWS가 AI 에이전트가 일하는 환경에 맞춰 데이터 분석, 추론 비용 관리, 보안·거버넌스 등 클라우드 서비스를 개편했다.</li><li>스페이스X와 엔비디아가 머스크의 미래 &#39;스타마인드&#39; 위성군에 쓸 칩 구성을 공개했고, 매년 190억 달러어치 칩을 우주로 쏠 계획이다.</li><li>젠슨 황 엔비디아 CEO가 AI 반도체 수출통제 위반 및 중국 스파이 의혹과 관련해 미 의회 비공개 청문회에 출석했다.</li><li>파산한 Character.AI가 사용자 데이터를 1,000만 달러에 익명 입찰자에게 팔려 하자 주 법무장관 42곳이 막으려 나섰다.</li><li>구글이 검색 기록을 끄지 않고도 AI 학습에서 빠질 수 있는 설정을 도입해 올해 초 정책을 되돌렸다.</li><li>뉴럴링크가 미국 FDA로부터 이식형 뇌-컴퓨터 인터페이스 첫 pivotal 임상시험 승인을 받았다.</li><li>크래프톤이 GPU 확보와 AI 데이터센터 자회사 설립에 총 5270억원을 투자하기로 했다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>기업 AI의 데이터 주권</b><p>아마존이 데이터 유출 방지와 미국산을 앞세워 오픈웨이트 모델을 내놓은 점에서, 기업 AI 선택에서 데이터 보호와 모델 출처가 중요한 기준이 되고 있음을 읽을 수 있다.</p></li><li><b>규제와 신뢰의 압력</b><p>구글의 설정 변경, Character.AI 데이터 매각 제동, 엔비디아 청문회는 AI 기업이 개인정보와 수출통제 등에서 감시와 규제 압력을 더 크게 받고 있음을 보여 준다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

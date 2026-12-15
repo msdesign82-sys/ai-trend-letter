@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -134,7 +152,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>젠슨 황이 엔비디아 CEO에서 사임하면서 엔비디아 리더십 위기가 AI 산업 전반의 불확실성 요인으로 떠올랐다.</li><li>엔비디아 전 CEO와 중국 스파이 의혹 사건 이후 미국 의회가 AI 칩 수출 규제를 더 조이려 하고 있고, 여야 모두 지지한다.</li><li>중국의 4조원대 AI 데이터센터 사업이 황 전 CEO 사임과 미국 규제 강화로 GPU 확보가 불투명해지며 차질 위기를 맞았다.</li><li>젠슨 황이 사임 며칠 만에 측근들과 CEO 복귀를 논의하고, 이사회와 백악관을 설득할 &#39;워룸&#39;을 꾸린다고 FT가 보도했다.</li><li>SK하이닉스는 엔비디아 CEO 교체 등 불확실성에도 HBM 수요가 견고하다고 보고 HBM4 생산능력을 더 키운다.</li><li>삼성전자·구글·젠틀몬스터의 65만원 AI 스마트 안경이 1차 사전예약에서 수 시간 만에 품절됐다.</li><li>&#39;AI 생성 코드는 모두 오픈소스여야 한다&#39;는 글이 해커뉴스에서 994점, 댓글 551개로 큰 논쟁을 일으켰다.</li><li>OpenAI는 GPT-6 Astra가 표준모형의 격자 정의를 상세한 증명으로 만드는 데 도움을 줬다고 밝히고 과학 블로그도 열었다.</li><li>페르소나AI는 국민성장펀드를 통해 150억원을, 인핸스는 투자금을 바탕으로 일본 진출에 나서는 등 국내 AI 에이전트 기업의 투자·해외 확장이 이어진다.</li><li>더플레이토는 포화된 AI 회의록 시장에서 지식 관리로 차별화해 출시 2년 만에 ARR 300만달러를 넘겼다.</li></ol>
 
@@ -153,6 +171,9 @@
       <li><b>한 기업에 쏠린 AI 산업의 취약성</b><p>엔비디아 한 기업의 리더십 문제가 칩 수출 규제, 중국 투자, 메모리 투자 판단까지 흔들고 있다. AI 산업이 소수 기업과 지정학 변수에 크게 기대고 있음이 드러난다.</p></li><li><b>AI 생성물의 소유와 공개 논쟁</b><p>AI 생성 코드를 오픈소스로 공개하라는 주장이 큰 관심을 얻은 것은 AI 산출물의 권리와 공개 범위가 중요한 쟁점이 되고 있음을 보여준다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

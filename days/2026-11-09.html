@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -134,7 +152,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>엔비디아 이사회가 중국 스파이 의혹을 받는 여성과 젠슨 황 CEO의 관계를 독립 조사하며, 황 CEO는 사과했지만 CEO직은 유지한다.</li><li>OpenAI가 기업가치 1조2500억달러로 110억달러를 조달했다.</li><li>골드만삭스가 은행원과 트레이더에게서 클로드 코드를 회수한다는 소식이 커뮤니티에서 큰 반응을 얻었다.</li><li>애플은 OpenAI, 메타의 에이전트에 맞서 시리를 더 에이전트답게 만들려고 개발을 서두르고 있다.</li><li>중국 앤트그룹이 멀티모달 모델 &#39;링 3.2 플래시&#39;를 공개해 일부 시각 이해 평가에서 클로드 오퍼스 5를 앞섰다.</li><li>284B 규모 딥시크 모델을 GPU 없이 64GB 램에서 돌리는 &#39;Llama-modchip&#39; 프로젝트가 화제가 됐다.</li><li>구글이 퀄컴 지분 약 7400억원어치를 확보했고, 퀄컴은 AI 데이터센터로 사업을 넓히고 있다.</li><li>Suno가 엘비스 프레슬리와 에미넴 저작권자들에게 추가로 소송을 당했다.</li><li>미국 중간선거 결과를 AI에 대한 국민투표로 보는 시각이 나오며 민주당이 AI 투자 속도를 꺾을지가 쟁점이 됐다.</li><li>토큰 처리량이 1년 새 약 35배 늘면서 모델 라우팅 등 토큰 비용 관리가 경쟁력으로 떠올랐다.</li></ol>
 
@@ -153,6 +171,9 @@
       <li><b>AI 투자 열기와 불확실성</b><p>OpenAI의 대규모 조달과 구글의 퀄컴 지분 확보로 AI 투자는 계속되지만, 선거 결과와 금리 등 정책·시장 변수에 대한 관심도 커지고 있다.</p></li><li><b>도입 확대와 통제의 병행</b><p>기업과 사회는 AI를 더 쓰면서도 사용 제한, 저작권 소송, 부정행위 탐지처럼 관리 장치를 함께 만들고 있다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

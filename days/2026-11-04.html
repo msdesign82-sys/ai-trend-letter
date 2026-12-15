@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>앤트로픽이 SEC에 IPO 수정 등록신고서를 내고 8954억달러 규모 인프라 지출 약정과 분기 매출 12배 성장을 공개했다.</li><li>AI 반도체 수요 때문에 반도체 장비사들이 3년 뒤 공급분까지 계약을 서두르고 있다.</li><li>데이터센터 건설사들이 전력망·터빈 대기가 길어지자 폐기된 제트엔진까지 전력원으로 쓰고 있다.</li><li>Postman이 AI 플러그인을 몰래 자동 설치하고 API 데이터를 공유하려 했다는 의혹이 제기돼 Hacker News에서 876점을 얻었다.</li><li>OpenAI가 Codex 대화에 대한 모델 학습을 조용히 다시 켰다는 의혹이 제기됐다.</li><li>현대차그룹이 해킹과 기술 유출 우려로 자율주행·로보틱스 등 핵심 R&amp;D 조직의 외부 생성형 AI 사용을 중단했다.</li><li>세미애널리시스의 새 벤치마크 GDPx에서 최첨단 AI 모델이 실제 기업 전문 업무 재현 평가에 최고 12%만 기록했다.</li><li>스노우플레이크가 오픈AI·앤트로픽 모델 위에 기업 데이터와 업무 시스템을 연결하는 에이전트 플랫폼으로 승부를 걸었다.</li><li>&#39;역게임이론&#39;으로 AI 에이전트가 규칙을 지키도록 유인하는 설계가 AI 정렬 연구의 새 접근으로 소개됐다.</li><li>크래프톤이 K팝 특화 AI 캐릭터챗 &#39;키프&#39;를 내놓고 컴투스도 개발에 착수하며 게임사들이 이 시장에 뛰어들고 있다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>인프라가 AI 경쟁의 핵심 변수</b><p>모델 성능만큼 반도체 장비, 전력, 컴퓨팅 비용 확보가 경쟁력을 좌우하는 모습이다. 투자 규모가 커질수록 수익성과 지속가능성 부담도 함께 커진다.</p></li><li><b>신뢰와 데이터 통제</b><p>AI 도입이 확산될수록 데이터가 어떻게 쓰이는지에 대한 투명성 요구가 커진다. 기업은 생산성과 기술 유출 위험 사이에서 균형을 찾아야 한다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   

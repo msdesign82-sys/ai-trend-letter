@@ -75,16 +75,34 @@
   .insight ol.must { list-style: decimal; }
   .insight ul.plain { list-style: none; padding: 0; }
   .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 12px; text-align: center; color: var(--muted); text-decoration: none; }
-  .refs a:hover { color: var(--accent); border-color: var(--accent); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
   .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
   .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
   .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
-  .no { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
   .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
   .site-nav a { color: var(--accent); text-decoration: none; }
   .site-nav span { color: var(--muted); }
@@ -109,7 +127,7 @@
   
 
   
-  <section class="insight">
+  <section class="insight today">
     <h2>오늘의 AI 동향</h2>
     <ol class="headline"><li>앤트로픽이 양자내성암호 보안 관련 연구를 곧 발표할 것으로 알려지며 암호학계와 금융·보안 당국이 긴장하고 있다.</li><li>오픈AI가 AI 지능이 인간을 넘어서는 정도에 한계를 두고 안전성이 확인될 때마다 단계적으로 완화하는 업계 공동 기준을 제안했다.</li><li>앤트로픽 CEO 아모데이가 프런티어 AI 규제 입법안과 AI 활용 &#39;속도 제한&#39;을 담은 글로 다시 속도 조절을 촉구했다.</li><li>AI가 수학 최대 난제 해결에 도움을 줬다는 평가가 나오며 그 이후의 과제가 논의되고 있다.</li><li>오픈AI 최신 모델이 익명의 1808년 스케치북을 그린 프랑스 귀족을 찾아내, 미래에 대한 경고로 받아들여지고 있다.</li><li>아마존이 Quick Docs·Sheets·Slides를 내놓아 마이크로소프트 365와 구글 워크스페이스에 도전한다.</li><li>구글이 소비자단체 비판과 법률사무소 조사 끝에 논란이 된 AI 학습 정책을 철회했다.</li><li>엔비디아가 밀수·우회 방지를 위해 인력을 충원하고 칩 추적 요건을 강화했다.</li><li>뤼튼테크놀로지스가 범용 생성형 AI &#39;뤼튼&#39;을 내년 1월 1일 종료하고 AI 캐릭터 채팅 &#39;크랙&#39; 중심으로 옮겨간다.</li><li>삼성전자가 2027년 1월 CES에서 첫 휴머노이드 로봇을 공개하고, 스위스 스타트업 Enact Intelligence는 촉각 기반 피지컬 AI로 3천만 달러를 유치했다.</li></ol>
 
@@ -128,6 +146,9 @@
       <li><b>보안과 기술 경쟁</b><p>AI 연구 성과가 암호 같은 사회 기반 기술의 안전성 논의로 직결되고 있다. 연구 공개 방식과 시점이 규제·보안 당국의 관심사가 될 수 있다.</p></li><li><b>규제 주도권</b><p>AI 기업들이 직접 속도 제한과 지능 상한 같은 규제안을 내놓으며 규칙 설계에 나섰다. 정부와 산업계가 함께 기준을 만드는 공동규제 논의도 힘을 얻고 있다.</p></li>
     </ul>
   </section>
+  
+
+  
   
 
   
