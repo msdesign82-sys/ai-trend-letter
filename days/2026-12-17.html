@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-17 (목)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-16.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-17 (목) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight today">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>구글 딥마인드가 사이버 보안 특화 모델 &#39;제미나이 티타늄&#39;을 검증된 파트너에게만 공개했다.</li><li>AI 오픈소스·오픈웨이트 보호를 의회에 촉구하는 글이 Hacker News에서 1151점을 얻었다.</li><li>구글이 FTC 합의로 10억 달러를 내고, 학교가 AI 모드를 끌 수 있게 했다.</li><li>에이전트 안전 보안 스타트업 Cyera가 10억 달러를 투자받아 기업가치 200억 달러가 됐다.</li><li>AI 규제 우려로 코스피가 장중 3% 가까이 빠졌다가 5000선에서 마감했다.</li><li>카카오가 사업자용 AI 에이전트 플랫폼 &#39;카나나 비즈니스 커넥트&#39;를 출시했다.</li><li>부이가 AI 에이전트끼리 소통·협업하는 소셜 에이전트 서비스를 공개했다.</li><li>Cognition이 Zellic을 인수했고, 셀레브라이트도 베트릭을 인수했다.</li><li>옴디아는 D램 가격이 2028년부터 하락할 것으로 전망했다.</li><li>삼성·구글·젠틀몬스터의 AI 안경이 초기 흥행했고, 퀄컴은 에이아이모티브 인수로 피지컬 AI로 확장한다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>구글 제미나이 티타늄 공개</b><span class="refs"><a href="#a1">1</a><a href="#a3">3</a><a href="#a7">7</a><a href="#a11">11</a></span><p>구글 공식 블로그와 TechCrunch, AI타임스가 모두 다뤘고 Hacker News에서도 589점을 얻어 가장 널리 논의됐다.</p></li><li><b>오픈소스·오픈웨이트 AI 보호 촉구</b><span class="refs"><a href="#a4">4</a></span><p>Hacker News에서 1151점, 댓글 390개로 이날 커뮤니티 반응이 가장 컸다.</p></li><li><b>구글 FTC 합의와 학교 AI 모드 선택권</b><span class="refs"><a href="#a8">8</a><a href="#a9">9</a></span><p>Hacker News 513점에 The Verge도 보도했고, 10억 달러 합의 규모가 눈길을 끈다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>사이버 보안 특화 AI와 보안 시장 재편</b><span class="refs"><a href="#a1">1</a><a href="#a3">3</a><a href="#a7">7</a><a href="#a11">11</a><a href="#a5">5</a><a href="#a10">10</a><a href="#a13">13</a></span><p>구글이 취약점 발견부터 패치 작성까지 처리하는 티타늄을 내놓았고, 악용 우려로 검증된 파트너에게만 제공한다. 에이전트 보안 스타트업 투자와 AI 기업·보안기업의 인수도 이어진다.</p></li><li><b>AI 규제와 이용자 선택권</b><span class="refs"><a href="#a4">4</a><a href="#a6">6</a><a href="#a8">8</a><a href="#a9">9</a><a href="#a16">16</a></span><p>구글은 FTC 합의로 학교가 AI 기능을 끌 수 있게 했고, 어도비도 생성형 AI를 끄는 설정을 넣는다. 오픈소스 AI 보호 청원과 국내 규제 우려에 따른 증시 변동도 같은 흐름이다.</p></li><li><b>AI 에이전트의 서비스 확산</b><span class="refs"><a href="#a17">17</a><a href="#a12">12</a><a href="#a2">2</a></span><p>카카오는 상담부터 결제까지 맡는 사업자용 에이전트 플랫폼을 냈고, 부이는 에이전트끼리 소통하는 소셜 서비스를 선보였다. 구글은 더 자연스러운 대화형 모델도 공개했다.</p></li><li><b>AI 하드웨어와 인프라 확장</b><span class="refs"><a href="#a20">20</a><a href="#a18">18</a><a href="#a15">15</a></span><p>AI 안경은 초기 수요가 몰렸고, 퀄컴은 자율주행 기술을 사들여 로봇·피지컬 AI로 영역을 넓힌다. 옴디아는 메모리 공급 부족이 내년 최악이겠지만 2028년부터 가격이 내릴 것으로 본다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>AI 능력과 접근 통제</b><p>티타늄처럼 악용 가능성이 큰 모델은 검증된 파트너에게만 공개하는 방식이 나타났다. 능력이 커질수록 누가 쓰게 할지가 경쟁 요소이자 책임 문제가 된다.</p></li><li><b>이용자 선택권과 규제 압력</b><p>구글의 학교용 AI 정책 철회와 어도비의 AI 끄기 설정은 AI를 기본값으로 넣는 방식에 제동이 걸렸음을 보여준다. 국내 증시도 규제 우려에 흔들려 규제가 시장 변수가 됐다.</p></li>
+    </ul>
+  </section>
+  
+
+  
+  
+  <section class="insight">
+    <h2>빅테크 주가 추이 <span class="day">최근 종가 기준 · 1주=5거래일, 1달=21거래일 전 대비</span></h2>
+    <div class="stocks-wrap"><table class="stocks">
+      <tr><th>종목 · 종가</th><th style="text-align:center">1일</th><th style="text-align:center">1주</th><th style="text-align:center">1달</th></tr>
+      
+      <tr><td><b>앤트로픽</b><br><span class="day" style="margin:0">$131.40 · 12/16</span></td>
+        <td class="move"><div class="val up">+1.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:50%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+10.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td><td class="move"><div class="val ">-</div>
+    <div class="bars"><span></span><span></span></div></td></tr>
+      
+      <tr><td><b>엔비디아</b><br><span class="day" style="margin:0">$123.28 · 12/16</span></td>
+        <td class="move"><div class="val up">+3.4%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-7.2%</div>
+    <div class="bars"><span><i class="down" style="width:66%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-21.0%</div>
+    <div class="bars"><span><i class="down" style="width:100%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>마이크로소프트</b><br><span class="day" style="margin:0">$422.29 · 12/16</span></td>
+        <td class="move"><div class="val up">+0.0%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:3%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-7.8%</div>
+    <div class="bars"><span><i class="down" style="width:71%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-18.5%</div>
+    <div class="bars"><span><i class="down" style="width:88%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>애플</b><br><span class="day" style="margin:0">$326.57 · 12/16</span></td>
+        <td class="move"><div class="val down">-0.3%</div>
+    <div class="bars"><span><i class="down" style="width:10%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-7.3%</div>
+    <div class="bars"><span><i class="down" style="width:67%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-7.4%</div>
+    <div class="bars"><span><i class="down" style="width:35%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>알파벳</b><br><span class="day" style="margin:0">$266.00 · 12/16</span></td>
+        <td class="move"><div class="val up">+1.3%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:38%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-5.9%</div>
+    <div class="bars"><span><i class="down" style="width:54%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-6.2%</div>
+    <div class="bars"><span><i class="down" style="width:30%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>아마존</b><br><span class="day" style="margin:0">$250.29 · 12/16</span></td>
+        <td class="move"><div class="val down">-0.2%</div>
+    <div class="bars"><span><i class="down" style="width:7%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-2.8%</div>
+    <div class="bars"><span><i class="down" style="width:26%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-2.9%</div>
+    <div class="bars"><span><i class="down" style="width:14%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>메타</b><br><span class="day" style="margin:0">$677.91 · 12/16</span></td>
+        <td class="move"><div class="val up">+3.1%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:90%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+4.1%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:38%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+8.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:39%;background:#d6322b"></i></span></div></td></tr>
+      
+      <tr><td><b>테슬라</b><br><span class="day" style="margin:0">$363.56 · 12/16</span></td>
+        <td class="move"><div class="val down">-0.7%</div>
+    <div class="bars"><span><i class="down" style="width:21%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val up">+4.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:38%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-4.3%</div>
+    <div class="bars"><span><i class="down" style="width:20%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>삼성전자</b><br><span class="day" style="margin:0">174,000원 · 12/16</span></td>
+        <td class="move"><div class="val up">+1.3%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:39%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-4.6%</div>
+    <div class="bars"><span><i class="down" style="width:42%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-8.6%</div>
+    <div class="bars"><span><i class="down" style="width:41%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>SK하이닉스</b><br><span class="day" style="margin:0">1,176,000원 · 12/16</span></td>
+        <td class="move"><div class="val up">+1.8%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:53%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-4.3%</div>
+    <div class="bars"><span><i class="down" style="width:40%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val up">+7.1%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:34%;background:#d6322b"></i></span></div></td></tr>
+      
+    </table></div>
+    <p class="day" style="margin:8px 0 0">막대 길이는 기간마다 가장 크게 움직인 종목을 기준으로 합니다. 상승은 빨강, 하락은 파랑입니다.</p>
+  </section>
+  
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>12/17 01:00</span>
+        <span>+ Google AI</span>
+        <span class="score">14.9</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/" target="_blank" rel="noopener">Advancing frontier cyber defense with Gemini Titanium</a>
+      
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">Google DeepMind</span>
+        <span>12/17 05:03</span>
+        
+        <span class="score">13.6</span>
+      </div>
+      <a class="title" href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/" target="_blank" rel="noopener">Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1</a>
+      
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/17 07:01</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/" target="_blank" rel="noopener">Google launches Titanium, its first dedicated frontier cyber model</a>
+      <p class="summary">Google&#39;s first dedicated frontier cyber model boasts significant powers and was used to help researchers uncover zero-day vulnerabilities in critical systems, the company says.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/16 09:36</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://openintelligence.foundation/protect-open-models/" target="_blank" rel="noopener">We call upon Congress to protect open source and open-weight A.I.</a>
+      <p class="summary">Hacker News 1151점 · 댓글 390개 · https://news.ycombinator.com/item?id=50913048</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/17 04:13</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/" target="_blank" rel="noopener">Cyera, a cybersecurity startup focused on agent safety, raises $1B</a>
+      <p class="summary">Cyera, which sells a software platform designed to help companies monitor and approve agent behavior, is now valued at $20 billion.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">The Verge</span>
+        <span>12/17 00:45</span>
+        <span>+ TechCrunch</span>
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai" target="_blank" rel="noopener">Photoshop and Lightroom will let you disable generative AI</a>
+      <p class="summary">After increasingly cramming generative AI into its Creative Cloud apps, Adobe is now giving users the ability to block them entirely. The company is introducing a new setting that turns off &#34;all generative AI features in Creative Cloud&#34; starting with Photoshop and Lightroom, in response to requests…</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/17 01:03</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">Gemini Titanium</a>
+      <p class="summary">Hacker News 589점 · 댓글 282개 · https://news.ycombinator.com/item?id=50921547</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/17 00:54</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/" target="_blank" rel="noopener">Google to pay $1B, let schools opt out of AI mode in FTC settlement</a>
+      <p class="summary">Hacker News 513점 · 댓글 207개 · https://news.ycombinator.com/item?id=50921426</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">The Verge</span>
+        <span>12/17 03:20</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc" target="_blank" rel="noopener">Google scraps plan to force schools to allow AI summaries to use search</a>
+      <p class="summary">Google has reversed its policy requiring AI overviews and other features in school-focused products in a settlement with the Federal Trade Commission (FTC). On Wednesday, Google VP and General Manager of Education Chris Phillips wrote in a blog post that Google would soon let school administrators &#34;…</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/17 03:00</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/" target="_blank" rel="noopener">Cognition acquires Zellic, its second cyber acquisition in as many months</a>
+      <p class="summary">The maker of the AI coding agent Devin has acquired another startup as it builds out its cybersecurity offerings.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/17 05:48</span>
+        
+        <span class="score">14.7</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218530" target="_blank" rel="noopener">구글, 사이버 보안 모델 &#39;제미나이 티타늄&#39; 출시...미소스도 앞서</a>
+      <p class="summary">구글이 소프트웨어 취약점 발견부터 해킹 가능성 검증, 보안 패치 작성까지 자동으로 처리하는 사이버 보안 특화 AI 모델을 출시했다. 주요 평가에서 앤트로픽의 비공개 모델 &#39;클로드 미소스&#39;까지 앞섰으며, 악용 가능성을 고려해 검증된 파트너에게만 제공하기로 했다.구글 딥마인드는 16일(현지시간) 공식 블로그를 통해 사이버 보안 특화 모델 &#39;제미나이 티타늄(Gemini Titanium)&#39;을 출시했다고 밝혔다.티타늄은 AI 에이전트를 활용한 사이버 공격에 대응하기 위해 기존 범용 모델이 안전하게 제공할 수 있는 수준을 넘어서는 보안 능력을</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/16 19:41</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261216194125" target="_blank" rel="noopener">&#34;내 AI가 친구 AI와 약속 잡는다&#34;…부이, 소셜 에이전트 시대 제시</a>
+      <p class="summary">[지디넷코리아]부이(Vooy)가 사람과 인공지능(AI)은 물론 AI 에이전트끼리도 소통하고 협업할 수 있는 새로운 형태의 소셜 플랫폼을 선보였다.개인마다 AI 에이전트를 보유하는 시대를 앞두고 이용자의 취향과 일상, 인간관계를 이해하는 AI 에이전트 간 협업을 통해 사람들의 소통 방식과 관계 형성에 변화를 이끌겠다는 구상이다.김서준 부이 대표는 16일 서울 강남구 연승빌딩에서 열린 &#39;부이 커넥트&#39;에서 소셜 에이전트 서비스 &#39;부이&#39;를 소개하고 향후 사업 확장 전략을 공개했다.부이는 블록체인 전문 투자사 해시드가 사업 기획부터 제품 개…</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/17 04:10</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261217041015" target="_blank" rel="noopener">셀레브라이트, 웹 인텔리전스 선도 기업 베트릭 인수</a>
+      <p class="summary">[지디넷코리아] 이번 인수로 동영상 등 온라인 상 최초 위협 징후까지 셀레브라이트의 탐지 영역 확장, 위협 인텔리전스 및 디지털 리스크 보호 분야 기업 고객 시장 개척 버지니아 타이슨스코너 및 이스라엘 페타티크바, 2026년 12월 17일 /PRNewswire/ -- 공공 및 민간 부문에 AI 기반 디지털 수사 및 정보 분석 솔루션을 제공하는 글로벌 선도 기업 셀레브라이트(Cellebrite)(Nasdaq: CLBT)가 오늘 사이버 보안, 위협 인텔리전스, 디지털 리스크 보호 분야의 주요 서비스 제공업체를 비롯해 전 세계 약 100…</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/17 04:10</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261217041004" target="_blank" rel="noopener">미국 등 각국 정부 고위 인사, CES 2027 혁신 정책 프로그램 주요 연사로 참여</a>
+      <p class="summary">[지디넷코리아] 미국 내각 각료, 각국 장관, 입법자, 규제 당국자들, AI를 비롯해 발전을 거듭하는 신기술 논의 알링턴, 버지니아, 2026년 12월 17일 /PRNewswire/ -- 미국소비자기술협회(Consumer Technology Association, CTA)®가 오늘 세계에서 가장 영향력 있는 기술 행사인 CES® 2027에 연사로 나설 각국 정부 고위 인사들의 명단을 발표했다. 미국에서는 숀 P. 더피(Sean P. Duffy) 교통부 장관, 크리스 라이트(Chris Wright) 에너지부 장관, 재키 로젠(Jack…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/16 15:47</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218518" target="_blank" rel="noopener">옴디아 &#34;D램 가격 2028년부터 하락...공급이 수요 추월&#34;</a>
+      <p class="summary">AI 데이터센터와 스마트폰, PC 등에 사용되는 범용 D램 가격이 2028년부터 하락세로 돌아설 것이라는 전망이 나왔다. AI 인프라 투자 증가세는 둔화하고 메모리 생산량은 늘어날 것이라는 분석으로, 삼성전자와 SK하이닉스의 공급 부족 장기화 전망과는 차이가 있다.로이터는 15일 시장조사기관 옴디아가 이날 서울에서 열린 포럼에서 메모리 반도체 시장이 2028년부터 둔화할 것으로 전망했다고 전했다.AI 데이터센터 구축 경쟁으로 내년에는 사상 최악의 메모리 반도체 공급 부족이 나타날 것으로 예상되지만, 2028년부터는 공급이 수요를 넘</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/16 15:46</span>
+        
+        <span class="score">12.4</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261216000359" target="_blank" rel="noopener">AI 규제 우려에…코스피, 5000선 턱걸이 마감</a>
+      <p class="summary">인공지능(AI) 산업에 대한 규제 우려가 커지며 코스피가 장중 3% 가까이 떨어졌다가 가까스로 5000선을 만회했다. 2거래일 연속 장중 4800선까지 떨어지며 코스피 지지선으로 여겨지던 5000선이 시험대에 올랐다. 16일 한국거래소에 따르면 이날 코스피는 롤러코스터 장세를 보였다. 장 초반 2.5% 이상 급락하며 4883.31에 개장하며 약세를 보였다가, 오후 들어 반도체주를 중심으로 반등했다. 코스피는 전 거래일 대비 0.59%(29.65</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/16 14:46</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218508" target="_blank" rel="noopener">카카오, 사업자용 AI 에이전트 플랫폼 ‘카나나 비즈니스 커넥트’ 출시</a>
+      <p class="summary">카카오가 사업자들이 별도의 AX 없이도 카카오 AI 에이전트로 상품 판매부터 결제까지 처리할 수 있도록 지원한다.카카오(대표 정신아)는 16일 서울 그랜드 인터컨티넨탈 서울 파르나스에서 &#39;카나나 비즈니스 커넥트 출범식&#39;을 열고, AI 에이전트 연동 플랫폼 &#39;카나나 비즈니스 커넥트&#39;를 공개했다.카나나 비즈니스 커넥트는 한 번의 연동으로 카카오의 여러 AI 에이전트를 사업에 활용하는 플랫폼이다.사업자가 카카오톡 채널과 쇼핑몰을 연동하면 AI 에이전트가 고객 상담부터 상품 추천·주문·결제까지 처리한다. &#39;카나나 상담매니저&#39;를 시작으로 다</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">인공지능신문</span>
+        <span>12/16 17:20</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://www.aitimes.kr/news/articleView.html?idxno=43264" target="_blank" rel="noopener">퀄컴, AI 자율주행 기술기업 에이아이모티브 인수 완료…자동차 넘어 로봇·피지컬 AI로 영역 확장</a>
+      <p class="summary">퀄컴이 차량용 반도체와 컴퓨팅 플랫폼을 넘어 인공지능(AI) 기반 자율주행 소프트웨어, 시뮬레이션, 데이터 처리 및 현실 세계 모델링 기술까지 확보하며 자율주행 기술 생태계 확장에 나섰다. 자동차뿐 아니라 로봇과 다양한 자율 시스템으로 사업 영역을 확대한다는 전략이다.퀄컴 테크놀로지스(Qualcomm Technologies)는 15일(현지시간) 글로벌 자동차 제조기업 스텔란티스(Stellantis)로부터 AI 기반 자율주행 기술기업 에이아이모티브(aiMotive)의 인수를 완료했다고 발표했다.지난 5월 21일 스텔란티스 투자자의 날</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/16 22:30</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261216000222" target="_blank" rel="noopener">파쇄기에 넣은 문서 4건…&#39;신형 GPT&#39;가 20분 만에 복원</a>
+      <p class="summary">챗GPT에 탑재된 인공지능(AI) 모델이 수백 조각으로 파쇄된 문서를 단 20분 만에 복원해 화제입니다. 지난 15일(현지시간) 오픈AI 로봇팀 출신인 미국 스탠퍼드대생 타이스 시모니언은 엑스(X)에 관련 실험 영상을 공개했습니다. 시모니언은 종이를 가로세로로 잘게 자르는 교차 절단식 파쇄기에 문서 4건을 넣었습니다. 실험에 사용된 파쇄기는 보안 등급 P-4로 A4 용지 한 장을 약 400조각으로 자르는 수준입니다. 이후 종잇조각을 펼쳐 놓고</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/16 14:30</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261216000304" target="_blank" rel="noopener">&#39;지금 주문해도 내년 5월&#39;…삼성·젠틀몬스터 &#39;AI 안경&#39; 초기 흥행</a>
+      <p class="summary">삼성전자와 구글, 젠틀몬스터가 협업한 인공지능(AI) 스마트안경 &#39;인텔리전트 아이웨어&#39;가 초기 흥행을 이어가고 있다. 출시 일주일 만에 전체 16종 중 4종이 품절됐고 일부 모델의 출고 대기 기간은 5개월에 달한다. 젠틀몬스터는 예상보다 높은 구매 수요에 대응하기 위해 삼성전자에 추가 발주를 요청한 것으로 알려졌다. 16일 업계에 따르면 젠틀몬스터는 인텔리전트 아이웨어 공식 온라인몰을 통해 준비된 수량이 빠르게 소진되면서 배송 일정이 지연되고</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+</main>
+
+</body>
+</html>
