@@ -83,6 +83,7 @@
   .insight.today h2 { color: #fff; }
   .insight.today h3 { color: #bdbdb6; }
   .insight.today p { color: #d0d0cb; }
+  .stock-chart { display: block; width: 100%; max-width: 720px; height: auto; margin: 6px 0 14px; background: #fff; border-radius: 6px; }
   .bars { display: flex; height: 8px; margin-top: 3px; }
   .bars span { flex: 1; display: flex; }
   .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
@@ -148,77 +149,6 @@
   </section>
   
 
-  
-  
-  <section class="insight">
-    <h2>빅테크 주가 추이 <span class="day">최근 종가 기준 · 1주=5거래일, 1달=21거래일 전 대비</span></h2>
-    <div class="stocks-wrap"><table class="stocks">
-      <tr><th>종목 · 종가</th><th style="text-align:center">1일</th><th style="text-align:center">1주</th><th style="text-align:center">1달</th></tr>
-      
-      <tr><td><b>앤트로픽</b><br><span class="day" style="margin:0">$129.22 · 12/15</span></td>
-        <td class="move"><div class="val up">+4.9%</div>
-    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+10.6%</div>
-    <div class="bars"><span></span><span><i class="up" style="width:93%;background:#d6322b"></i></span></div></td><td class="move"><div class="val ">-</div>
-    <div class="bars"><span></span><span></span></div></td></tr>
-      
-      <tr><td><b>엔비디아</b><br><span class="day" style="margin:0">$119.22 · 12/15</span></td>
-        <td class="move"><div class="val down">-3.6%</div>
-    <div class="bars"><span><i class="down" style="width:73%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-8.2%</div>
-    <div class="bars"><span><i class="down" style="width:72%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-26.8%</div>
-    <div class="bars"><span><i class="down" style="width:100%;background:#2f6fd6"></i></span><span></span></div></td></tr>
-      
-      <tr><td><b>마이크로소프트</b><br><span class="day" style="margin:0">$422.28 · 12/15</span></td>
-        <td class="move"><div class="val down">-1.4%</div>
-    <div class="bars"><span><i class="down" style="width:28%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-11.4%</div>
-    <div class="bars"><span><i class="down" style="width:100%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-19.4%</div>
-    <div class="bars"><span><i class="down" style="width:72%;background:#2f6fd6"></i></span><span></span></div></td></tr>
-      
-      <tr><td><b>애플</b><br><span class="day" style="margin:0">$327.68 · 12/15</span></td>
-        <td class="move"><div class="val down">-1.5%</div>
-    <div class="bars"><span><i class="down" style="width:31%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-7.4%</div>
-    <div class="bars"><span><i class="down" style="width:65%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-8.0%</div>
-    <div class="bars"><span><i class="down" style="width:30%;background:#2f6fd6"></i></span><span></span></div></td></tr>
-      
-      <tr><td><b>알파벳</b><br><span class="day" style="margin:0">$262.57 · 12/15</span></td>
-        <td class="move"><div class="val down">-1.5%</div>
-    <div class="bars"><span><i class="down" style="width:31%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-7.7%</div>
-    <div class="bars"><span><i class="down" style="width:67%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-11.2%</div>
-    <div class="bars"><span><i class="down" style="width:42%;background:#2f6fd6"></i></span><span></span></div></td></tr>
-      
-      <tr><td><b>아마존</b><br><span class="day" style="margin:0">$250.87 · 12/15</span></td>
-        <td class="move"><div class="val down">-1.0%</div>
-    <div class="bars"><span><i class="down" style="width:20%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-3.3%</div>
-    <div class="bars"><span><i class="down" style="width:29%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-5.9%</div>
-    <div class="bars"><span><i class="down" style="width:22%;background:#2f6fd6"></i></span><span></span></div></td></tr>
-      
-      <tr><td><b>메타</b><br><span class="day" style="margin:0">$657.72 · 12/15</span></td>
-        <td class="move"><div class="val down">-0.2%</div>
-    <div class="bars"><span><i class="down" style="width:4%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-0.4%</div>
-    <div class="bars"><span><i class="down" style="width:4%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val up">+2.5%</div>
-    <div class="bars"><span></span><span><i class="up" style="width:9%;background:#d6322b"></i></span></div></td></tr>
-      
-      <tr><td><b>테슬라</b><br><span class="day" style="margin:0">$366.18 · 12/15</span></td>
-        <td class="move"><div class="val up">+1.0%</div>
-    <div class="bars"><span></span><span><i class="up" style="width:20%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+0.4%</div>
-    <div class="bars"><span></span><span><i class="up" style="width:4%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-6.2%</div>
-    <div class="bars"><span><i class="down" style="width:23%;background:#2f6fd6"></i></span><span></span></div></td></tr>
-      
-      <tr><td><b>삼성전자</b><br><span class="day" style="margin:0">171,700원 · 12/15</span></td>
-        <td class="move"><div class="val down">-2.2%</div>
-    <div class="bars"><span><i class="down" style="width:44%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-8.2%</div>
-    <div class="bars"><span><i class="down" style="width:71%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-12.8%</div>
-    <div class="bars"><span><i class="down" style="width:48%;background:#2f6fd6"></i></span><span></span></div></td></tr>
-      
-      <tr><td><b>SK하이닉스</b><br><span class="day" style="margin:0">1,155,000원 · 12/15</span></td>
-        <td class="move"><div class="val down">-3.0%</div>
-    <div class="bars"><span><i class="down" style="width:62%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-9.1%</div>
-    <div class="bars"><span><i class="down" style="width:79%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val up">+3.1%</div>
-    <div class="bars"><span></span><span><i class="up" style="width:12%;background:#d6322b"></i></span></div></td></tr>
-      
-    </table></div>
-    <p class="day" style="margin:8px 0 0">막대 길이는 기간마다 가장 크게 움직인 종목을 기준으로 합니다. 상승은 빨강, 하락은 파랑입니다.</p>
-  </section>
-  
 
   
   
@@ -502,6 +432,78 @@
 
   
 
+  
+  
+  
+  <section class="insight">
+    <h2>하이테크 주요 기업 주가 추이 <span class="day">최근 종가 기준 · 1주=5거래일, 1달=21거래일 전 대비</span></h2>
+    
+    <div class="stocks-wrap"><table class="stocks">
+      <tr><th>종목 · 종가</th><th style="text-align:center">1일</th><th style="text-align:center">1주</th><th style="text-align:center">1달</th></tr>
+      
+      <tr><td><b>앤트로픽</b><br><span class="day" style="margin:0">$129.22 · 12/15</span></td>
+        <td class="move"><div class="val up">+4.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+10.6%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:93%;background:#d6322b"></i></span></div></td><td class="move"><div class="val ">-</div>
+    <div class="bars"><span></span><span></span></div></td></tr>
+      
+      <tr><td><b>엔비디아</b><br><span class="day" style="margin:0">$119.22 · 12/15</span></td>
+        <td class="move"><div class="val down">-3.6%</div>
+    <div class="bars"><span><i class="down" style="width:73%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-8.2%</div>
+    <div class="bars"><span><i class="down" style="width:72%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-26.8%</div>
+    <div class="bars"><span><i class="down" style="width:100%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>마이크로소프트</b><br><span class="day" style="margin:0">$422.28 · 12/15</span></td>
+        <td class="move"><div class="val down">-1.4%</div>
+    <div class="bars"><span><i class="down" style="width:28%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-11.4%</div>
+    <div class="bars"><span><i class="down" style="width:100%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-19.4%</div>
+    <div class="bars"><span><i class="down" style="width:72%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>애플</b><br><span class="day" style="margin:0">$327.68 · 12/15</span></td>
+        <td class="move"><div class="val down">-1.5%</div>
+    <div class="bars"><span><i class="down" style="width:31%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-7.4%</div>
+    <div class="bars"><span><i class="down" style="width:65%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-8.0%</div>
+    <div class="bars"><span><i class="down" style="width:30%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>알파벳</b><br><span class="day" style="margin:0">$262.57 · 12/15</span></td>
+        <td class="move"><div class="val down">-1.5%</div>
+    <div class="bars"><span><i class="down" style="width:31%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-7.7%</div>
+    <div class="bars"><span><i class="down" style="width:67%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-11.2%</div>
+    <div class="bars"><span><i class="down" style="width:42%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>아마존</b><br><span class="day" style="margin:0">$250.87 · 12/15</span></td>
+        <td class="move"><div class="val down">-1.0%</div>
+    <div class="bars"><span><i class="down" style="width:20%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-3.3%</div>
+    <div class="bars"><span><i class="down" style="width:29%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-5.9%</div>
+    <div class="bars"><span><i class="down" style="width:22%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>메타</b><br><span class="day" style="margin:0">$657.72 · 12/15</span></td>
+        <td class="move"><div class="val down">-0.2%</div>
+    <div class="bars"><span><i class="down" style="width:4%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-0.4%</div>
+    <div class="bars"><span><i class="down" style="width:4%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val up">+2.5%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:9%;background:#d6322b"></i></span></div></td></tr>
+      
+      <tr><td><b>테슬라</b><br><span class="day" style="margin:0">$366.18 · 12/15</span></td>
+        <td class="move"><div class="val up">+1.0%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:20%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+0.4%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:4%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-6.2%</div>
+    <div class="bars"><span><i class="down" style="width:23%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>삼성전자</b><br><span class="day" style="margin:0">171,700원 · 12/15</span></td>
+        <td class="move"><div class="val down">-2.2%</div>
+    <div class="bars"><span><i class="down" style="width:44%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-8.2%</div>
+    <div class="bars"><span><i class="down" style="width:71%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-12.8%</div>
+    <div class="bars"><span><i class="down" style="width:48%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><b>SK하이닉스</b><br><span class="day" style="margin:0">1,155,000원 · 12/15</span></td>
+        <td class="move"><div class="val down">-3.0%</div>
+    <div class="bars"><span><i class="down" style="width:62%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-9.1%</div>
+    <div class="bars"><span><i class="down" style="width:79%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val up">+3.1%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:12%;background:#d6322b"></i></span></div></td></tr>
+      
+    </table></div>
+    <p class="day" style="margin:8px 0 0">막대 길이는 기간마다 가장 크게 움직인 종목을 기준으로 합니다. 상승은 빨강, 하락은 파랑입니다.</p>
+  </section>
   
 </main>
 
