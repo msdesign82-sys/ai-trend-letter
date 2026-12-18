@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-19 (토)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .stock-chart { display: block; width: 100%; max-width: 720px; height: auto; margin: 6px 0 14px; background: #fff; border-radius: 6px; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-18.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-19 (토) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight today">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>구글 딥마인드가 &#39;제미나이 헬륨&#39;을 출시했다. 종합 지능 평가에서 클로드 오퍼스 5.5와 동점이고 작업 비용은 3분의 1이며, 다중 에이전트 실행에 최적화됐다.</li><li>OpenAI가 ChatGPT와 API에 풀듀플렉스 영상 기능을 갖춘 GPT-Live-1.2를 공개했다. 공유 화면을 보면서 실시간으로 듣고 답한다.</li><li>마이크론이 역대 최대 실적을 내고 2028년까지 D램·낸드 공급 부족을 전망했다. 현물가 하락에 따른 슈퍼사이클 정점론과 상반된 시각이다.</li><li>TechCrunch는 월가가 앤트로픽의 매출을 조 단위로 전망한다고 전했다. 앤트로픽, 안전 연구자, 의원들은 개발 속도 제한을 요구하고 있어 상반된 흐름이다.</li><li>GPT-6.3 아스트라의 능력이 논란이다. 에픽게임즈 COO는 GTA 6급 게임도 수개월이면 만들 수 있다고 주장했고, 게임업계가 반발하고 있다. 이 모델은 가려진 화면에서 손가락 움직임만으로 PIN을 추정하기도 했다.</li><li>&#39;AI 벤치마크의 신뢰성&#39;을 따지는 글이 Hacker News에서 439점을 받았다. 모델 성능 비교 지표를 둘러싼 불신이 드러난다.</li><li>OpenAI가 Codex 같은 에이전트가 AI 연구에서 내리는 결정을 연구자가 얼마나 파악하는지 측정했다. 에이전트 시대의 인간 감독이 연구 주제가 되고 있다.</li><li>EFF가 구글에 모든 사용자가 검색의 AI 기능을 끌 수 있게 하라고 요구했다. 구글과 Bing의 AI 요약을 제거하는 무료 확장 프로그램도 내놨다.</li><li>과기정통부는 무료 AI 에이전트 &#39;모두의 AI&#39;가 출시 3일 만에 전체 이용자 203만 명, 일평균 활성 이용자 63만 명을 넘었다고 밝혔다.</li><li>삼성전기가 엔비디아 루빈 GPU용 FC-BGA 샘플을 투입했고 2027년 양산이 예정돼 있다. 직류 기반 AI 데이터센터 협의체도 출범하는 등 AI 인프라 투자가 이어진다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>구글 제미나이 헬륨 출시</b><span class="refs"><a href="#a2">2</a><a href="#a12">12</a></span><p>Hacker News 520점에 댓글 434개로 반응이 가장 컸고, 오퍼스 5.5급 성능을 3분의 1 비용에 내놓았다는 점이 주목받았다.</p></li><li><b>OpenAI GPT-Live-1.2 풀듀플렉스 영상</b><span class="refs"><a href="#a1">1</a></span><p>OpenAI 공식 발표로 Hacker News에서 353점을 받았고, ChatGPT 이용자에게 바로 닿는 실시간 영상 대화 기능이다.</p></li><li><b>AI 벤치마크의 신뢰성 논쟁</b><span class="refs"><a href="#a7">7</a></span><p>Hacker News 439점으로 높은 관심을 얻었고, 모델 비교 지표의 신뢰성이라는 업계 공통 쟁점을 다뤘다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>모델 경쟁: 성능은 같고 비용은 낮추고 실시간성은 높이고</b><span class="refs"><a href="#a1">1</a><a href="#a2">2</a><a href="#a12">12</a><a href="#a7">7</a><a href="#a10">10</a></span><p>구글은 오퍼스 5.5급 성능을 3분의 1 비용에 내놓았고, OpenAI는 영상을 보며 실시간 대화하는 모델을 공개했다. 각사가 에이전트 구동 효율과 멀티모달 상호작용을 앞세워 경쟁하고 있다. 한편 벤치마크 신뢰성 논란도 함께 나온다.</p></li><li><b>AI 능력 향상이 낳는 산업 충격과 보안 우려</b><span class="refs"><a href="#a16">16</a><a href="#a17">17</a><a href="#a9">9</a></span><p>GPT-6.3 아스트라가 게임 제작 속도 논쟁과 PIN 추정 테스트 결과로 동시에 거론된다. 능력이 빨리 오르면서 산업 내 갈등과 보안 위험이 함께 커지고 있다. 음성 딥페이크 탐지가 새 생성기에서 무너진다는 연구도 같은 맥락이다.</p></li><li><b>속도 조절과 감독, 선택권을 둘러싼 요구</b><span class="refs"><a href="#a6">6</a><a href="#a4">4</a><a href="#a5">5</a></span><p>앤트로픽 등은 개발 속도 제한을 요구하지만 월가는 가속에 베팅한다. OpenAI는 에이전트에 대한 인간 감독을 측정하고, EFF는 이용자가 검색 AI를 끌 권리를 요구한다. AI 확산에 맞춰 통제와 선택권 논의가 커지고 있다.</p></li><li><b>AI 인프라 수요가 반도체·전력 투자로 이어짐</b><span class="refs"><a href="#a11">11</a><a href="#a18">18</a><a href="#a19">19</a><a href="#a15">15</a></span><p>AI 데이터센터 투자가 메모리 수요를 끌어올려 마이크론이 사상 최대 실적을 냈다. 삼성전기의 루빈용 기판, 직류 전력 데이터센터 협의체, SK스퀘어의 AI·반도체 중심 포트폴리오 재편도 같은 흐름이다.</p></li><li><b>AI의 대중화: 서비스와 기기</b><span class="refs"><a href="#a20">20</a><a href="#a8">8</a><a href="#a14">14</a></span><p>정부의 무료 &#39;모두의 AI&#39;는 빠르게 이용자를 모았다. OpenAI는 ChatGPT UI를 개편하고 첫 AI 스피커를 준비 중이지만 출시는 내년 3~4월로 늦춰졌다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>기술 경쟁</b><p>비슷한 성능을 더 낮은 비용으로 내놓는 경쟁이 강해지고 있다. 다만 벤치마크 신뢰성 논란이 있어 실제 업무 성과로 검증하는 일이 중요해진다.</p></li><li><b>통제와 신뢰</b><p>모델 능력이 오를수록 보안 위험, 인간 감독, 이용자 선택권 요구가 함께 커진다. 속도 경쟁과 안전 논의가 충돌하는 구도가 이어질 전망이다.</p></li>
+    </ul>
+  </section>
+  
+
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/18 17:00</span>
+        <span>+ Hacker News</span>
+        <span class="score">17.1</span>
+      </div>
+      <a class="title" href="https://openai.com/index/introducing-gpt-live-1-2" target="_blank" rel="noopener">Introducing GPT-Live-1.2 with full-duplex video</a>
+      <p class="summary">GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/19 01:33</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Gemini Helium</a>
+      <p class="summary">Hacker News 520점 · 댓글 434개 · https://news.ycombinator.com/item?id=50953587</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/19 01:15</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">Anthropic&#39;s Rattle Language</a>
+      <p class="summary">Hacker News 479점 · 댓글 328개 · https://news.ycombinator.com/item?id=50953345</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/18 20:30</span>
+        
+        <span class="score">12.2</span>
+      </div>
+      <a class="title" href="https://openai.com/index/human-oversight-of-ai-research" target="_blank" rel="noopener">Staying in the loop: Measuring human oversight of agent-mediated AI research</a>
+      <p class="summary">OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/19 07:19</span>
+        
+        <span class="score">12.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/" target="_blank" rel="noopener">EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension</a>
+      <p class="summary">The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/19 05:48</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/" target="_blank" rel="noopener">Anthropic wants to pace AI development. Wall Street is betting on acceleration.</a>
+      <p class="summary">Wall Street projects trillion-dollar revenues for Anthropic, even as the AI company, safety researchers, and lawmakers push for restrictions on the pace of development of increasingly powerful AI models.</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/18 17:44</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://hamel.dev/blog/posts/benchmarks/" target="_blank" rel="noopener">Lies, Damned Lies, and AI Benchmarks</a>
+      <p class="summary">Hacker News 439점 · 댓글 166개 · https://news.ycombinator.com/item?id=50948647</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">OpenAI</span>
+        <span>12/18 17:00</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://openai.com/index/how-we-built-intelligent-ui" target="_blank" rel="noopener">How we built Intelligent UI in ChatGPT</a>
+      <p class="summary">Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">HF Daily Papers</span>
+        <span>12/18 09:00</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://huggingface.co/papers/2612.23279" target="_blank" rel="noopener">AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks</a>
+      <p class="summary">Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back…</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">Google AI</span>
+        <span>12/19 01:00</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/" target="_blank" rel="noopener">Google’s 2026 year in review: Research breakthroughs for the agentic era</a>
+      <p class="summary">Collage of 2026 research visuals, including a robot in a kitchen, a hummingbird, and tiles for Gemini Neon and Gemma 4.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/18 22:08</span>
+        
+        <span class="score">13.4</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261218000472" target="_blank" rel="noopener">“메모리 없어서 못판다” 역대급 실적 마이크론의 자신감…“삼전닉스도 끄떡 없다”</a>
+      <p class="summary">메모리 반도체 현물가격이 하락하면서 슈퍼사이클 정점론이 제기되고 있지만, 미국 마이크론은 역대 최대 실적을 기록하며 정반대의 시장 전망을 내놨다. 인공지능(AI) 데이터센터 투자가 메모리 수요를 끌어올리면서 2028년까지 D램과 낸드플래시 공급 부족이 이어질 것이라는 관측이다. 삼성전자와 SK하이닉스도 AI용 고부가 메모리 수요를 기반으로 실적 호조를 이어갈 가능성이 커지고 있다. 18일 업계에 따르면 마이크론은 2027회계연도 1분기 매출 6</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/19 06:07</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218629" target="_blank" rel="noopener">구글, &#39;제미나이 헬륨&#39; 출시...오퍼스 5.5와 동급 성능에 비용은 3분의 1</a>
+      <p class="summary">구글이 종합 지능 평가에서 앤트로픽의 &#39;클로드 오퍼스 5.5&#39;와 동점을 기록하면서도 작업 비용은 3분의 1에 불과한 중급 AI 모델을 출시했다. 여러 AI 에이전트를 동시에 가동하는 데 최적화한 것으로, 최근 국내에 무료로 출시한 &#39;제미나이 에이전트&#39;의 기본 모델로도 채택했다.구글 딥마인드는 18일(현지시간) 공식 블로그를 통해 대규모 업무 처리와 코딩, AI 에이전트 실행에 특화한 최신 모델 &#39;제미나이 헬륨(Gemini Helium)&#39;을 출시했다고 밝혔다.지난달 출시한 경량 모델 &#39;제미나이 4 하이드로젠&#39;을 불과 한 달여 만에 대</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/18 19:19</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261218191900" target="_blank" rel="noopener">인젠트, 오라클 대체부터 AI 활용까지…기업용 포스트그레SQL 운영 전략 공개</a>
+      <p class="summary">[지디넷코리아]인젠트가 오픈소스 데이터베이스(DB) 포스트그레SQL(PostgreSQL)을 기업 핵심 업무 시스템에 적용하기 위한 운영 전략과 인공지능(AI) 활용 방안을 제시했다.인젠트는 웨비나를 통해 기업용 포스트그레SQL 운영 및 기술지원 전략을 소개했다고 18일 밝혔다.이번 웨비나는 포스트그레SQL 도입이 비용 절감을 넘어 핵심 업무 시스템으로 확대되면서 중요해진 안정성과 보안, 운영 효율 확보 방안을 공유하기 위해 마련됐다.남재욱 인젠트 부사장은 기업용 DB 플랫폼 &#39;엑스퍼DB 엔터프라이즈 플러스(eXperDB Enterp…</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/18 16:22</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218614" target="_blank" rel="noopener">오픈AI, 첫 AI 스피커 출시 내년 3~4월로 연기...기업용 기능도 추진</a>
+      <p class="summary">오픈AI의 첫 AI 하드웨어 기기 출시가 당초 내년 2월에서 빨라야 3~4월로 늦춰진 것으로 알려졌다. 개인용으로 기획한 제품에 기업 고객을 위한 기능도 추가하기로 했다.디 인포메이션은 17일(현지시간) 소식통을 인용, 오픈AI가 당초 내년 2월로 예정했던 첫 하드웨어 기기 출시를 빨라야 3~4월로 늦췄다고 전했다.오픈AI는 한때 올해 안에 제품을 공개하는 방안까지 검토했다. 정확한 출시 지연 이유는 알려지지 않았으나, 소식통 중 한명은 공급망 문제를 꼽았다.이에 샘 알트먼 CEO와 그렉 브록먼 사장은 소비자 반응을 하루빨리 확인하</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">블로터</span>
+        <span>12/18 18:08</span>
+        
+        <span class="score">12.3</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=681867" target="_blank" rel="noopener">SK스퀘어, FSK L&amp;S 지분 SK네트웍스에 매각…AI·반도체 투자 집중</a>
+      <p class="summary">SK스퀘어가 글로벌 통합물류 기업 FSK L&amp;S의 보유 지분 전량을 매각한다. 기존 투자자산을 현금화해 신규 투자 여력을 확보하고 인공지능(AI)·반도체 중심으로 투자 포트폴리오를 재편한다는 전략이다.18일 업계에 따르면 SK네트웍스는 이날 이사회를 열고 SK스퀘어와 저스다(JUSDA)가 보유한 FSK L&amp;S 보통주 402만6250주(지분율 100%)를 1280억원에 인수하기로 의결했다. FSK L&amp;S의 지분은 SK스퀘어가 60%, 폭스콘의 물류 자회사인 저스다가 40%를 보유하고 있다.이번 매각 대상인 FSK L&amp;S는 반도체·이차</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/19 07:00</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218592" target="_blank" rel="noopener">[12월18일] &#34;GTA 6도 수개월이면 만든다&#34;...발칵 뒤집힌 게임업계</a>
+      <p class="summary">생성 AI 등장 이후 가장 강하게 반발해 온 산업 중 하나가 게임업계입니다. 그러나 AI의 게임 제작 능력이 급격하게 향상되면서 게임사 경영진과 개발자, 이용자 사이의 갈등도 새로운 국면에 접어들었습니다.논쟁에 불을 붙인 것은 세계적인 게임 개발사이자 게임 엔진 &#39;언리얼 엔진&#39;으로 유명한 에픽게임즈의 대니얼 보겔 최고운영책임자(COO)입니다.보겔 COO는 12일(현지시간) X를 통해 오픈AI의 &#39;GPT-6.3 아스트라&#39;를 활용하면 &#39;그랜드 테프트 오토 6(GTA 6)&#39;와 같은 규모의 게임도 내년 2~3월 개발에 착수해 수개월 뒤 출</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/19 06:00</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261218000413" target="_blank" rel="noopener">스마트폰 화면 안 보여도 뚫렸다?… AI, 손가락 움직임만으로 비밀번호 추측</a>
+      <p class="summary">스마트폰에 비밀번호를 입력할 때 다른 사람이 볼 수 없도록 가려도 인공지능(AI)이 이를 알아낼 가능성이 제기됐다. 18일 업계에 따르면 AI 성능 비교 플랫폼 디자인아레나를 운영하는 미국 인텔리전스는 최근 오픈AI의 최신 AI 모델 &#39;GPT-6.3 아스트라&#39;가 스마트폰 화면이 차단된 상태에서도 잠금 해제용 개인식별번호(PIN)를 추정한 테스트 결과를 발표했다. 연구진은 스마트폰에 숫자 비밀번호를 입력하는 과정을 노트북 웹캠으로 녹화한 영상 5</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/18 18:32</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261218181943" target="_blank" rel="noopener">삼성전기, 엔비디아 &#39;루빈 GPU&#39;용 FC-BGA 샘플 투입</a>
+      <p class="summary">[지디넷코리아]삼성전기는 18일 세종사업장에서 엔비디아 루빈 그래픽처리장치(GPU)용 반도체 기판 플립칩(FC)-볼그리드어레이(BGA) 샘플 투입식을 개최했다고 밝혔다. 엔비디아 관계자는 세종사업장 신규 공장 공사 현장을 둘러보며 증축 상황과 향후 생산 인프라 구축 계획을 확인했다. 삼성전기는 &#34;이번 증설은 지난 10월 발표한 장기협력에 기반을 두고 있다&#34;며 &#34;첨단 GPU부터 고속 네트워킹 스위치까지 컴퓨팅·네트워킹 분야 엔비디아 공급망에서 역할을 확대하겠다&#34;고 밝혔다. 이날 샘플 투입식으로 2027년 양산 예정인 엔비디아 루빈 G…</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/18 18:14</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261218181443" target="_blank" rel="noopener">씨이랩, 한전기술지주 ‘직류 전력 기반 AI 데이터센터 협의체’ 참여…&#34;GPU 공급&#34;</a>
+      <p class="summary">[지디넷코리아]AI 인프라 소프트웨어 전문기업 씨이랩(대표 윤세혁·채정환)은 한전기술지주가 17일 전남 나주에서 개최한 ‘직류기반 AI 데이터센터 기술사업화 워크숍’에 참여, 한전기술지주가 구성을 추진하는 ‘직류 전력 기반 AI 데이터센터 협의체’에서 GPU 인프라 분야를 맡는다.직류 배전은 AI 데이터센터의 전력 효율을 높일 방안으로 주목받고 있다. 교류(AC)로 들어온 전기가 서버에서 쓰는 직류(DC)가 되기까지 여러 차례 변환을 거치는데, 직류 배전은 이 변환 단계를 줄여 전력 손실과 발열을 낮출 수 있다.글로벌 AI 반도체·…</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/18 18:35</span>
+        
+        <span class="score">11.3</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261218000455" target="_blank" rel="noopener">모두의 AI, 일평균 활성 이용자 63만명…120만 다운로드</a>
+      <p class="summary">대국민 무료 인공지능(AI) 에이전트 서비스 &#39;모두의 AI&#39; 3종 일평균 활성 이용자가 63만명, 전체 이용자는 203만명을 넘어섰다. 과학기술정보통신부는 모두의 AI 일평균 전체 이용자와 활성 이용자 수는 각각 203만3000명, 63만1000명, 누적 앱 다운로드 수는 120만1000건이라고 18일 밝혔다. 출시 3일 만의 결과다. 국민들이 모바일 앱뿐만 아니라 전화·메신저·포털 등 친숙한 접점으로 이용, 서비스가 빠르게 확산되는 것으로 나</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+  
+  
+  <section class="insight">
+    <h2>하이테크 주요 기업 주가 추이 <span class="day">최근 종가 기준 · 1주=5거래일, 1달=21거래일 전 대비</span></h2>
+    <img class="stock-chart" src="2026-12-19.png" alt="하이테크 7개 기업 1달 주가 추이 비교 선 그래프">
+    <div class="stocks-wrap"><table class="stocks">
+      <tr><th>종목 · 종가</th><th style="text-align:center">1일</th><th style="text-align:center">1주</th><th style="text-align:center">1달</th></tr>
+      
+      <tr><td><span style="color:#6a4ce2">■</span> <b>애플</b><br><span class="day" style="margin:0">$337.76 · 12/18</span></td>
+        <td class="move"><div class="val up">+2.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:21%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-0.3%</div>
+    <div class="bars"><span><i class="down" style="width:3%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-4.2%</div>
+    <div class="bars"><span><i class="down" style="width:27%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#f2a600">■</span> <b>알파벳</b><br><span class="day" style="margin:0">$282.49 · 12/18</span></td>
+        <td class="move"><div class="val up">+0.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:7%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+5.1%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:18%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+0.0%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:3%;background:#d6322b"></i></span></div></td></tr>
+      
+      <tr><td><span style="color:#00b894">■</span> <b>마이크로소프트</b><br><span class="day" style="margin:0">$452.15 · 12/18</span></td>
+        <td class="move"><div class="val up">+2.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:23%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+2.8%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:10%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-11.0%</div>
+    <div class="bars"><span><i class="down" style="width:71%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#008a17">■</span> <b>엔비디아</b><br><span class="day" style="margin:0">$141.22 · 12/18</span></td>
+        <td class="move"><div class="val up">+2.5%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:20%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+10.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:39%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-6.5%</div>
+    <div class="bars"><span><i class="down" style="width:41%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#f47230">■</span> <b>앤트로픽</b><br><span class="day" style="margin:0">$155.07 · 12/18</span></td>
+        <td class="move"><div class="val up">+12.8%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+27.5%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td><td class="move"><div class="val ">-</div>
+    <div class="bars"><span></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#257de0">■</span> <b>메타</b><br><span class="day" style="margin:0">$712.46 · 12/18</span></td>
+        <td class="move"><div class="val up">+1.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:10%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+3.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:13%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+15.6%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td></tr>
+      
+      <tr><td><span style="color:#b5179e">■</span> <b>스페이스X</b><br><span class="day" style="margin:0">$154.00 · 12/18</span></td>
+        <td class="move"><div class="val up">+1.0%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:8%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+6.4%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:23%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+7.3%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:47%;background:#d6322b"></i></span></div></td></tr>
+      
+    </table></div>
+    <p class="day" style="margin:8px 0 0">막대 길이는 기간마다 가장 크게 움직인 종목을 기준으로 합니다. 상승은 빨강, 하락은 파랑입니다.</p>
+  </section>
+  
+</main>
+
+</body>
+</html>
