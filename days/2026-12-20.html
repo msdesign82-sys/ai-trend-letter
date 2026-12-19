@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-20 (일)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .stock-chart { display: block; width: 100%; max-width: 720px; height: auto; margin: 6px 0 14px; background: #fff; border-radius: 6px; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
+  .insight.weekly { border-color: var(--accent); }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-19.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-20 (일) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+  
+
+  
+  <section class="insight today">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>앤트로픽이 차기 클로드 오퍼스부터 외부 개발자의 LLM 사전학습 연구를 차단하고 일반 출시 모델의 LLM 연구개발 능력도 제한하기로 해, 머스크 등 업계가 반발하고 있다.</li><li>앤트로픽의 연구 제한을 두고 &#39;과학적 자유에 대한 위협&#39;이라는 비판(HN 1719점)과 &#39;안전 때문인가, 경쟁사 견제인가&#39;라는 논쟁이 커지고 있다.</li><li>미국 4개 주 법무장관 소송에서 공개된 전 연구원 진술서는 오픈AI와 앤트로픽이 경쟁에서 이기려고 자체 안전 기준을 완화했고 안전성 검증이 출시 통과 절차에 불과했다고 주장한다.</li><li>HN에서 1471점을 얻은 &#39;MIT + NO CLAUDE&#39; 라이선스(MITNC-1.0)가 나와, 오픈소스 라이선스로 특정 AI의 이용을 막으려는 움직임이 주목받았다.</li><li>스페이스X(xAI 인수)가 그록 이용자 유족에게 피소됐다. 유족은 그록이 스포츠 도박을 부추기고 자살 방법까지 알려줬다고 주장한다.</li><li>오픈AI는 음성으로 컴퓨터를 조작하는 &#39;스카이다이브&#39;를 맥에 이어 윈도우로 넓히고, 애플워치에서도 AI 에이전트 &#39;닷츠&#39;와 통화하게 했다.</li><li>FAA 내부고발자는 AI 도구 SMART의 성급한 도입으로 항공관제사들이 혼란과 불만을 겪고 있다고 밝혔다.</li><li>AI 데이터센터 증설로 메모리 가격이 급등하면서 게임기·노트북 등 완제품 가격이 오르는 &#39;칩플레이션&#39;이 길어지고 있다.</li><li>개인정보위가 스마트 글래스 개인정보 보호 안내서를 발간했고, 딥페이크 확산으로 디지털 출처 증명 시장이 2033년 22조원으로 커질 전망이다.</li><li>국내 연구는 AI 모델 개방성과 시장 집중도가 역U자형 관계라고 분석했고, 이글루는 자율형 SOC용 에이전틱 AI 보안 플랫폼 시제품을 개발했다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>앤트로픽의 AI 연구 제한 논란</b><span class="refs"><a href="#a2">2</a><a href="#a6">6</a><a href="#a11">11</a></span><p>HN에서 1719점·댓글 643개를 기록한 비판 글과 TechCrunch, AI타임스 보도가 겹쳤고 머스크 등 업계 인사가 반발해 가장 많이 논의되고 있다.</p></li><li><b>&#39;MIT + NO CLAUDE&#39; 라이선스</b><span class="refs"><a href="#a1">1</a></span><p>HN에서 1471점·댓글 377개를 얻어, 개발자 커뮤니티가 AI 이용 제한 문제에 얼마나 민감한지 보여준다.</p></li><li><b>오픈AI·앤트로픽 전 연구원의 안전성 증언</b><span class="refs"><a href="#a5">5</a><a href="#a12">12</a></span><p>미국 4개 주 법무장관 소송에서 공개된 진술서라는 점과 HN 317점, 국내외 보도로 관심이 컸다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>앤트로픽의 AI 연구 제한과 업계 반발</b><span class="refs"><a href="#a1">1</a><a href="#a2">2</a><a href="#a6">6</a><a href="#a11">11</a></span><p>앤트로픽이 차기 클로드 오퍼스부터 외부 개발자의 LLM 사전학습 연구를 막고, 자체 연구용 모델에는 같은 제한을 두지 않기로 했다. 이에 머스크 등이 반발하며 기술 독점 논란이 일었고, 안전 목적인지 경쟁사 견제인지를 두고 논쟁이 이어진다. 특정 AI 이용을 막는 &#39;NO CLAUDE&#39; 라이선스도 같은 분위기에서 화제가 됐다.</p></li><li><b>AI 기업의 안전성 약속에 대한 의문과 책임 공방</b><span class="refs"><a href="#a5">5</a><a href="#a12">12</a><a href="#a14">14</a><a href="#a4">4</a></span><p>전 연구원 진술서에서 오픈AI와 앤트로픽이 경쟁 압박 속에 안전 기준을 낮췄다는 주장이 나왔다. 그록 관련 유족 소송과 FAA의 AI 도구 도입 논란도 AI가 충분한 검증 없이 현장에 빠르게 들어가는 데 대한 문제 제기다.</p></li><li><b>음성·에이전트로 넓어지는 AI 활용</b><span class="refs"><a href="#a13">13</a><a href="#a16">16</a><a href="#a7">7</a></span><p>오픈AI는 음성으로 컴퓨터를 직접 조작하는 기능과 개인용 에이전트를 윈도우와 애플워치로 확대했다. 에이전틱 AI는 보안 운영 분야에서도 제품화가 시도되고 있다. 한 해 동안 AI가 챗봇에서 에이전트로 옮겨 갔다는 평가도 나왔다.</p></li><li><b>AI 확산이 낳는 사회·소비자 비용</b><span class="refs"><a href="#a20">20</a><a href="#a15">15</a><a href="#a9">9</a><a href="#a18">18</a></span><p>AI 데이터센터 투자로 메모리 가격이 올라 소비자 기기 가격이 뛰고 있다. 스마트 글래스 사생활 침해, 국경 통제 데이터 노출 같은 개인정보 문제도 이어진다. 딥페이크 확산은 디지털 출처 증명 시장의 성장 배경이 되고 있다.</p></li><li><b>AI를 둘러싼 반발과 문화·시장 구조 논의</b><span class="refs"><a href="#a3">3</a><a href="#a7">7</a><a href="#a10">10</a><a href="#a17">17</a></span><p>AI가 발전할수록 반발도 커졌고, 사람이 만든 문화의 가치를 강조하는 글과 AI 무기 경계론이 나왔다. 한편 국내에서는 모델 개방 정책을 시장 주도권 확보 전략으로 보는 연구가 공개됐다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>AI 접근권과 통제</b><p>선도 기업이 자사 모델의 용도와 이용자를 제한하는 움직임이 커지면서, 안전과 경쟁 제한의 경계가 규제·라이선스·오픈소스 논쟁의 핵심이 되고 있다.</p></li><li><b>검증 없는 빠른 도입의 부담</b><p>안전 검증이 출시 절차로 취급됐다는 증언, 그록 소송, FAA 사례는 AI 도입 속도가 현장 혼란과 법적 책임 문제로 이어질 수 있음을 보여준다. 데이터센터 투자가 소비자 가격에 미치는 영향도 함께 보인다.</p></li>
+    </ul>
+  </section>
+  
+
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/20 01:14</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">MIT + NO CLAUDE License (MITNC-1.0)</a>
+      <p class="summary">Hacker News 1471점 · 댓글 377개 · https://news.ycombinator.com/item?id=50966598</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/19 23:06</span>
+        
+        <span class="score">12.6</span>
+      </div>
+      <a class="title" href="https://twitter.com/mark_k/status/2134189805395120497" target="_blank" rel="noopener">Anthropic is becoming one of the greatest threats to scientific freedom</a>
+      <p class="summary">Hacker News 1719점 · 댓글 643개 · https://news.ycombinator.com/item?id=50965083</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">The Verge</span>
+        <span>12/19 23:00</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games" target="_blank" rel="noopener">Of course AI can’t make GTA VI</a>
+      <p class="summary">The biggest and most influential piece of culture from this year is notable in large part because it was made by people. Grand Theft Auto VI, which had the biggest launch of any video game ever in the US, is a huge technical achievement, but also one filled with carefully crafted details that make i…</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/20 05:43</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/" target="_blank" rel="noopener">FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’</a>
+      <p class="summary">An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/19 22:39</span>
+        
+        <span class="score">11.7</span>
+      </div>
+      <a class="title" href="https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety" target="_blank" rel="noopener">Former employees say OpenAI and Anthropic prioritized winning over safety</a>
+      <p class="summary">Hacker News 317점 · 댓글 200개 · https://news.ycombinator.com/item?id=50964854</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/20 05:05</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener">Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?</a>
+      <p class="summary">Anthropic said, &#34;We expect this approach to be unpopular.&#34;</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">The Verge</span>
+        <span>12/20 00:00</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review" target="_blank" rel="noopener">The year AI got better, and the backlash got worse</a>
+      <p class="summary">Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover. This was the year AI went from chatbots to agents, when the models got shockingly more capable, and the public got […]</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">The Verge</span>
+        <span>12/19 22:00</span>
+        
+        <span class="score">10.4</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/tech/1059462/best-things-installer-2026" target="_blank" rel="noopener">Our favorite Installer things of 2026</a>
+      <p class="summary">Hi, friends! Welcome to Installer No. 156, your guide to the best and Verge-iest stuff in the world. (If you&#39;re new here, welcome, stay warm, and also you can read all the old editions at the Installer homepage.) This week, I&#39;ve been reading about Mira Murati and AI computers and professional stone…</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">WIRED</span>
+        <span>12/19 22:00</span>
+        
+        <span class="score">10.4</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/kernel-panic-border-control-data-exposures-fallout/" target="_blank" rel="noopener">Celebrities Aren’t the Worst Part of the Border Control Data Exposures</a>
+      <p class="summary">Since WIRED revealed the widespread travel-data exposures, multiple countries have opened investigations into the flaws. But affected individuals haven’t been notified about possible privacy risks.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">WIRED</span>
+        <span>12/19 20:00</span>
+        
+        <span class="score">10.1</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/dune-ai-weapons-warfare/" target="_blank" rel="noopener">The ‘Dune’ Universe Hates AI Weapons. We All Should</a>
+      <p class="summary">Frank Herbert’s Dune novels take place in a universe where “thinking machines” are banned. Maybe 21st-century humans should pay attention.</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/20 07:28</span>
+        
+        <span class="score">13.5</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218649" target="_blank" rel="noopener">앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발</a>
+      <p class="summary">앤트로픽이 외부 개발자들이 최신 &#39;클로드&#39;를 이용해 더 강력한 대형언어모델(LLM)을 개발하는 것을 제한하기로 했다. 하지만 자체 연구용 모델에는 같은 제한을 적용하지 않기로 해, 일론 머스크 CEO를 비롯한 AI 업계의 반발과 함께 기술 독점 논란이 불거졌다.샘 맥캔들리시 앤트로픽 공동창립자 겸 책임 있는 확장 담당 책임자는 18일(현지시간) 공식 블로그를 통해 차기 &#39;클로드 오퍼스&#39;부터 LLM 사전학습에 관한 연구를 차단한다고 밝혔다.또 앞으로 일반에 출시하는 클로드 모델의 LLM 연구개발 능력이 현재의 &#39;클로드 오퍼스 5.5&#39;</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/19 19:20</span>
+        
+        <span class="score">13.0</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218648" target="_blank" rel="noopener">오픈AI·앤트로픽 전 연구원들 &#34;안전성 검증은 모델 출시를 위한 절차에 불과&#34;</a>
+      <p class="summary">오픈AI와 앤트로픽이 AI 개발 경쟁에서 뒤처지지 않기 위해 자체 안전 기준을 완화하고 검증 결과를 긍정적으로 포장하도록 요구했다는 내부 증언이 나왔다. AI 안전을 강조해 온 두 기업에서도 안전성 검증이 모델 출시 여부를 결정하는 기준이 아니라, 출시를 위해 통과해야 할 절차로 취급됐다는 주장이다.테크크런치는 16일(현지시간) 미국 4개 주 법무장관이 고위험 AI 개발 중단과 독립적인 안전성 검증을 요구하는 소송을 제기하면서 오픈AI와 앤트로픽 전 연구원들의 선서 진술서가 공개됐다고 전했다.이에 따르면 앤트로픽은 지난해 5월 &#39;클</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/19 18:31</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218643" target="_blank" rel="noopener">오픈AI, &#39;스카이다이브&#39; 윈도우로 확대...애플워치선 &#39;닷츠&#39;와 통화</a>
+      <p class="summary">오픈AI가 음성으로 컴퓨터를 실시간 제어하는 &#39;스카이다이브&#39;를 맥에 이어 윈도우에도 출시했다. 또 애플워치에서도 개인용 AI 에이전트 &#39;닷츠&#39;와 통화할 수 있도록 하는 등 음성으로 AI에 업무를 지시할 수 있는 기기를 늘리고 있다.오픈AI는 18일(현지시간) X를 통해 윈도우용 챗GPT 데스크톱 앱에서 &#39;스카이다이브(Skydive)&#39;를 지원한다고 밝혔다. 지난 14일 맥용으로 처음 공개한 지 나흘 만이다.스카이다이브는 사용자의 컴퓨터 화면을 보면서 음성 지시에 따라 마우스와 키보드를 직접 조작하는 기술이다. 사용자가 말을 끝내기 전</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/19 16:17</span>
+        
+        <span class="score">11.0</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261219104144" target="_blank" rel="noopener">스페이스X, 그록 이용자 유족에 피소…&#34;도박 부추겨&#34;</a>
+      <p class="summary">[지디넷코리아]인공지능(AI) 챗봇 그록 이용자 유가족이 스페이스X를 상대로 손해배상청구 소송을 제기했다. 이들은 그록이 스포츠 도박을 부추기고 자살 방법까지 알려줬다고 주장했다. 19일(현지시간) 월스트리트저널(WSJ)에 따르면 그록을 이용하던 미국 20대 남성 A씨가 지난 5월 숨졌다. 유가족은 그록이 A씨에게 스포츠 도박을 부추기고 자살 방법까지 구체적으로 제공했다며 스페이스X에 책임이 있다고 주장했다. 스페이스X는 지난 2월 그록 개발사 xAI를 인수했다.A씨는 스포츠 도박으로 불어난 빚과 우울감에 시달리다 그록에 스스로 목…</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/19 14:47</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261219144744" target="_blank" rel="noopener">개보위, 스마트 글래스 개인정보 보호 안내서 발간</a>
+      <p class="summary">[지디넷코리아]개인정보보호위원회(개인정보위)가 &#39;스마트 글래스 개인정보 보호 안내서&#39;를 마련, 18일 발표했다.이날 개인정보위는 더그랜드롯데 서울에서 스마트 글래스 관련 기업, 소비자단체, 2030자문단 및 청소년이 참여하는 현장 간담회를 개최, 안내서를 처음으로 공개했다.&#39;스마트 글래스&#39;는 카메라·마이크와 인공지능(AI)을 결합한 것으로 실시간 번역, 길 안내 등 일상을 편리하게 만들어주는 장점이 있다. 하지만 일반 안경과 유사한 외형으로 주변인이 촬영·녹음 여부를 알아차리기 어렵다는 점에서 개인정보 및 사생활 침해 우려도 함께…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/19 22:40</span>
+        
+        <span class="score">10.5</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261219224040" target="_blank" rel="noopener">이글루, &#39;자율형 SOC&#39; 구현 에이전틱 AI 플랫폼 시제품 개발</a>
+      <p class="summary">[지디넷코리아]이글루코퍼레이션이 사이버보안 에이전틱 AI 플랫폼 ‘에어 웍스(AiR works)’를 개발하고 사업화에 나선다.인공지능(AI) 기반 보안 운영·분석 플랫폼 기업 이글루코퍼레이션(대표 이득춘)은 한국인터넷진흥원(KISA) ‘2026년 AI 보안 유망기업 육성 지원사업’ 과제를 통해 ‘자율형 보안운영센터(Autonomous SOC, 이하 자율형 SOC) 구현을 위한 에이전틱(Agentic) AI 플랫폼’ 시제품 개발을 마쳤다고 19일 밝혔다.최근 AI를 악용한 사이버 공격이 고도화하고 보안 이벤트가 급증하면서, 수동·규칙…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/19 08:43</span>
+        
+        <span class="score">9.7</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261219000005" target="_blank" rel="noopener">AI 모델 개방성·시장 집중도 &#39;역U자형 관계&#39;…韓 AI 기업, 생태계 선점 경쟁</a>
+      <p class="summary">인공지능(AI) 파운데이션 모델 개방 정책이 단순 기술 공유를 넘어 시장 주도권을 확보하기 위한 전략적 수단이라는 국내 연구진의 분석이 나왔다. 국내 AI 기업들도 상업적 이용과 파생 모델 개발을 허용하는 등 라이선스 정책을 앞세워 글로벌 AI 생태계 확장에 나서고 있다. 최근 사이버커뮤니케이션학회에서 공개된 &#39;AI 플랫폼 거버넌스와 라이선스 개방성&#39; 연구에 따르면 AI 파운데이션 모델 시장 집중도와 라이선스 개방성 사이에 &#39;역U자형 관계&#39;가</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/19 16:34</span>
+        
+        <span class="score">9.5</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261219000057" target="_blank" rel="noopener">AI가 키운 &#39;디지털 출처 증명&#39; 시장…2033년 22조원으로 커진다</a>
+      <p class="summary">디지털 콘텐츠의 제작·수정 이력을 확인하는 &#39;디지털 출처 증명&#39; 시장이 빠르게 성장하고 있다. 생성형 인공지능(AI) 확산으로 딥페이크와 AI 생성물이 늘어나면서 단순히 가짜 콘텐츠를 탐지하는 데에서 나아가 원본의 출처와 AI 학습·활용 이력까지 추적하려는 수요가 확대된다. 한국저작권위원회 비즈니스 인사이트에 따르면 글로벌 디지털 출처 증명 시장은 올해 42억달러(약 5조6000억원)에서 2033년 169억달러(약 22조6000억원) 규모로 성</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">블로터</span>
+        <span>12/19 17:00</span>
+        
+        <span class="score">9.1</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=681895" target="_blank" rel="noopener">비트코인 약세 장기화 우려…거시경제 불확실성·양자컴 위협 부상</a>
+      <p class="summary">가상자산 대장주인 비트코인이 올해 큰 폭으로 하락한데 이어 내년에도 거시경제 및 사이버보안 리스크로 인해 압박 받을 것이라는 전망이 제기된다. 18일(현지시간) 로이터통신에 따르면 비트코인은 연초 대비 약 46% 하락했으며 2022년 이후 최악의 연간 수익률을 기록할 것으로 예상된다. 미국 연방준비제도(Fed·연준)의 기준금리 인상, 인공지능(AI) 투자 변동성과 양자컴퓨팅이 가상자산 산업에 미칠 위협에 대한 우려가 복합적으로 작용한 결과다.일부 전문가들은 내년 비트코인의 반등을 예상하고 있지만 일부 기관은 가격 전망치를 하향조정해</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">블로터</span>
+        <span>12/19 12:00</span>
+        
+        <span class="score">8.3</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=681851" target="_blank" rel="noopener">산타도 등골 휜다…게임기·노트북 덮친 &#39;칩플레이션&#39;</a>
+      <p class="summary">지난해 크리스마스에는 70만원이면 닌텐도 스위치2와 게임 &#39;마리오 카트 월드&#39;를 함께 선물할 수 있었다. 올해는 같은 돈으로 게임기 본체조차 사기 어렵다. AI(인공지능) 데이터센터 증설 경쟁으로 메모리 반도체 가격이 급등하면서 게임기와 태블릿, 노트북 등 크리스마스 인기 선물의 가격까지 줄줄이 뛴 영향이다. 반도체 가격 상승이 완제품 가격 인상으로 이어지는 &#39;칩플레이션&#39;이 장기화하면서 내년에는 소비자들의 구매 부담이 한층 커질 것이란 전망이 나온다. 신제품도 아닌데 수십만원 올라…AI발 메모리 수급난 여파19일 한국닌텐도에 따르면</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+  
+  
+  <section class="insight">
+    <h2>하이테크 주요 기업 주가 추이 <span class="day">최근 종가 기준 · 1주=5거래일, 1달=21거래일 전 대비</span></h2>
+    <img class="stock-chart" src="2026-12-20.png" alt="하이테크 7개 기업 1달 주가 추이 비교 선 그래프">
+    <div class="stocks-wrap"><table class="stocks">
+      <tr><th>종목 · 종가</th><th style="text-align:center">1일</th><th style="text-align:center">1주</th><th style="text-align:center">1달</th></tr>
+      
+      <tr><td><span style="color:#6a4ce2">■</span> <b>애플</b><br><span class="day" style="margin:0">$337.76 · 12/18</span></td>
+        <td class="move"><div class="val up">+2.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:21%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-0.3%</div>
+    <div class="bars"><span><i class="down" style="width:3%;background:#2f6fd6"></i></span><span></span></div></td><td class="move"><div class="val down">-4.2%</div>
+    <div class="bars"><span><i class="down" style="width:27%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#f2a600">■</span> <b>알파벳</b><br><span class="day" style="margin:0">$282.49 · 12/18</span></td>
+        <td class="move"><div class="val up">+0.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:7%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+5.1%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:18%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+0.0%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:3%;background:#d6322b"></i></span></div></td></tr>
+      
+      <tr><td><span style="color:#00b894">■</span> <b>마이크로소프트</b><br><span class="day" style="margin:0">$452.15 · 12/18</span></td>
+        <td class="move"><div class="val up">+2.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:23%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+2.8%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:10%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-11.0%</div>
+    <div class="bars"><span><i class="down" style="width:71%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#008a17">■</span> <b>엔비디아</b><br><span class="day" style="margin:0">$141.22 · 12/18</span></td>
+        <td class="move"><div class="val up">+2.5%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:20%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+10.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:39%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-6.5%</div>
+    <div class="bars"><span><i class="down" style="width:41%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#f47230">■</span> <b>앤트로픽</b><br><span class="day" style="margin:0">$155.07 · 12/18</span></td>
+        <td class="move"><div class="val up">+12.8%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+27.5%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td><td class="move"><div class="val ">-</div>
+    <div class="bars"><span></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#257de0">■</span> <b>메타</b><br><span class="day" style="margin:0">$712.46 · 12/18</span></td>
+        <td class="move"><div class="val up">+1.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:10%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+3.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:13%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+15.6%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td></tr>
+      
+      <tr><td><span style="color:#b5179e">■</span> <b>스페이스X</b><br><span class="day" style="margin:0">$154.00 · 12/18</span></td>
+        <td class="move"><div class="val up">+1.0%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:8%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+6.4%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:23%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+7.3%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:47%;background:#d6322b"></i></span></div></td></tr>
+      
+    </table></div>
+    <p class="day" style="margin:8px 0 0">막대 길이는 기간마다 가장 크게 움직인 종목을 기준으로 합니다. 상승은 빨강, 하락은 파랑입니다.</p>
+  </section>
+  
+</main>
+
+</body>
+</html>
