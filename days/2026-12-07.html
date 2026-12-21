@@ -45,6 +45,13 @@
   .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
   .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
   .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-month { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-month > summary { display: flex; gap: 10px; align-items: baseline; padding: 12px 14px; list-style: none; cursor: pointer; }
+  .past-month > summary::-webkit-details-marker { display: none; }
+  .past-month > summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-month[open] > summary::before { content: "▾"; }
+  .past-month > summary .past-count { margin-left: auto; }
+  .past-month .past-list { padding: 0 10px 4px; }
   .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
   .past-list details { margin: 0; }
   .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
@@ -60,13 +67,18 @@
   .past-items a { color: var(--text); text-decoration: none; flex: 1; }
   .past-items a:hover { color: var(--accent); }
   .past-items .tag { font-size: 11px; white-space: nowrap; }
-  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
-  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
-    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
-  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .pager button:disabled { opacity: .4; cursor: default; }
   .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
     padding: 4px 20px 18px; margin-top: 24px; }
+  .insight.top3 { border: 2px solid var(--text); }
+  .insight.top3 h2 { margin-top: 4px; }
+  .top3-list { list-style: none; padding: 0; margin: 0; }
+  .top3-list li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .top3-list li:first-child { border-top: 0; padding-top: 2px; }
+  .top3-no { flex: none; width: 28px; height: 28px; line-height: 28px; text-align: center; background: #000; color: #fff; font-weight: 700; border-radius: 4px; }
+  .top3-title { font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--text); text-decoration: none; }
+  .top3-title:hover { color: var(--accent); }
+  .top3-why { margin: 3px 0 0; font-size: 14px; line-height: 1.55; }
+  .top3-src { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
   .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
   .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
   .insight ol, .insight ul { margin: 0; padding-left: 22px; }
@@ -90,7 +102,6 @@
   .bars i { display: block; height: 8px; border-radius: 2px; }
   .stocks td.move { text-align: center; min-width: 90px; }
   .stocks .val { font-size: 12px; font-weight: 700; }
-  .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
@@ -125,30 +136,40 @@
   </header>
 
   
+
   
-  <section class="insight weekly">
-    <h2>지난주 AI 모음 <span class="day">11/30~12/06 · 기사 120건</span></h2>
-    <ol class="headline"><li>앤트로픽이 양자내성암호 관련 연구를 앞두고 암호 해독 공포가 번졌고, 12월 6일 오픈AI·앤트로픽 공동성명은 새로 찾은 암호 취약점이 당장의 위협은 아니라고 밝혔다.</li><li>젠슨 황 엔비디아 CEO의 의회 청문회가 칩 중국 유출 의혹을 키워 회계·이사회·미 정부 개입 문제까지 조사가 확대되는 양상이다.</li><li>아마존이 re:Invent에서 첫 오픈웨이트 모델 &#39;에르고&#39;와 AI 오피스 앱, 추론 시스템을 내놓았고 오픈AI와도 협력을 넓혔다.</li><li>AI 투자 수익성 우려로 반도체 ETF가 20%대 하락하고 코스피가 급락하는 등 AI 반도체주 변동성이 커졌다.</li><li>오픈AI가 AI 지능 수준에 한계를 두자는 공동 기준을 제안하고 아모데이도 속도 조절을 거듭 촉구하는 등 AI 안전·규제 논쟁이 이어졌다.</li><li>구글은 AI 학습 정책을 철회하고 옵트아웃 설정을 내놨으며, 제미나이 관련 계정 정지와 할당량·요금 불만이 커뮤니티에서 반복됐다.</li><li>삼성전자의 CES 휴머노이드 공개 예정, 크래프톤 5000억원대 AI 인프라 투자, SK하이닉스 미국 낸드 공장 철회 등 국내 기업의 AI 인프라 행보가 이어졌다.</li></ol>
-
-    <h3>지난주 화제 토픽 TOP 5</h3>
-    <ol class="must">
-      <li><b>AI 암호 해독 공포와 오픈AI·앤트로픽 공동성명</b><p>앤트로픽의 암호학 연구 발표 임박 소식에 한 주 내내 소문이 돌았고, 12월 6일 오픈AI와 앤트로픽이 암호 취약점을 공동 발표하며 당장의 위협은 아니라고 밝혔다. 해커뉴스에서도 연이어 높은 점수를 얻었다.</p>
-        <ul class="links"><li>↳ <a href="https://openai.com/index/joint-statement-recent-advances-cryptography">Joint statement from OpenAI and Anthropic on recent advances in cryptography</a><span class="day">12/06 · OpenAI</span></li><li>↳ <a href="https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography">OpenAI and Anthropic found ‘weaknesses’ in internet cryptography</a><span class="day">12/06 · The Verge</span></li><li>↳ <a href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/">OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’</a><span class="day">12/06 · TechCrunch</span></li></ul></li><li><b>젠슨 황 의회 청문회와 엔비디아 논란</b><p>황 CEO가 의회에서 12시간 비공개 증언을 했고 칩 중국 유출을 인정했다는 보도와 &#39;기억나지 않는다&#39; 260회 답변이 나왔다. 조사가 회계·이사회·트럼프 행정부로 번지고 주가가 고점 대비 30% 넘게 빠졌다.</p>
-        <ul class="links"><li>↳ <a href="https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/">Nvidia CEO Jensen Huang’s hearing in a word: Yikes</a><span class="day">12/03 · TechCrunch</span></li><li>↳ <a href="https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/">Jensen Huang’s testimony has made Nvidia’s mess a lot bigger</a><span class="day">12/05 · TechCrunch</span></li><li>↳ <a href="https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/">Jensen Huang does not recall</a><span class="day">12/06 · TechCrunch</span></li></ul></li><li><b>아마존 re:Invent와 오픈웨이트 모델 &#39;에르고&#39;</b><p>아마존이 1조 1000억 파라미터의 첫 오픈웨이트 모델 에르고와 AI 오피스 앱, 추론 시스템 트레이니엄3SR을 공개했다. 오픈AI도 AWS와 보안 AI 모델 공급 등 협력을 확대했다.</p>
-        <ul class="links"><li>↳ <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">Amazon releases its first open-weight model, Ergo, to protect enterprise ‘exhaust’</a><span class="day">12/02 · TechCrunch</span></li><li>↳ <a href="https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/">Amazon Says Its Open-Weight Ergo AI Model Is the ‘Most Capable’ to Date</a><span class="day">12/02 · WIRED</span></li><li>↳ <a href="https://zdnet.co.kr/view/?no=20261202031902">中 주도 오픈웨이트 AI 시장에 도전장…아마존, 자체 모델 &#39;에르고&#39; 공개</a><span class="day">12/02 · ZDNet Korea</span></li></ul></li><li><b>AI 반도체주 하락과 국내 증시 변동성</b><p>AI 투자 수익성 우려로 반도체 ETF가 20%대 떨어졌고 코스피에 매도 사이드카가 발동됐다. 외국인은 삼성전자·SK하이닉스에 이어 TSMC에서도 비중을 줄였다.</p>
-        <ul class="links"><li>↳ <a href="https://www.etnews.com/20261130000005">반도체 ETF 20%대 하락…소부장도 21% 빠져</a><span class="day">11/30 · 전자신문</span></li><li>↳ <a href="https://www.etnews.com/20261204000340">6일 동안 꿈을 꾼건가, 깨고 보니 악몽…“아침에 팔 걸” 코스피 희망고문에 팔지도 못했다</a><span class="day">12/05 · 전자신문</span></li><li>↳ <a href="https://www.etnews.com/20261205000119">주가 50% 폭등했는데도 저평가…외국인들, 삼전닉스 이어 TSMC까지 떠나는 이유</a><span class="day">12/06 · 전자신문</span></li></ul></li><li><b>구글 AI 정책 논란과 개발자 불만</b><p>구글이 비판 끝에 AI 학습 정책을 되돌리고 검색 기록을 유지한 채 학습을 거부하는 설정을 내놨다. 커뮤니티에서는 제미나이 이용 계정 정지, 안티그래비티 할당량, GCP 알림 지연 요금 논란이 큰 반응을 얻었다.</p>
-        <ul class="links"><li>↳ <a href="https://twitter.com/complex_maths/status/2126864616538165581">Google account banned due to Gemini usage?</a><span class="day">11/30 · Hacker News</span></li><li>↳ <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890">Google Antigravity ACP using &#34;custom-agent&#34; consumes 4x quota per token</a><span class="day">11/30 · Hacker News</span></li><li>↳ <a href="https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/">Google sent me to collections: GCP&#39;s 20-min AI alert fired 10h late ($76K bill)</a><span class="day">12/05 · Hacker News</span></li></ul></li>
+  <section class="insight top3">
+    <h2>오늘의 TOP 3</h2>
+    <ol class="top3-list">
+      
+      <li>
+        <span class="top3-no">1</span>
+        <div>
+          <a class="top3-title" href="https://zdnet.co.kr/view/?no=20261205175249" target="_blank" rel="noopener">그리니시스템 전주기 통합 ITAD 플랫폼…자산처분 과정 &#39;한눈에&#39;</a>
+          
+          <p class="top3-src">ZDNet Korea</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">2</span>
+        <div>
+          <a class="top3-title" href="https://www.aitimes.com/news/articleView.html?idxno=218153" target="_blank" rel="noopener">퍼플렉시티, 자율 AI 해커 공격 차단…다른 기업 2곳은 침투당해</a>
+          
+          <p class="top3-src">AI타임스</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">3</span>
+        <div>
+          <a class="top3-title" href="https://www.aitimes.com/news/articleView.html?idxno=218155" target="_blank" rel="noopener">아마존 AI 칩 &#39;트레이니엄&#39;에 개발자 호평…공급 확대가 관건</a>
+          
+          <p class="top3-src">AI타임스</p>
+        </div>
+      </li>
+      
     </ol>
-
-    <h3>한 주의 흐름</h3>
-    <ul class="plain">
-      <li><b>AI의 능력 확대와 안보·안전 우려</b><p>AI가 암호 취약점을 찾고 역사적 수수께끼를 풀며 수학 난제 해결을 돕는 등 능력이 커졌다. 동시에 자율 AI 해커 공격, DoorDash 해킹, 샌더스의 &#39;국가 비상사태&#39; 선언 등 위협 논의가 이어졌다. 오픈AI의 지능 제한 기준 제안과 아모데이의 속도 조절 촉구도 같은 맥락이다.</p></li><li><b>AI 반도체 지정학과 공급망</b><p>엔비디아의 칩 중국 유출 의혹과 청문회, 추가 통제 조치가 이어졌고 SK하이닉스는 미국 공장 계획을 철회했다. 한편 TSMC의 애리조나 추가 투자, 미니맥스의 중국산 칩 최적화 모델, 트럼프의 엔비디아 지분 검토 보도가 나왔다.</p></li><li><b>에이전트 시대 기업 인프라 경쟁</b><p>AWS가 클라우드를 에이전트 중심으로 개편하고 메타 뮤즈의 한국 진출과 농협은행 에이전트 출시 계획 등이 나왔다. 크래프톤·건설사의 데이터센터 투자, 삼성·SK의 차세대 메모리 경쟁도 이어졌다.</p></li>
-    </ul>
-
-    <h3>이번 주 지켜볼 것</h3>
-    <ul class="plain">
-      <li><b>엔비디아 조사 확대</b><p>청문회 이후 조사가 회계·이사회·트럼프 행정부 개입 문제로 번졌고, 의회는 수출통제 강화를 추진하고 있어 결론이 나지 않았다.</p></li><li><b>메타 뮤즈 한국 출시와 삼성 휴머노이드</b><p>메타 뮤즈가 이르면 이달 한국에서 서비스를 시작할 수 있고, 삼성전자는 내년 1월 CES에서 첫 휴머노이드를 공개할 것으로 알려졌다.</p></li>
-    </ul>
   </section>
   
 
@@ -461,6 +482,5 @@
   
   
 </main>
-
 </body>
 </html>

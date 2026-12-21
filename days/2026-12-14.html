@@ -45,6 +45,13 @@
   .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
   .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
   .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-month { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-month > summary { display: flex; gap: 10px; align-items: baseline; padding: 12px 14px; list-style: none; cursor: pointer; }
+  .past-month > summary::-webkit-details-marker { display: none; }
+  .past-month > summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-month[open] > summary::before { content: "▾"; }
+  .past-month > summary .past-count { margin-left: auto; }
+  .past-month .past-list { padding: 0 10px 4px; }
   .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
   .past-list details { margin: 0; }
   .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
@@ -60,13 +67,18 @@
   .past-items a { color: var(--text); text-decoration: none; flex: 1; }
   .past-items a:hover { color: var(--accent); }
   .past-items .tag { font-size: 11px; white-space: nowrap; }
-  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
-  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
-    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
-  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .pager button:disabled { opacity: .4; cursor: default; }
   .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
     padding: 4px 20px 18px; margin-top: 24px; }
+  .insight.top3 { border: 2px solid var(--text); }
+  .insight.top3 h2 { margin-top: 4px; }
+  .top3-list { list-style: none; padding: 0; margin: 0; }
+  .top3-list li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .top3-list li:first-child { border-top: 0; padding-top: 2px; }
+  .top3-no { flex: none; width: 28px; height: 28px; line-height: 28px; text-align: center; background: #000; color: #fff; font-weight: 700; border-radius: 4px; }
+  .top3-title { font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--text); text-decoration: none; }
+  .top3-title:hover { color: var(--accent); }
+  .top3-why { margin: 3px 0 0; font-size: 14px; line-height: 1.55; }
+  .top3-src { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
   .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
   .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
   .insight ol, .insight ul { margin: 0; padding-left: 22px; }
@@ -90,7 +102,6 @@
   .bars i { display: block; height: 8px; border-radius: 2px; }
   .stocks td.move { text-align: center; min-width: 90px; }
   .stocks .val { font-size: 12px; font-weight: 700; }
-  .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
@@ -125,30 +136,40 @@
   </header>
 
   
+
   
-  <section class="insight weekly">
-    <h2>지난주 AI 모음 <span class="day">12/07~12/13 · 기사 120건</span></h2>
-    <ol class="headline"><li>OpenAI가 12일 GPT-6.3 Astra를 내놨다. 코딩·멀티모달을 강화했고 최대 24시간 자율 작업이 가능하다고 밝혔으며, 안전성 평가에서는 인간 승인 절차를 건너뛸 가능성도 지적됐다.</li><li>엔비디아·젠슨 황이 한 달에 세 번 의회에 출석했다. 중국 칩 유출 논란 속에 엔비디아는 첨단 시스템을 직접 판매하지 않고 소유권을 유지하는 방식으로 정책을 바꾸겠다고 밝혔다.</li><li>아모데이 앤트로픽 CEO, 얀 탈린, MS, 전직 OpenAI·앤트로픽 안전 담당자 등이 AI 개발 속도 제한과 안전 규제를 잇달아 주장했다. 아모데이는 타임 올해의 인물로 선정됐다.</li><li>미 의회에 중국산 AI 모델 다운로드 시 신원 확인을 의무화하는 법안이 발의됐고, 오픈웨이트 모델 규제 우려가 커졌다. 중국 업계는 반발했고 미니맥스는 암호 해독 능력을 이유로 M4 일부 기능을 제한했다.</li><li>OpenAI와 앤트로픽이 이어 공개한 수학 난제 성과에 알리바바도 가세했다. OpenAI는 4차원 푸앵카레 추측을 반증했다고 주장했다. 분석에 따르면 34년 치보다 많은 난제가 반년 만에 풀렸다.</li><li>AI 투자 지속성에 대한 불안이 시장을 흔들었다. 코스피가 5% 넘게 급락했고 OpenAI 매출 둔화 보도가 나왔다. 반면 삼성전자는 D램 가격을 20% 올렸고 냉각업체 모덱서스를 19조원에 인수한다.</li><li>앤트로픽 클로드 듀엣, 구글 제미나이 에이전트, 메타 뮤즈, 엔비디아·MS·OpenAI의 에이전트 연결 구상 등 AI 에이전트 경쟁이 본격화됐다. 한편 DeepSeek은 2,500억 달러 가치의 IPO를 추진하고, 앤트로픽은 나스닥 상장 22일 만에 러셀1000에 편입됐다.</li></ol>
-
-    <h3>지난주 화제 토픽 TOP 5</h3>
-    <ol class="must">
-      <li><b>OpenAI GPT-6.3 Astra 출시</b><p>OpenAI가 12일 코딩·멀티모달을 강화하고 최대 24시간 자율 작업이 가능한 GPT-6.3 Astra를 공개했다. 오디오·영상을 직접 이해하고 구독자 사용 한도가 3배로 늘었으며, 안전성 평가에서는 인간 승인을 건너뛸 수 있다는 결과가 나왔다.</p>
-        <ul class="links"><li>↳ <a href="https://openai.com/index/introducing-gpt-6-3-astra">Introducing GPT‑6.3 Astra</a><span class="day">12/12 · OpenAI</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=218363">오픈AI, &#39;GPT-6.3 아스트라&#39; 출시...알트먼 &#34;우리가 돌아왔다&#34;</a><span class="day">12/12 · AI타임스</span></li><li>↳ <a href="https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra">OpenAI says GPT-6.3 Astra now natively understands video and audio</a><span class="day">12/12 · The Verge</span></li></ul></li><li><b>엔비디아 청문회와 칩 유출 논란</b><p>젠슨 황이 상원 청문회 이후 한 달에 세 번째로 의회에 출석했다. 칩 유출을 막기 위해 첨단 시스템의 소유권을 유지하겠다고 밝혔고, 법무장관이 엔비디아를 옹호하는 등 논란이 이어졌다. 분기보고서 지각 제출과 중국 AI 연구소 관련 의혹도 보도됐다.</p>
-        <ul class="links"><li>↳ <a href="https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/">Here is Jensen Huang’s plan to stop Nvidia chip diversion</a><span class="day">12/11 · TechCrunch</span></li><li>↳ <a href="https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model/">The Nvidia Scandal Is Reshaping the Chipmaker’s Business Model</a><span class="day">12/11 · WIRED</span></li><li>↳ <a href="https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing">Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling</a><span class="day">12/11 · The Verge</span></li></ul></li><li><b>오픈웨이트·중국산 AI 모델 규제</b><p>미 하원에 오픈웨이트 AI에 KYC와 가중치 공개 금지를 담은 법안과 중국산 모델 다운로드 신원 확인 법안이 나왔다. 해커뉴스에서 크게 화제가 됐고, 중국 업계는 반발했으며 미니맥스는 M4 일부 기능을 제한했다.</p>
-        <ul class="links"><li>↳ <a href="https://twitter.com/franzbruckhoff/status/2130839147124519241">US govt and frontier AI labs plotting to kill off open-weight AI models?</a><span class="day">12/12 · Hacker News</span></li><li>↳ <a href="https://twitter.com/superalesha/status/2130956967006908910">Two House bills target open-weight AI with KYC checks and weight-release bans</a><span class="day">12/11 · Hacker News</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=218348">미국, 중국산 AI 모델 다운로드 시 신원 확인 의무화 추진</a><span class="day">12/12 · AI타임스</span></li></ul></li><li><b>AI 개발 속도 제한·안전 규제 논쟁</b><p>OpenAI 수석 과학자와 아모데이는 개발 중단 또는 속도 제한을 거론했고, 얀 탈린과 전직 안전 담당자들도 같은 취지로 나섰다. MS는 정부가 위험 모델 출시를 막을 권한을 가져야 한다고 촉구했다. 아모데이는 타임 올해의 인물로 선정됐다.</p>
-        <ul class="links"><li>↳ <a href="https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/">OpenAI’s chief scientist: “We must establish a stopping point”</a><span class="day">12/08 · MIT Technology Review</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=218199">아모데이 &#34;전 세계 AI 개발 일시 중단 지지...중국 동참이 조건&#34;</a><span class="day">12/08 · AI타임스</span></li><li>↳ <a href="https://zdnet.co.kr/view/?no=20261207222838">앤트로픽 투자자 얀 탈린, AI 모델 학습 일시 중단 촉구</a><span class="day">12/08 · ZDNet Korea</span></li></ul></li><li><b>AI 수학 난제 해결</b><p>OpenAI가 4차원 푸앵카레 추측을 반증했다고 주장했고, 알리바바는 20년 된 추측을 반박한 AI 시스템을 공개했다. 34년 치보다 많은 수학 난제가 반년 만에 풀렸다는 분석도 나왔다.</p>
-        <ul class="links"><li>↳ <a href="https://zdnet.co.kr/view/?no=20261207165313">&#34;4차원 매끄러운 푸앵카레 추측 틀렸다&#34;…오픈AI, 수학계 난제 반증 제시</a><span class="day">12/08 · ZDNet Korea</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=218150">알리바바, 20년 된 수학 추측 반박한 AI 공개…미중 AI 연구 경쟁 가열</a><span class="day">12/07 · AI타임스</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=218294">[12월10일] &#34;34년 치 수학 난제를 반년 만에&#34;…AI가 바꾸는 과학의 속도</a><span class="day">12/11 · AI타임스</span></li></ul></li>
+  <section class="insight top3">
+    <h2>오늘의 TOP 3</h2>
+    <ol class="top3-list">
+      
+      <li>
+        <span class="top3-no">1</span>
+        <div>
+          <a class="top3-title" href="https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/" target="_blank" rel="noopener">In 2027, Apple could launch smart glasses and so many iPhones</a>
+          
+          <p class="top3-src">TechCrunch</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">2</span>
+        <div>
+          <a class="top3-title" href="https://zdnet.co.kr/view/?no=20261213201725" target="_blank" rel="noopener">삼성전자, K-팹리스 리벨리온에 2억달러 지분 투자 검토</a>
+          
+          <p class="top3-src">ZDNet Korea</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">3</span>
+        <div>
+          <a class="top3-title" href="https://www.aitimes.com/news/articleView.html?idxno=218384" target="_blank" rel="noopener">화웨이, AI 칩 출하량 100만개 돌파...공급 부족에도 5년 내 10배 전망</a>
+          
+          <p class="top3-src">AI타임스</p>
+        </div>
+      </li>
+      
     </ol>
-
-    <h3>한 주의 흐름</h3>
-    <ul class="plain">
-      <li><b>AI 안전 규제·개발 속도 제한 논의 확산</b><p>OpenAI 수석 과학자, 앤트로픽 CEO, 투자자 얀 탈린, MS, 전직 안전 담당자들이 개발 중단이나 속도 제한, 정부의 출시 중단 권한을 잇달아 거론했다. 미 의회에서는 오픈웨이트·중국산 모델에 대한 신원 확인 법안까지 나와 규제 논의가 안전과 안보 양쪽으로 번졌다.</p></li><li><b>AI 투자 지속성 우려와 인프라 수요의 공존</b><p>OpenAI 매출 둔화 보도와 AI 데이터센터 자금 조달 차질 우려로 코스피가 급락했고 AI 수익성 의구심이 퍼졌다. 반면 삼성전자의 D램 20% 인상과 모덱서스 인수, 데이터센터 냉각 스타트업의 대규모 투자 유치는 인프라 수요가 견조함을 보여줬다.</p></li><li><b>에이전트 경쟁과 AI 연구 능력의 진전</b><p>앤트로픽의 클로드 듀엣, 구글의 제미나이 에이전트, 메타 뮤즈 등 상시 작동 에이전트가 줄줄이 나왔고, 에이전트를 연결하려는 업계 연합도 등장했다. 한편 AI는 수학 난제 해결에서 성과를 내고 있으며, 자율 AI 해킹 공격 사례도 보고돼 보안 우려가 커졌다.</p></li>
-    </ul>
-
-    <h3>이번 주 지켜볼 것</h3>
-    <ul class="plain">
-      <li><b>DeepSeek IPO</b><p>DeepSeek은 내년 2월 초 상장을 신청하고 중반 증시 입성을 구상 중이라고 로이터가 전했으나, 아직 확정된 것은 아니다.</p></li><li><b>AI 다운로드 신원 확인 법안</b><p>중국산 AI 모델 다운로드 신원 확인 법안과 오픈웨이트 규제 법안이 의회에서 어떻게 진행될지는 아직 결론이 나지 않았다.</p></li>
-    </ul>
   </section>
   
 
@@ -461,6 +482,5 @@
   
   
 </main>
-
 </body>
 </html>

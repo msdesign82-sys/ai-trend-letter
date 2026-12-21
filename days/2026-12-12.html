@@ -45,6 +45,13 @@
   .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
   .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
   .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-month { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-month > summary { display: flex; gap: 10px; align-items: baseline; padding: 12px 14px; list-style: none; cursor: pointer; }
+  .past-month > summary::-webkit-details-marker { display: none; }
+  .past-month > summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-month[open] > summary::before { content: "▾"; }
+  .past-month > summary .past-count { margin-left: auto; }
+  .past-month .past-list { padding: 0 10px 4px; }
   .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
   .past-list details { margin: 0; }
   .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
@@ -60,13 +67,18 @@
   .past-items a { color: var(--text); text-decoration: none; flex: 1; }
   .past-items a:hover { color: var(--accent); }
   .past-items .tag { font-size: 11px; white-space: nowrap; }
-  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
-  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
-    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
-  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .pager button:disabled { opacity: .4; cursor: default; }
   .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
     padding: 4px 20px 18px; margin-top: 24px; }
+  .insight.top3 { border: 2px solid var(--text); }
+  .insight.top3 h2 { margin-top: 4px; }
+  .top3-list { list-style: none; padding: 0; margin: 0; }
+  .top3-list li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .top3-list li:first-child { border-top: 0; padding-top: 2px; }
+  .top3-no { flex: none; width: 28px; height: 28px; line-height: 28px; text-align: center; background: #000; color: #fff; font-weight: 700; border-radius: 4px; }
+  .top3-title { font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--text); text-decoration: none; }
+  .top3-title:hover { color: var(--accent); }
+  .top3-why { margin: 3px 0 0; font-size: 14px; line-height: 1.55; }
+  .top3-src { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
   .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
   .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
   .insight ol, .insight ul { margin: 0; padding-left: 22px; }
@@ -90,7 +102,6 @@
   .bars i { display: block; height: 8px; border-radius: 2px; }
   .stocks td.move { text-align: center; min-width: 90px; }
   .stocks .val { font-size: 12px; font-weight: 700; }
-  .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
@@ -125,6 +136,41 @@
   </header>
 
   
+
+  
+  <section class="insight top3">
+    <h2>오늘의 TOP 3</h2>
+    <ol class="top3-list">
+      
+      <li>
+        <span class="top3-no">1</span>
+        <div>
+          <a class="top3-title" href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener">Introducing GPT‑6.3 Astra</a>
+          
+          <p class="top3-src">OpenAI</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">2</span>
+        <div>
+          <a class="top3-title" href="https://www.aitimes.com/news/articleView.html?idxno=218363" target="_blank" rel="noopener">오픈AI, &#39;GPT-6.3 아스트라&#39; 출시...알트먼 &#34;우리가 돌아왔다&#34;</a>
+          
+          <p class="top3-src">AI타임스</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">3</span>
+        <div>
+          <a class="top3-title" href="https://www.aitimes.com/news/articleView.html?idxno=218348" target="_blank" rel="noopener">미국, 중국산 AI 모델 다운로드 시 신원 확인 의무화 추진</a>
+          
+          <p class="top3-src">AI타임스</p>
+        </div>
+      </li>
+      
+    </ol>
+  </section>
   
 
   
@@ -436,6 +482,5 @@
   
   
 </main>
-
 </body>
 </html>

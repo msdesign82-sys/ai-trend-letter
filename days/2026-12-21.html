@@ -45,6 +45,13 @@
   .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
   .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
   .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-month { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-month > summary { display: flex; gap: 10px; align-items: baseline; padding: 12px 14px; list-style: none; cursor: pointer; }
+  .past-month > summary::-webkit-details-marker { display: none; }
+  .past-month > summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-month[open] > summary::before { content: "▾"; }
+  .past-month > summary .past-count { margin-left: auto; }
+  .past-month .past-list { padding: 0 10px 4px; }
   .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
   .past-list details { margin: 0; }
   .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
@@ -60,13 +67,18 @@
   .past-items a { color: var(--text); text-decoration: none; flex: 1; }
   .past-items a:hover { color: var(--accent); }
   .past-items .tag { font-size: 11px; white-space: nowrap; }
-  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
-  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
-    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
-  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .pager button:disabled { opacity: .4; cursor: default; }
   .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
     padding: 4px 20px 18px; margin-top: 24px; }
+  .insight.top3 { border: 2px solid var(--text); }
+  .insight.top3 h2 { margin-top: 4px; }
+  .top3-list { list-style: none; padding: 0; margin: 0; }
+  .top3-list li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .top3-list li:first-child { border-top: 0; padding-top: 2px; }
+  .top3-no { flex: none; width: 28px; height: 28px; line-height: 28px; text-align: center; background: #000; color: #fff; font-weight: 700; border-radius: 4px; }
+  .top3-title { font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--text); text-decoration: none; }
+  .top3-title:hover { color: var(--accent); }
+  .top3-why { margin: 3px 0 0; font-size: 14px; line-height: 1.55; }
+  .top3-src { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
   .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
   .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
   .insight ol, .insight ul { margin: 0; padding-left: 22px; }
@@ -90,7 +102,6 @@
   .bars i { display: block; height: 8px; border-radius: 2px; }
   .stocks td.move { text-align: center; min-width: 90px; }
   .stocks .val { font-size: 12px; font-weight: 700; }
-  .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
@@ -116,7 +127,7 @@
   
   <nav class="site-nav">
     <a href="../index.html">← 전체 목록</a>
-    <span><a href="2026-12-20.html">이전 날</a></span>
+    <span><a href="2026-12-22.html">다음 날</a> · <a href="2026-12-20.html">이전 날</a></span>
   </nav>
   
   <header>
@@ -125,30 +136,40 @@
   </header>
 
   
+
   
-  <section class="insight weekly">
-    <h2>지난주 AI 모음 <span class="day">12/14~12/20 · 기사 140건</span></h2>
-    <ol class="headline"><li>앤트로픽이 외부 개발자의 자사 모델 이용 AI 개발을 제한하겠다고 밝히자 머스크 등이 반발했고, 전 OpenAI·앤트로픽 연구원들은 두 회사가 경쟁 때문에 안전을 뒷전에 뒀다고 증언했다.</li><li>구글이 사이버 보안 특화 모델 제미나이 티타늄과 중급 모델 제미나이 헬륨을 내놨고, 무료 제미나이 에이전트도 한국 등 4개국에 출시했다.</li><li>오픈AI의 GPT-6.3 아스트라가 3D 게임 제작과 파쇄 문서 복원 등으로 호평받는 동시에, 비밀번호 추측 같은 감시 악용 사례로 논란이 됐다.</li><li>오픈AI는 내년 상반기 IPO를 추진하고 첫 AI 기기 출시를 내년 3~4월로 미뤘으며, 매출 둔화 보도도 나왔다.</li><li>엔비디아가 중국 AI 칩 출하를 중단했고, 미국에서는 칩 밀반출 차단과 중국 AI 지원 금지 등 수출 규제 논의가 이어졌다.</li><li>AI 반도체와 메모리 호황이 이어져 LG이노텍은 기판에 3조원, 마이크론은 뉴욕 패키징 시설에 250억달러를 투자하기로 했다. 다만 일각에서는 AI 규제와 수요 둔화 우려가 나왔다.</li><li>딥시크, 미스트랄, 이디오그램 등이 오픈웨이트 모델을 내놓았고, 개방형 AI 보호를 촉구하는 공개 서한이 큰 호응을 얻었다.</li></ol>
-
-    <h3>지난주 화제 토픽 TOP 5</h3>
-    <ol class="must">
-      <li><b>앤트로픽의 AI 개발 제한과 AI 안전 논란</b><p>앤트로픽이 외부용 클로드로 더 강력한 LLM을 개발하는 것을 제한하겠다고 하자 머스크 등이 반발해 기술 독점 논란이 일었다. 전 OpenAI·앤트로픽 연구원들이 안전성 검증이 출시를 위한 절차에 불과했다고 증언했고, 월가는 앤트로픽의 조 단위 매출을 기대하고 있다.</p>
-        <ul class="links"><li>↳ <a href="https://twitter.com/mark_k/status/2134189805395120497">Anthropic is becoming one of the greatest threats to scientific freedom</a><span class="day">12/20 · Hacker News</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=218649">앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발</a><span class="day">12/20 · AI타임스</span></li><li>↳ <a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/">Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?</a><span class="day">12/20 · TechCrunch</span></li></ul></li><li><b>OpenAI GPT-6.3 아스트라와 스카이다이브</b><p>GPT-6.3 아스트라는 12시간 만에 3D 게임을 만들고 파쇄 문서를 복원하는 등 호평을 받았다. 반면 비밀번호 추측 등 감시 악용 사례로도 화제가 됐다. 스카이다이브는 맥에 이어 윈도우로 확대됐다.</p>
-        <ul class="links"><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=218392">&#34;12시간 만에 3D 게임 제작&#34;...GPT-6.3 아스트라에 쏟아지는 호평</a><span class="day">12/14 · AI타임스</span></li><li>↳ <a href="https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine">People are going viral turning GPT-6.3 Astra into a surveillance machine</a><span class="day">12/18 · The Verge</span></li><li>↳ <a href="https://www.etnews.com/20261216000222">파쇄기에 넣은 문서 4건…&#39;신형 GPT&#39;가 20분 만에 복원</a><span class="day">12/17 · 전자신문</span></li></ul></li><li><b>구글 제미나이 신제품 공세</b><p>구글은 사이버 보안 모델 티타늄, 중급 모델 헬륨, 개인용 제미나이 에이전트 등을 잇달아 내놨다. 티타늄은 앤트로픽의 미소스도 앞섰다고 알려졌고, 헬륨은 오퍼스 5.5와 동급 성능에 비용은 3분의 1이다. 한편 구글은 FTC 합의로 10억 달러를 내고 학교의 AI 모드 선택 거부를 허용하기로 했다.</p>
-        <ul class="links"><li>↳ <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Gemini Titanium</a><span class="day">12/17 · Hacker News</span></li><li>↳ <a href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/">Google launches Titanium, its first dedicated frontier cyber model</a><span class="day">12/17 · TechCrunch</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=218530">구글, 사이버 보안 모델 &#39;제미나이 티타늄&#39; 출시...미소스도 앞서</a><span class="day">12/17 · AI타임스</span></li></ul></li><li><b>OpenAI IPO 추진과 사업 변수</b><p>오픈AI가 내년 상반기 IPO를 추진한다는 보도가 나왔다. 반면 매출 둔화 보도가 있었고, 첫 AI 스피커는 내년 3~4월로 연기됐다.</p>
-        <ul class="links"><li>↳ <a href="https://www.etnews.com/20261213000056">오픈AI, 내년 초 상장 추진…AI 기기 출시 내년으로 연기</a><span class="day">12/14 · 전자신문</span></li><li>↳ <a href="https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98">OpenAI reportedly sees major revenue slowdown</a><span class="day">12/14 · Hacker News</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=218614">오픈AI, 첫 AI 스피커 출시 내년 3~4월로 연기...기업용 기능도 추진</a><span class="day">12/19 · AI타임스</span></li></ul></li><li><b>오픈웨이트 모델 경쟁과 중국 칩 규제</b><p>딥시크 v4.1 Flash와 미스트랄 5 Nano·Flash 등 오픈웨이트 모델이 잇달아 나왔고, 개방형 AI 보호를 촉구하는 서한도 큰 반응을 얻었다. 엔비디아는 중국 칩 출하를 중단했고, 미국은 밀반출 칩을 먹통으로 만드는 방안과 중국 AI 지원 금지법을 거론했다.</p>
-        <ul class="links"><li>↳ <a href="https://api-docs.deepseek.com/zh-cn/updates/">DeepSeek-v4.1-Flash-1214</a><span class="day">12/15 · Hacker News</span></li><li>↳ <a href="https://openintelligence.foundation/protect-open-models/">We call upon Congress to protect open source and open-weight A.I.</a><span class="day">12/17 · Hacker News</span></li><li>↳ <a href="https://mistral.ai/news/mistral-5/">Mistral 5 Nano and Flash</a><span class="day">12/18 · Hacker News</span></li></ul></li>
+  <section class="insight top3">
+    <h2>오늘의 TOP 3</h2>
+    <ol class="top3-list">
+      
+      <li>
+        <span class="top3-no">1</span>
+        <div>
+          <a class="top3-title" href="https://zdnet.co.kr/view/?no=20261220122833" target="_blank" rel="noopener">[ZD브리핑] &#39;AI 해커&#39; 막는 에이전틱 AI 공개...한국 플랫폼 규제 국제 지수 첫 발표</a>
+          
+          <p class="top3-src">ZDNet Korea</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">2</span>
+        <div>
+          <a class="top3-title" href="https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/" target="_blank" rel="noopener">US Senate passes new chip export controls</a>
+          
+          <p class="top3-src">TechCrunch</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">3</span>
+        <div>
+          <a class="top3-title" href="https://www.etnews.com/20261220000108" target="_blank" rel="noopener">외국인 12조 팔아치웠다…개미가 버틴 코스피, 산타랠리 진입할까</a>
+          
+          <p class="top3-src">전자신문</p>
+        </div>
+      </li>
+      
     </ol>
-
-    <h3>한 주의 흐름</h3>
-    <ul class="plain">
-      <li><b>앞서가는 AI 기업의 안전·개방 논쟁</b><p>앤트로픽의 개발 제한과 전직 연구원들의 증언으로 AI 안전을 둘러싼 불신이 커졌다. 동시에 오픈웨이트 모델 출시와 개방형 AI 보호 요구가 이어졌다. 미국 민주당의 AI 권리장전과 AI 규제 우려로 인한 코스피 하락 등 규제 논의도 함께 나왔다.</p></li><li><b>컴퓨터와 앱을 직접 다루는 AI 에이전트 확산</b><p>오픈AI 스카이다이브, 구글 제미나이 에이전트, 메타 뮤즈, 카카오와 국내 스타트업 서비스까지 에이전트가 줄줄이 나왔다. 기업들이 외부 에이전트의 접근을 막으면서 API 보안도 중요해졌다. 한편 GPT-6.3 아스트라의 감시 악용 사례도 부각됐다.</p></li><li><b>AI 인프라 투자 열기와 공급망·규제 변수</b><p>반도체 장비 매출 전망과 D램 호황, 기판·패키징 대형 투자가 이어졌다. 다만 데이터센터 자금난, D램 가격 하락 전망, 메모리값 상승으로 인한 소비자 가격 부담이 함께 나왔다. 미국의 대중국 수출 규제는 엔비디아와 ASML 등에 영향을 주고 있다.</p></li>
-    </ul>
-
-    <h3>이번 주 지켜볼 것</h3>
-    <ul class="plain">
-      <li><b>삼성전자의 리벨리온 투자</b><p>삼성전자가 리벨리온에 2억 달러 지분 투자를 검토 중이며, 차세대 R200 칩을 어느 파운드리에서 만들지도 아직 결정되지 않았다.</p></li><li><b>OpenAI 상장·기기 일정</b><p>오픈AI는 내년 상반기 IPO를 추진하고, 첫 AI 기기는 빨라야 내년 3~4월에 나올 예정이다.</p></li>
-    </ul>
   </section>
   
 
@@ -459,7 +480,6 @@
 
   
   
-  
   <section class="insight">
     <h2>하이테크 주요 기업 주가 추이 <span class="day">최근 종가 기준 · 1주=5거래일, 1달=21거래일 전 대비</span></h2>
     <img class="stock-chart" src="2026-12-21.png" alt="하이테크 7개 기업 1달 주가 추이 비교 선 그래프">
@@ -512,7 +532,7 @@
     <p class="day" style="margin:8px 0 0">막대 길이는 기간마다 가장 크게 움직인 종목을 기준으로 합니다. 상승은 빨강, 하락은 파랑입니다.</p>
   </section>
   
+  
 </main>
-
 </body>
 </html>

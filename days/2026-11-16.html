@@ -45,6 +45,13 @@
   .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
   .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
   .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-month { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-month > summary { display: flex; gap: 10px; align-items: baseline; padding: 12px 14px; list-style: none; cursor: pointer; }
+  .past-month > summary::-webkit-details-marker { display: none; }
+  .past-month > summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-month[open] > summary::before { content: "▾"; }
+  .past-month > summary .past-count { margin-left: auto; }
+  .past-month .past-list { padding: 0 10px 4px; }
   .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
   .past-list details { margin: 0; }
   .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
@@ -60,13 +67,18 @@
   .past-items a { color: var(--text); text-decoration: none; flex: 1; }
   .past-items a:hover { color: var(--accent); }
   .past-items .tag { font-size: 11px; white-space: nowrap; }
-  .pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
-  .pager button { min-width: 34px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
-    background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
-  .pager button[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .pager button:disabled { opacity: .4; cursor: default; }
   .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
     padding: 4px 20px 18px; margin-top: 24px; }
+  .insight.top3 { border: 2px solid var(--text); }
+  .insight.top3 h2 { margin-top: 4px; }
+  .top3-list { list-style: none; padding: 0; margin: 0; }
+  .top3-list li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .top3-list li:first-child { border-top: 0; padding-top: 2px; }
+  .top3-no { flex: none; width: 28px; height: 28px; line-height: 28px; text-align: center; background: #000; color: #fff; font-weight: 700; border-radius: 4px; }
+  .top3-title { font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--text); text-decoration: none; }
+  .top3-title:hover { color: var(--accent); }
+  .top3-why { margin: 3px 0 0; font-size: 14px; line-height: 1.55; }
+  .top3-src { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
   .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
   .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
   .insight ol, .insight ul { margin: 0; padding-left: 22px; }
@@ -90,7 +102,6 @@
   .bars i { display: block; height: 8px; border-radius: 2px; }
   .stocks td.move { text-align: center; min-width: 90px; }
   .stocks .val { font-size: 12px; font-weight: 700; }
-  .insight.weekly { border-color: var(--accent); }
   .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
   .insight .links li { margin: 2px 0; }
   .insight .links a { color: var(--accent); text-decoration: none; }
@@ -125,30 +136,40 @@
   </header>
 
   
+
   
-  <section class="insight weekly">
-    <h2>지난주 AI 모음 <span class="day">11/09~11/15 · 기사 140건</span></h2>
-    <ol class="headline"><li>젠슨 황 CEO가 중국 스파이 의혹 여성과의 관계 논란 끝에 엔비디아에서 사임했고, 후임으로 CFO 콜레트 크레스가 임시 CEO를 맡았다.</li><li>앤트로픽이 기업가치 최대 1조4000억달러를 목표로 IPO 절차에 들어가 투자자 설명회를 시작했다.</li><li>미국 의회가 중국 AI 칩 수출 정책 조사를 압박하고, 해외 GPU 임대 규제도 추진되면서 대중국 기술 규제 강화 가능성이 커졌다.</li><li>오픈AI가 기업가치 1조2500억달러에 110억달러를 조달했다.</li><li>앤트로픽이 클로드 페이블 5.2와 미소스 5.2를 내놓았고, 구글은 제미나이 4 카본과 하이드로젠을 잇달아 공개했다.</li><li>오픈AI가 에이전트가 결제까지 하는 ChatGPT 월렛을 출시했고, 유나이티드항공처럼 AI 에이전트의 예약을 막는 곳도 나왔다.</li><li>데이터센터는 지역 반대와 전력난으로 난항을 겪고, 삼성의 미국 AI 인프라 사업 자금 납입도 연기됐다.</li></ol>
-
-    <h3>지난주 화제 토픽 TOP 5</h3>
-    <ol class="must">
-      <li><b>젠슨 황 스캔들과 엔비디아 CEO 사임</b><p>엔비디아가 젠슨 황과 중국 스파이 의혹 여성의 관계를 조사한다고 밝힌 뒤 황이 불륜을 인정했다. 이후 사임했고, 소송 움직임과 주가 하락, 미 의회 압박, 아시아 각국 반응, 복직 청원 등 파장이 한 주 내내 이어졌다.</p>
-        <ul class="links"><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=217150">젠슨 황 &#34;아내에게 충실하지 못했다&#34; 사과…엔비디아 &#34;CEO직 유지&#34;</a><span class="day">11/09 · AI타임스</span></li><li>↳ <a href="https://www.theverge.com/ai-artificial-intelligence/1029562/nvidia-investigating-jensen-huang-relationship-chinese-spy">Nvidia is investigating Jensen Huang’s relationship with a Chinese spy</a><span class="day">11/09 · The Verge</span></li><li>↳ <a href="https://techcrunch.com/2026/11/09/jensen-huangs-affair-with-alleged-chinese-spy-puts-nvidias-china-ambitions-under-scrutiny/">Jensen Huang’s affair with alleged Chinese spy puts Nvidia’s China ambitions under scrutiny</a><span class="day">11/10 · TechCrunch</span></li></ul></li><li><b>앤트로픽 IPO 추진</b><p>앤트로픽이 최대 1조4000억달러 기업가치를 목표로 IPO에 나서 투자자 설명회에 들어갔고, 공모 규모는 최대 약 644억달러로 알려졌다. 중국·홍콩 투자자의 배정 제한과 엔비디아 투자 변수도 거론됐고, Hacker News에서도 752점을 받았다.</p>
-        <ul class="links"><li>↳ <a href="https://ipo.anthropic.com/us/">Anthropic IPO</a><span class="day">11/13 · Hacker News</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=217248">앤트로픽, 기업가치 1.4조달러로 IPO 추진…644억달러 조달</a><span class="day">11/11 · AI타임스</span></li><li>↳ <a href="https://www.bloter.net/news/articleView.html?idxno=678277">앤트로픽, 몸값 1.4조달러 목표로 IPO 추진…공모가 70∼78달러</a><span class="day">11/11 · 블로터</span></li></ul></li><li><b>구글 제미나이 4 시리즈 공개</b><p>구글이 에이전트 &#39;스웜&#39; 기능을 담은 제미나이 4 카본을 일반에 공개한 데 이어 하이드로젠도 내놓았다. 새 TPU 2종과 AlphaProof Code, AlphaGenome 2도 공개했다.</p>
-        <ul class="links"><li>↳ <a href="https://deepmind.google/blog/gemini-4-carbon-is-now-available/">Gemini 4 Carbon is now available</a><span class="day">11/11 · Google DeepMind</span></li><li>↳ <a href="https://www.theverge.com/ai-artificial-intelligence/1030787/google-gemini-4-carbon-public-rollout">Google releases Gemini 4 Carbon with agent ‘swarm’ feature</a><span class="day">11/11 · The Verge</span></li><li>↳ <a href="https://deepmind.google/blog/introducing-gemini-4-hydrogen/">Introducing Gemini 4 Hydrogen</a><span class="day">11/13 · Google DeepMind</span></li></ul></li><li><b>앤트로픽 신모델 페이블·미소스 5.2</b><p>앤트로픽이 클로드 페이블 5.2와 미소스 5.2를 출시했다. 페이블 5.2는 AI 성능 평가에서 1위를 되찾았고 API 가격도 20% 내렸다. Hacker News에서 781점을 받았다.</p>
-        <ul class="links"><li>↳ <a href="https://www.theverge.com/ai-artificial-intelligence/1030005/anthropic-claude-fable-mythos-5-2">Anthropic launches new Claude Fable and Mythos 5.2 models</a><span class="day">11/10 · The Verge</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=217196">앤트로픽 &#39;페이블 5.2&#39;, AI 성능 평가 1위 탈환…API 가격도 20% 인하</a><span class="day">11/10 · AI타임스</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=217162">[11월9일] 중국 AI, 미국 모델 따라잡았다지만…오픈AI·앤트로픽엔 미공개 모델 있다</a><span class="day">11/10 · AI타임스</span></li></ul></li><li><b>중국 AI 칩 수출 통제와 우회 의혹</b><p>금지된 엔비디아 칩으로 중국 주요 AI 모델이 훈련됐다는 연구가 나왔고, 문샷의 B300 임대 정황과 메가스피드 재수출 조사도 이어졌다. 미국은 해외 GPU 임대까지 규제하려 한다.</p>
-        <ul class="links"><li>↳ <a href="https://techcrunch.com/2026/11/13/export-banned-nvidia-chips-are-behind-chinas-most-powerful-ai-models-uh-oh-jensen/">Export-banned Nvidia chips are behind China’s most powerful AI models — uh-oh, Jensen!</a><span class="day">11/14 · TechCrunch</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=217294">문샷, 중국서 엔비디아 최신 AI 칩 임대 정황…금융 문서 확인</a><span class="day">11/12 · AI타임스</span></li><li>↳ <a href="https://www.aitimes.com/news/articleView.html?idxno=217405">말레이시아, 메가스피드 AI 칩 재수출 의혹 조사 착수</a><span class="day">11/15 · AI타임스</span></li></ul></li>
+  <section class="insight top3">
+    <h2>오늘의 TOP 3</h2>
+    <ol class="top3-list">
+      
+      <li>
+        <span class="top3-no">1</span>
+        <div>
+          <a class="top3-title" href="https://openai.com/index/step-toward-defining-the-standard-model" target="_blank" rel="noopener">A step toward defining the Standard Model on a lattice</a>
+          
+          <p class="top3-src">OpenAI</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">2</span>
+        <div>
+          <a class="top3-title" href="https://jakub.jankiewicz.org/blog/ai-code-open-source/" target="_blank" rel="noopener">All AI-generated code should be Open Source</a>
+          
+          <p class="top3-src">Hacker News</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">3</span>
+        <div>
+          <a class="top3-title" href="https://openai.com/index/our-new-blog-for-science" target="_blank" rel="noopener">Our new blog for science</a>
+          
+          <p class="top3-src">OpenAI</p>
+        </div>
+      </li>
+      
     </ol>
-
-    <h3>한 주의 흐름</h3>
-    <ul class="plain">
-      <li><b>엔비디아 리더십 위기가 만든 규제·정치 파장</b><p>황 CEO의 스캔들이 사임으로 번지면서 문제는 엔비디아 내부를 넘어섰다. 미 의회는 중국 칩 수출 정책과 행정부 감독을 겨냥했고, 한국·일본 등 각국 정부는 공급 약속과 협력 사업을 점검했다. 오픈소스 지원 방향과 AI 투자 전략이 바뀔지도 논의됐다.</p></li><li><b>AI 대형 자금조달과 거품론 시험</b><p>오픈AI의 110억달러 조달, 앤트로픽 IPO, TSMC의 두 회사 투자, 프랙타일과 LangChain 투자 유치가 이어졌다. 한편 AI 투자 수익성 의문과 중국 AI주 급락, 데이터센터 전력·허가 난관도 함께 나왔다. 앤트로픽 IPO는 AI 투자 열기를 가늠할 시험대로 거론됐다.</p></li><li><b>프런티어 모델 경쟁과 에이전트의 실사용 확대</b><p>앤트로픽과 구글이 새 모델을 잇달아 내놓았고, 메타는 에이전트 실행용 경량 모델을 공개했다. 에이전트는 ChatGPT 월렛으로 결제까지 맡게 됐다. 다만 유나이티드항공이 AI 에이전트의 예약을 막는 등 제약도 나타났다.</p></li>
-    </ul>
-
-    <h3>이번 주 지켜볼 것</h3>
-    <ul class="plain">
-      <li><b>앤트로픽 IPO와 엔비디아 실적</b><p>기사에 따르면 다음 주 앤트로픽 IPO와 엔비디아 분기 실적 발표가 예정돼 있어 AI 투자 수요가 시험대에 오른다.</p></li><li><b>대중국 칩 규제와 조사</b><p>해외 GPU 임대 규제 추진, 미 의회 조사 요구, 말레이시아의 메가스피드 재수출 조사는 아직 결론이 나지 않았다.</p></li>
-    </ul>
   </section>
   
 
@@ -461,6 +482,5 @@
   
   
 </main>
-
 </body>
 </html>
