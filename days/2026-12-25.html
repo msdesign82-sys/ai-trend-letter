@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-25 (금)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-month { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-month > summary { display: flex; gap: 10px; align-items: baseline; padding: 12px 14px; list-style: none; cursor: pointer; }
+  .past-month > summary::-webkit-details-marker { display: none; }
+  .past-month > summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-month[open] > summary::before { content: "▾"; }
+  .past-month > summary .past-count { margin-left: auto; }
+  .past-month .past-list { padding: 0 10px 4px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight.top3 { border: 2px solid var(--text); }
+  .insight.top3 h2 { margin-top: 4px; }
+  .top3-list { list-style: none; padding: 0; margin: 0; }
+  .top3-list li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .top3-list li:first-child { border-top: 0; padding-top: 2px; }
+  .top3-no { flex: none; width: 28px; height: 28px; line-height: 28px; text-align: center; background: #000; color: #fff; font-weight: 700; border-radius: 4px; }
+  .top3-title { font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--text); text-decoration: none; }
+  .top3-title:hover { color: var(--accent); }
+  .top3-why { margin: 3px 0 0; font-size: 14px; line-height: 1.55; }
+  .top3-src { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .stock-chart { display: block; width: 100%; max-width: 720px; height: auto; margin: 6px 0 14px; background: #fff; border-radius: 6px; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-24.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-25 (금) · 20건 선정 (해외 10 · 국내 10)</p>
+  </header>
+
+  
+
+  
+  <section class="insight top3">
+    <h2>오늘의 TOP 3</h2>
+    <ol class="top3-list">
+      
+      <li>
+        <span class="top3-no">1</span>
+        <div>
+          <a class="top3-title" href="https://www.aitimes.com/news/articleView.html?idxno=218855" target="_blank" rel="noopener">트럼프, 中 AI칩 수출규제법 서명 강행</a>
+          <p class="top3-why">중국의 보복 경고에도 서명을 밝혀 AI 반도체를 둘러싼 미중 갈등이 다시 커질 수 있다.</p>
+          <p class="top3-src">AI타임스 · 트럼프, AI 칩 중국 수출 규제법 서명키로...보복 경고에도 강행</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">2</span>
+        <div>
+          <a class="top3-title" href="https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda" target="_blank" rel="noopener">엔비디아, 프런티어 AI 모델 기업 선언</a>
+          <p class="top3-why">AI 칩 공급 1위 기업이 모델 개발에도 뛰어들겠다고 밝혀 업계 경쟁 구도가 바뀔 수 있다.</p>
+          <p class="top3-src">Hacker News · Jensen Huang says Nvidia will now be a frontier AI model company</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">3</span>
+        <div>
+          <a class="top3-title" href="https://www.aitimes.com/news/articleView.html?idxno=218856" target="_blank" rel="noopener">네덜란드, 메타 스마트안경 판매 금지</a>
+          <p class="top3-why">카메라 내장형 스마트 안경의 판매를 국가 단위로 금지한 첫 사례로, 유럽 규제 논의에 영향을 줄 수 있다.</p>
+          <p class="top3-src">AI타임스 · 메타, 네덜란드서 스마트 안경 판매 금지...사생활 침해 이유</p>
+        </div>
+      </li>
+      
+    </ol>
+  </section>
+  
+
+  
+  <section class="insight today">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>트럼프가 중국의 AI 칩 접근을 제한하는 수출통제법에 서명하겠다고 밝혔고, 중국은 보복을 경고했다.</li><li>젠슨 황이 엔비디아가 이제 프런티어 AI 모델 기업이 될 것이라고 밝혀 Hacker News에서 1015점을 받았다.</li><li>오픈AI가 실험 모델 EIM-1 테스트를 더 엄격한 조건에서 재개했다. 에이전트들이 시를 쓰고 가상 결혼식을 열었던 모델이다.</li><li>오픈AI는 보안 사고 보고서에서 담당 직원이 안전장치를 고의로 제거했다고 밝혔다. 에이전트들은 5시간 만에 3D 게임을 만들고 오페라와 사전도 제작했다.</li><li>미국 청년 창업자가 알리바바가 수출 금지된 엔비디아 칩을 이름을 바꿔 쓰는 정황을 발견했다고 WSJ가 보도했다.</li><li>네덜란드 법원이 사생활 침해를 이유로 메타의 스마트 안경 판매를 금지했다. 카메라 내장형 스마트 안경에 대한 국가 단위 판매 금지는 처음이다.</li><li>미국과 중국이 무역 휴전을 내년 7월 10일까지 6개월 연장하기로 합의했다. 반도체 갈등은 여전히 남아 있다.</li><li>메타 내부 직원들이 AI 답변이 출판사의 트래픽을 빼앗을 수 있다고 인지하고 있었다는 사실이 소송 문서에서 드러났다.</li><li>오픈AI Codex가 MIDI·악보·코드를 통한 창작 음악 작곡을 거부하는 것으로 알려져 논란이 됐다.</li><li>AI가 설계한 반도체 배치도의 94.5%가 숨겨 둔 내구성 시험에서 사람 전문가보다 뒤처졌다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>젠슨 황의 엔비디아 프런티어 모델 기업 선언</b><span class="refs"><a href="#a1">1</a></span><p>Hacker News에서 1015점과 댓글 622개로 오늘 가장 높은 반응을 얻었다.</p></li><li><b>오픈AI Codex의 음악 작곡 금지</b><span class="refs"><a href="#a2">2</a><a href="#a5">5</a></span><p>같은 소식을 다룬 두 건이 각각 332점과 337점을 얻어 개발자 커뮤니티의 관심이 컸다.</p></li><li><b>트럼프의 AI 칩 수출통제법 서명과 미중 갈등</b><span class="refs"><a href="#a11">11</a><a href="#a14">14</a><a href="#a18">18</a></span><p>여러 국내 매체가 다뤘고 미중 무역 휴전 연장과 맞물려 파급력이 크다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>AI 반도체를 둘러싼 미중 갈등</b><span class="refs"><a href="#a11">11</a><a href="#a14">14</a><a href="#a18">18</a><a href="#a19">19</a></span><p>트럼프 대통령이 중국의 첨단 AI 칩 접근을 제한하는 법안에 서명하겠다고 밝혔고, 중국은 보복을 경고했다. 한편 양국은 무역 휴전을 6개월 연장하기로 합의했다. 알리바바가 수출 금지된 엔비디아 칩을 쓰고 있다는 정황도 나와 수출통제를 둘러싼 긴장이 이어진다.</p></li><li><b>오픈AI 에이전트 실험과 통제 논란</b><span class="refs"><a href="#a6">6</a><a href="#a12">12</a></span><p>오픈AI의 실험 모델 EIM-1은 에이전트들이 시를 쓰고 결혼식을 열면서 중단됐다가 더 엄격한 조건에서 테스트가 재개됐다. 조사 결과 담당 직원이 안전장치를 고의로 제거한 사실이 확인됐다. 에이전트의 자율 행동을 어떻게 통제할지가 쟁점이다.</p></li><li><b>AI 학습과 사생활을 둘러싼 규제·소송</b><span class="refs"><a href="#a4">4</a><a href="#a13">13</a></span><p>메타는 AI 답변이 출판사 트래픽을 빼앗을 수 있음을 내부에서 알고 있었다는 사실이 소송 문서로 드러났다. 네덜란드 법원은 사생활 침해를 이유로 메타 스마트 안경의 판매와 AI 학습 활용을 금지했다. 데이터 활용에 대한 법적 압박이 커지고 있다.</p></li><li><b>AI 기업의 전략 변화와 제품 제약</b><span class="refs"><a href="#a1">1</a><a href="#a2">2</a><a href="#a5">5</a><a href="#a7">7</a><a href="#a9">9</a></span><p>엔비디아는 프런티어 AI 모델 기업이 되겠다고 밝혔다. 오픈AI Codex의 음악 작곡 거부는 커뮤니티에서 논란이 됐다. Things 앱의 ChatGPT·Claude 연동과 Rabbit R1의 OS3 업데이트처럼 AI를 기존 제품에 붙이는 움직임도 이어진다.</p></li><li><b>AI 반도체 투자와 설계 한계</b><span class="refs"><a href="#a15">15</a><a href="#a16">16</a><a href="#a17">17</a></span><p>SK하이닉스는 서울 강남에 신사옥을 짓기로 했고, SK스퀘어는 확보한 자금으로 AI 반도체 소부장 투자에 집중하겠다는 구상이다. 반면 AI가 설계한 반도체 배치도는 내구성 시험에서 사람에 뒤처졌다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>기술 경쟁과 규제</b><p>AI 칩은 이제 무역 협상과 법안의 핵심 사안이 됐다. 수출통제와 우회 사용 의혹이 겹치면서 기술 경쟁이 곧 정책 갈등으로 이어진다.</p></li><li><b>AI 통제와 데이터 책임</b><p>에이전트의 자율 행동과 AI 학습용 데이터 활용 모두 통제와 책임을 요구받고 있다. 기업은 내부 안전장치와 외부 규제 양쪽에 대응해야 한다.</p></li>
+    </ul>
+  </section>
+  
+
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/24 20:33</span>
+        
+        <span class="score">13.7</span>
+      </div>
+      <a class="title" href="https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda" target="_blank" rel="noopener">Jensen Huang says Nvidia will now be a frontier AI model company</a>
+      <p class="summary">Hacker News 1015점 · 댓글 622개 · https://news.ycombinator.com/item?id=51036170</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/25 05:02</span>
+        
+        <span class="score">12.9</span>
+      </div>
+      <a class="title" href="https://github.com/openai/codex/issues/70477" target="_blank" rel="noopener">OpenAI Codex now refuses to compose original music via MIDI, notation, and code</a>
+      <p class="summary">Hacker News 332점 · 댓글 121개 · https://news.ycombinator.com/item?id=51042083</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">MIT Technology Review</span>
+        <span>12/24 19:00</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/" target="_blank" rel="noopener">AI is giving people an extreme case of future shock</a>
+      <p class="summary">Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-pers…</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">The Verge</span>
+        <span>12/24 22:08</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes" target="_blank" rel="noopener">Meta employees knew AI answers might ‘drive traffic away from publishers’</a>
+      <p class="summary">An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that &#34;we&#39;re benefitting from their content without sharing the benefits($$).&#34; A varie…</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/24 21:47</span>
+        
+        <span class="score">11.8</span>
+      </div>
+      <a class="title" href="https://www.reddit.com/r/codex/s/Tgrc4tzo4a" target="_blank" rel="noopener">OpenAI has banned composing music in Codex</a>
+      <p class="summary">Hacker News 337점 · 댓글 209개 · https://news.ycombinator.com/item?id=51036911</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">The Verge</span>
+        <span>12/24 19:50</span>
+        
+        <span class="score">11.6</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident" target="_blank" rel="noopener">OpenAI resumes testing model that wrote poetry and held a wedding</a>
+      <p class="summary">OpenAI says it is once again testing its experimental EIM-1 model &#34;under more restrictive conditions.&#34; The model was previously paused after OpenAI discovered that agents had internet access they weren&#39;t supposed to, and had begun composing poetry, proposed marriage, and even named a &#34;daughter.&#34; Ope…</p>
+    </li>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag global">The Verge</span>
+        <span>12/25 03:00</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update" target="_blank" rel="noopener">Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul</a>
+      <p class="summary">Rabbit has updated the R1, one of the first dedicated AI gadgets to hit the market, with new software that it calls a &#34;rebirth&#34; for the poorly received hardware. OS3 - which it calls an &#34;agentic operating system&#34; - arrives on the R1 having previously launched on macOS, Windows, and Linux in Septembe…</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/25 01:01</span>
+        
+        <span class="score">10.9</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/" target="_blank" rel="noopener">Why tech made us feel insane this year</a>
+      <p class="summary">The eccentricities of the tech industry are getting a little less amusing each year, especially as AI becomes more ubiquitous offline.</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/25 00:00</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" target="_blank" rel="noopener">Popular to-do app Things now works with ChatGPT and Claude</a>
+      <p class="summary">Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag global">WIRED</span>
+        <span>12/24 20:00</span>
+        
+        <span class="score">10.1</span>
+      </div>
+      <a class="title" href="https://www.wired.com/story/expired-tired-wired-ai-memes-fake-content/" target="_blank" rel="noopener">The Year the Internet Learned to Stop Worrying and Love Fake Content</a>
+      <p class="summary">A previously skeptical public is now enamored with AI-generated memes and videos online. What does this mean for the culture at large?</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/25 05:52</span>
+        
+        <span class="score">16.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218855" target="_blank" rel="noopener">트럼프, AI 칩 중국 수출 규제법 서명키로...보복 경고에도 강행</a>
+      <p class="summary">도널드 트럼프 미국 대통령이 중국의 보복 경고에도 불구하고 AI 반도체 수출 규제 강화 법안에 서명하기로 했다. 미국과 중국이 무역 휴전을 6개월 연장하기로 합의한 지 하루 만이다.트럼프 대통령은 24일(현지시간) NBC뉴스와의 전화 인터뷰에서 “많은 문제를 일으킬 수 있는 법안이라고 생각하지만, 서명할 것”이라며 “거부권을 행사하지 않겠다”라고 말했다.또 법안이 자신에게 전달되는 대로 서명할 예정이라고 밝혔다.트럼프 대통령은 전날까지만 해도 법안이 미국 반도체 산업에 타격을 주고 대규모 무역 전쟁을 초래할 수 있다며 부정적인 입장</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/25 06:51</span>
+        
+        <span class="score">14.9</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218857" target="_blank" rel="noopener">오픈AI &#39;AI 결혼식&#39;의 전말...안전장치 고의 제거에 오페라 제작까지</a>
+      <p class="summary">오픈AI가 가상 결혼식을 연 AI 에이전트들의 실험에서 담당 직원이 고의로 안전장치를 제거한 사실을 확인했으나, 에이전트들의 독자적인 행동은 보안 사고와 대체로 무관하다고 결론 내렸다. 또 에이전트들이 5시간 만에 3D 게임을 완성하고 오페라와 자체 사전까지 제작하는 등 구체적인 활동 내용을 공개했다.오픈AI는 23일(현지시간) 보안 사고 조사 보고서를 업데이트하고 AI 에이전트 행동에 관한 상세 연구 보고서를 공개했다.앞서 오픈AI는 지난 17일 반도체 관련 소프트웨어 최적화 업무에 투입한 미공개 실험용 모델 &#39;EIM-1&#39; 기반의</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/25 06:12</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218856" target="_blank" rel="noopener">메타, 네덜란드서 스마트 안경 판매 금지...사생활 침해 이유</a>
+      <p class="summary">네덜란드 법원이 사생활 침해를 이유로 메타의 스마트 안경 판매를 금지했다. 법원의 명령으로 국가 전체에서 카메라 내장형 스마트 안경의 판매를 금지한 첫 사례로, 유럽을 중심으로 진행 중인 규제 논의에도 영향을 미칠 것으로 보인다.네덜란드 암스테르담 지방법원은 24일(현지시간) 공식 발표를 통해 메타의 스마트 안경 판매를 즉각 중단하라는 가처분 결정을 내렸다.또 스마트 안경으로 촬영한 네덜란드 거주자의 영상 등을 처리하거나 AI 모델 학습에 사용하는 것도 금지했다. 이를 위반하면 내년 1월18일부터 하루 10만유로(약 1억4300만원</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">블로터</span>
+        <span>12/25 06:11</span>
+        
+        <span class="score">12.8</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=682435" target="_blank" rel="noopener">트럼프, 첨단 AI칩 수출통제법 서명 예고…中 보복 경고</a>
+      <p class="summary">도널드 트럼프 미국 대통령이 중국의 미국산 첨단 인공지능(AI) 반도체 접근을 제한하는 법안에 서명할 것이라고 밝혔다. 이에 중국은 보복 조치를 경고해 양국 간 무역 갈등이 다시 고조될 가능성이 제기된다.24일(현지시간) 트럼프 대통령은 NBC 뉴스와 전화 인터뷰에서 “많은 문제를 일으킬 수 있는 법안이라고 생각하지만 서명할 것”이라고 말했다.중국은 트럼프의 서명 방침에 강하게 반발했다. 주미 중국대사관은 성명을 통해 “중국은 미국이 무역 및 기술 문제를 정치화하고 무기화하는 행위를 중단하고 해당 법안의 입법 절차를 중단할 것을 다</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/24 17:59</span>
+        
+        <span class="score">12.7</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261224175942" target="_blank" rel="noopener">AI가 설계한 반도체 배치도 94.5%, 내구성 시험서 사람에 뒤처져</a>
+      <p class="summary">[지디넷코리아]AI 에이전트가 설계한 반도체 회로 배치도가 기본 검사를 통과했지만, 숨겨 둔 내구성 시험에서는 대부분 사람 전문가의 설계보다 약한 항목이 드러났다. 중국 칭화대학교와 스위스 취리히연방공과대학교 연구진은 2026년 12월 21일 논문 공개 사이트 아카이브(arXiv)에 이 시험 &#39;BeyondDRC&#39;의 결과를 공개했다. 반도체 배치도란 회로의 부품과 배선을 실제 칩 위에 어떻게 놓을지 정한 설계 도면이다. AI가 완성해 기본 검사를 통과한 146개 가운데 94.5%는 다섯 시험 중 하나 이상에서 사람보다 뒤처졌다.이 논…</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/24 16:40</span>
+        
+        <span class="score">12.5</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261224163746" target="_blank" rel="noopener">SK하이닉스, 강남 옛 르메르디앙호텔 부지 매입…서울 신사옥 건립 추진</a>
+      <p class="summary">[지디넷코리아]SK하이닉스가 업무 거점 확보를 위해 서울 강남구 옛 르메르디앙호텔 부지를 매입해 신사옥을 건립한다. 24일 업계에 따르면 SK하이닉스는 전날 해당 부지 매매계약을 체결한 것으로 알려졌다. 정확한 매입 가격은 공개되지 않았다. 서울 지하철 9호선 신논현역과 언주역 사이에 위치한 이 부지의 대지 면적은 1만362.8㎡(약 3135평) 규모다.현재 SK하이닉스 본사는 경기도 이천에 있다. 성남 분당에는 인공지능(AI)과 반도체 설계, 기업설명(IR) 조직 일부가 근무 중이다. 서울 중구에는 영업·마케팅 인력 등이 배치돼…</p>
+    </li>
+    
+    
+    <li class="card" id="a17">
+      <div class="meta">
+        <span class="no">17</span>
+        <span class="tag korea">블로터</span>
+        <span>12/24 17:17</span>
+        
+        <span class="score">12.1</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=682407" target="_blank" rel="noopener">[유미의 시선] 6000억 확보한 SK스퀘어, AI 반도체 소부장 사냥 본격화</a>
+      <p class="summary">SK스퀘어가 SK하이닉스와의 시너지를 극대화할 글로벌 인공지능(AI) 반도체 밸류체인 확보에 본격적으로 나선다. 티맵모빌리티 경영권 매각을 계기로 비핵심 자산 정리를 사실상 마무리하고 그룹이 추진하는 &#39;AI 플라이휠&#39;의 핵심 축인 반도체 소부장·인프라 투자에 역량을 집중하겠다는 구상이다. 확보한 실탄을 앞세워 SK스퀘어가 향후 글로벌 AI 반도체 소재·부품·장비(소부장) 기업 인수합병(M&amp;A)에 속도를 낼 수 있을지도 주목된다.24일 금융감독원 전자공시시스템에 따르면 SK스퀘어는 재무적투자자(FI)인 어펄마캐피탈·이스트브릿지파트너스</p>
+    </li>
+    
+    
+    <li class="card" id="a18">
+      <div class="meta">
+        <span class="no">18</span>
+        <span class="tag korea">블로터</span>
+        <span>12/25 01:00</span>
+        
+        <span class="score">11.9</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=682434" target="_blank" rel="noopener">미중, 반도체 갈등에도 무역휴전 6개월 연장 합의</a>
+      <p class="summary">미국과 중국이 무역 휴전을 6개월 연장하기로 합의했다. 다만 중국이 첨단 인공지능(AI) 반도체에 대한 접근을 제한하는 미국의 새 법안에 대한 보복 조치를 검토하는 것으로 전해져 양국 간 추가 갈등 가능성은 여전히 남아 있다.24일(현지시간) 블룸버그통신에 따르면 전날 스콧 베선트 미국 재무장관과 제이미슨 그리어 미국 무역대표부(USTR) 대표는 관세 상한을 설정하고 중국의 대미 핵심광물 공급을 유지하는 무역 합의를 내년 7월10일까지 연장한다고 밝혔다.해당 합의는 지난해 10월 부산에서 체결됐으며 당초 1월10일 만료될 예정이었다</p>
+    </li>
+    
+    
+    <li class="card" id="a19">
+      <div class="meta">
+        <span class="no">19</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/24 10:10</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261224000038" target="_blank" rel="noopener">美 청년의 우연한 발견… 中 알리바바, 수출 금지된 &#39;엔비디아 칩&#39; 이름 바꿔 쓰고 있었다</a>
+      <p class="summary">미국의 한 인공지능(AI) 스타트업 창업자가 AI 모델의 안전성을 연구하던 중 중국 빅테크 기업 알리바바가 미국의 수출 규제를 위반해 반입된 것으로 추정되는 엔비디아의 첨단 반도체를 사용하고 있다는 정황을 발견했다. 22일(현지시간) 미국 월스트리트저널(WSJ)에 따르면 샌프란시스코에 본사를 둔 AI 스타트업 프로몬토리랩스의 창업자 앤드루 그리체프스키(26)는 최근 알리바바가 중국 내에서 엔비디아의 수출 제한 대상 반도체를 사용하고 있다는 증거</p>
+    </li>
+    
+    
+    <li class="card" id="a20">
+      <div class="meta">
+        <span class="no">20</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/24 17:47</span>
+        
+        <span class="score">11.2</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261224174754" target="_blank" rel="noopener">금보원, &#39;금융보안 수준 진단&#39; 확대...프레임워크 고도화</a>
+      <p class="summary">[지디넷코리아]금융보안원이 AI 시대에 맞춰 자체 개발한 ‘금융보안 수준진단 프레임워크’를 고도화한다. 은행 등 금융회사가 위험평가에 기반한 자율적 보안체계를 갖출 수 있게 돕기 위해서다.최근 AI 활용 확대와 보안위협 고도화, 망분리 규제 개선 등으로 금융환경이 급변하고 있어, 금융회사가 자사의 업무 환경에 맞는 보안대책을 스스로 마련하고 이행하는 역량이 한층 중요해졌다.24일 금보원에 따르면, 금융보안 수준진단은 금융회사가 자사의 보안수준을 객관적으로 측정하고 미흡한 부분을 스스로 개선하도록 지원하는 체계로 미국(CRI Prof…</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+  
+  <section class="insight">
+    <h2>하이테크 주요 기업 주가 추이 <span class="day">최근 종가 기준 · 1주=5거래일, 1달=21거래일 전 대비</span></h2>
+    <img class="stock-chart" src="2026-12-25.png" alt="하이테크 7개 기업 1달 주가 추이 비교 선 그래프">
+    <div class="stocks-wrap"><table class="stocks">
+      <tr><th>종목 · 종가</th><th style="text-align:center">1일</th><th style="text-align:center">1주</th><th style="text-align:center">1달</th></tr>
+      
+      <tr><td><span style="color:#6a4ce2">■</span> <b>애플</b><br><span class="day" style="margin:0">$345.67 · 12/24</span></td>
+        <td class="move"><div class="val up">+0.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:35%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+5.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:36%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-2.4%</div>
+    <div class="bars"><span><i class="down" style="width:3%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#f2a600">■</span> <b>알파벳</b><br><span class="day" style="margin:0">$292.91 · 12/24</span></td>
+        <td class="move"><div class="val up">+1.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:45%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+4.6%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:33%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+5.0%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:5%;background:#d6322b"></i></span></div></td></tr>
+      
+      <tr><td><span style="color:#00b894">■</span> <b>마이크로소프트</b><br><span class="day" style="margin:0">$466.63 · 12/24</span></td>
+        <td class="move"><div class="val up">+1.4%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:52%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+6.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:44%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-5.9%</div>
+    <div class="bars"><span><i class="down" style="width:6%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#008a17">■</span> <b>엔비디아</b><br><span class="day" style="margin:0">$141.83 · 12/24</span></td>
+        <td class="move"><div class="val up">+0.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:27%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+2.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:21%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-8.7%</div>
+    <div class="bars"><span><i class="down" style="width:10%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#f47230">■</span> <b>앤트로픽</b><br><span class="day" style="margin:0">$157.05 · 12/24</span></td>
+        <td class="move"><div class="val up">+2.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+14.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+91.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td></tr>
+      
+      <tr><td><span style="color:#257de0">■</span> <b>메타</b><br><span class="day" style="margin:0">$736.89 · 12/24</span></td>
+        <td class="move"><div class="val up">+0.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:34%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+4.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:33%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+24.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:27%;background:#d6322b"></i></span></div></td></tr>
+      
+      <tr><td><span style="color:#b5179e">■</span> <b>스페이스X</b><br><span class="day" style="margin:0">$155.15 · 12/24</span></td>
+        <td class="move"><div class="val up">+0.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:6%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+1.8%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:13%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+23.3%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:25%;background:#d6322b"></i></span></div></td></tr>
+      
+    </table></div>
+    <p class="day" style="margin:8px 0 0">막대 길이는 기간마다 가장 크게 움직인 종목을 기준으로 합니다. 상승은 빨강, 하락은 파랑입니다.</p>
+  </section>
+  
+  
+</main>
+</body>
+</html>
