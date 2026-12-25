@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 트렌드 브리핑 · 2026-12-26 (토)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e4df; --accent: #2f5fd0; --tag-global: #e6edfb; --tag-korea: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #9a9a94;
+      --line: #33332f; --accent: #8aa9ff; --tag-global: #233050; --tag-korea: #4a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { padding: 1px 8px; border-radius: 999px; font-size: 12px; color: var(--text); }
+  .tag.global { background: var(--tag-global); }
+  .tag.korea { background: var(--tag-korea); }
+  .card a.title { display: block; margin: 6px 0 4px; color: var(--text); font-weight: 650;
+    font-size: 17px; line-height: 1.45; text-decoration: none; }
+  .card a.title:hover { color: var(--accent); }
+  .summary { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  details { margin-top: 36px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  td a { color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .errors { font-size: 13px; color: var(--muted); }
+  .past { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 4px; }
+  .past h2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .past h2 span { font-weight: 400; font-size: 13px; }
+  .past-month { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-month > summary { display: flex; gap: 10px; align-items: baseline; padding: 12px 14px; list-style: none; cursor: pointer; }
+  .past-month > summary::-webkit-details-marker { display: none; }
+  .past-month > summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-month[open] > summary::before { content: "▾"; }
+  .past-month > summary .past-count { margin-left: auto; }
+  .past-month .past-list { padding: 0 10px 4px; }
+  .past-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .past-list details { margin: 0; }
+  .past-list summary { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; color: var(--text); list-style: none; }
+  .past-list summary::-webkit-details-marker { display: none; }
+  .past-list summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  .past-list details[open] summary::before { content: "▾"; }
+  .past-date { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .past-lead { flex: 1; min-width: 0; color: var(--muted); font-size: 13px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .past-items { padding: 0 14px 10px 36px; font-size: 14px; }
+  .past-items li { border-top: 1px solid var(--line); padding: 7px 0; display: flex; gap: 8px; align-items: baseline; }
+  .past-items a { color: var(--text); text-decoration: none; flex: 1; }
+  .past-items a:hover { color: var(--accent); }
+  .past-items .tag { font-size: 11px; white-space: nowrap; }
+  .insight { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 4px 20px 18px; margin-top: 24px; }
+  .insight.top3 { border: 2px solid var(--text); }
+  .insight.top3 h2 { margin-top: 4px; }
+  .top3-list { list-style: none; padding: 0; margin: 0; }
+  .top3-list li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .top3-list li:first-child { border-top: 0; padding-top: 2px; }
+  .top3-no { flex: none; width: 28px; height: 28px; line-height: 28px; text-align: center; background: #000; color: #fff; font-weight: 700; border-radius: 4px; }
+  .top3-title { font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--text); text-decoration: none; }
+  .top3-title:hover { color: var(--accent); }
+  .top3-why { margin: 3px 0 0; font-size: 14px; line-height: 1.55; }
+  .top3-src { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+  .insight h2 { color: var(--text); font-size: 19px; margin: 18px 0 10px; }
+  .insight h3 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 0 8px; }
+  .insight ol, .insight ul { margin: 0; padding-left: 22px; }
+  .insight li { margin-bottom: 6px; }
+  .insight ol.headline { list-style: decimal; font-size: 16px; }
+  .insight ol.must { list-style: decimal; }
+  .insight ul.plain { list-style: none; padding: 0; }
+  .insight p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .refs a { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 3px; border: 1px solid #6b6b66;
+    border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; color: #fff; background: #000; text-decoration: none; }
+  .refs a:hover { border-color: #fff; }
+  .insight.today { background: #111; border-color: #111; color: #fff; }
+  @media (prefers-color-scheme: dark) { .insight.today { border-color: #444; } }
+  .insight.today h2 { color: #fff; }
+  .insight.today h3 { color: #bdbdb6; }
+  .insight.today p { color: #d0d0cb; }
+  .stock-chart { display: block; width: 100%; max-width: 720px; height: auto; margin: 6px 0 14px; background: #fff; border-radius: 6px; }
+  .bars { display: flex; height: 8px; margin-top: 3px; }
+  .bars span { flex: 1; display: flex; }
+  .bars span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+  .bars i { display: block; height: 8px; border-radius: 2px; }
+  .stocks td.move { text-align: center; min-width: 90px; }
+  .stocks .val { font-size: 12px; font-weight: 700; }
+  .insight .links { list-style: none; padding: 4px 0 0; margin: 0; font-size: 13px; }
+  .insight .links li { margin: 2px 0; }
+  .insight .links a { color: var(--accent); text-decoration: none; }
+  .insight .day { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 4px; }
+  .stocks { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stocks th { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; padding: 4px 6px; }
+  .stocks td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: right; white-space: nowrap; }
+  .stocks th:first-child, .stocks td:first-child { text-align: left; }
+  .stocks .up { color: #d6322b; } .stocks .down { color: #2f6fd6; }
+  .stocks .spark { letter-spacing: -1px; color: var(--muted); }
+  .stocks-wrap { overflow-x: auto; }
+  .insight-fail { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .no { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; background: #000; padding: 0 6px; border-radius: 5px; }
+  .site-nav { display: flex; gap: 14px; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .site-nav a { color: var(--accent); text-decoration: none; }
+  .site-nav span { color: var(--muted); }
+  li.card:target { border-color: var(--accent); }
+  @media (max-width: 520px) { .past-lead { display: none; } .past-date { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <nav class="site-nav">
+    <a href="../index.html">← 전체 목록</a>
+    <span><a href="2026-12-25.html">이전 날</a></span>
+  </nav>
+  
+  <header>
+    <h1>AI 트렌드 브리핑</h1>
+    <p>2026-12-26 (토) · 16건 선정 (해외 6 · 국내 10)</p>
+  </header>
+
+  
+
+  
+  <section class="insight top3">
+    <h2>오늘의 TOP 3</h2>
+    <ol class="top3-list">
+      
+      <li>
+        <span class="top3-no">1</span>
+        <div>
+          <a class="top3-title" href="https://zdnet.co.kr/view/?no=20261225114854" target="_blank" rel="noopener">미국, 중국 겨냥 AI칩 수출통제법 통과</a>
+          <p class="top3-why">상·하원이 만장일치로 통과시킨 법안으로, 첨단 AI 반도체 수출 허가에 대한 의회 감독을 강화하고 밀반입을 막는 내용을 담았다.</p>
+          <p class="top3-src">ZDNet Korea · 美 트럼프 대통령, 반도체 수출규제 강화 법안 서명 예고</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">2</span>
+        <div>
+          <a class="top3-title" href="https://www.aitimes.com/news/articleView.html?idxno=218866" target="_blank" rel="noopener">뉴욕주, AI 학습데이터 공개 의무화</a>
+          <p class="top3-why">2022년 이후 출시된 기존 모델까지 적용 대상이라 AI 개발사의 투명성 부담이 커진다.</p>
+          <p class="top3-src">AI타임스 · 뉴욕주, AI 학습 데이터 공개 의무화...내년 1월1일까지</p>
+        </div>
+      </li>
+      
+      <li>
+        <span class="top3-no">3</span>
+        <div>
+          <a class="top3-title" href="https://www.etnews.com/20261225000025" target="_blank" rel="noopener">앤트로픽, 상장 후 최고가 경신</a>
+          <p class="top3-why">공모가보다 89.2% 오른 주가로 스페이스X 시가총액을 추격하고 있어, 시장이 AI 기업 가치를 어떻게 보는지 보여준다.</p>
+          <p class="top3-src">전자신문 · 앤트로픽 상장 이후 최고가…스페이스X 시총 턱밑 추격</p>
+        </div>
+      </li>
+      
+    </ol>
+  </section>
+  
+
+  
+  <section class="insight today">
+    <h2>오늘의 AI 동향</h2>
+    <ol class="headline"><li>미국 상·하원이 중국의 AI 반도체·제조장비 확보를 제한하는 &#39;2026년 수출통제 현대화법&#39;을 만장일치로 통과시켰고, 트럼프 대통령이 서명을 예고했다.</li><li>뉴욕주가 AI 개발사에 내년 1월 1일까지 학습 데이터 공개를 의무화하는 법에 서명했고, 2022년 이후 출시 모델에도 적용한다.</li><li>앤트로픽 주가가 상장 이후 최고가인 157.05달러로 마감해 공모가보다 89.2% 높고, 스페이스X 시가총액을 바짝 뒤쫓고 있다.</li><li>Hacker News에서는 옵트아웃한 Claude 대화 기록을 앤트로픽이 RL 환경 구축에 쓰는지를 묻는 글이 221점, 댓글 156개로 큰 관심을 끌었다.</li><li>오픈AI가 첫 AI 기기 출시를 앞두고 오프라인 유통·매장 전시 담당자와 한국 하드웨어 마케팅 담당자를 채용한다.</li><li>한국 AI안전연구소가 평가한 모델 42종 중 출시 전 점검은 0건이었고, 인력과 연산자원도 부족하다는 지적이 나왔다.</li><li>아마존이 샘 알트먼을 비판적으로 그린 영화에 4500만달러를 들이고도 오픈AI와의 대규모 계약 속에 배급을 포기한 것으로 알려졌다.</li><li>RSIBench와 &#39;조직형 AGI&#39; 논문은 에이전트가 스스로 하네스를 고치고 조직처럼 진화하는 방향을 다루지만, 성능 이전은 모델마다 고르지 않다.</li><li>구글이 3D 얼굴과 전신 디지털 휴먼 기술 GNM을 상업적으로 쓸 수 있게 오픈소스로 공개해 깃허브 인기 1위를 기록했다.</li><li>삼성전자는 반도체 호황으로 번 현금을 굴려 올해 1~9월 장기금융상품을 34조7200억원어치 순취득했고, 연간 이자수익이 7조원을 넘을 전망이다.</li></ol>
+
+    <h3>꼭 읽을 토픽 (화제성 순)</h3>
+    <ol class="must">
+      <li><b>앤트로픽 상장 후 최고가</b><span class="refs"><a href="#a14">14</a></span><p>상장 이후 최고가를 새로 쓰며 스페이스X 시가총액을 추격한다는 점이 투자자와 업계의 관심을 끈다.</p></li><li><b>옵트아웃한 Claude 기록의 RL 환경 활용 의혹</b><span class="refs"><a href="#a1">1</a></span><p>Hacker News에서 221점, 댓글 156개를 얻어 개발자 커뮤니티의 반응이 가장 뜨거웠다.</p></li><li><b>미국 AI 칩 수출통제 강화 법안</b><span class="refs"><a href="#a8">8</a></span><p>상·하원이 만장일치로 통과시킨 법안이라 AI 반도체 산업과 미중 기술 경쟁에 미치는 파급이 크다.</p></li>
+    </ol>
+
+    <h3>흐름</h3>
+    <ul class="plain">
+      <li><b>AI 규제와 통제 강화</b><span class="refs"><a href="#a7">7</a><a href="#a8">8</a><a href="#a13">13</a></span><p>미국은 칩 수출통제를, 뉴욕주는 학습 데이터 공개를 법으로 강제하고 있다. 한국에서는 AI안전연구소의 출시 전 점검이 0건이라는 점이 지적돼, 안전성 검증 체계의 한계가 드러났다.</p></li><li><b>AI 기업의 시장 평가와 사업 확장</b><span class="refs"><a href="#a10">10</a><a href="#a14">14</a><a href="#a15">15</a></span><p>앤트로픽 주가가 상장 이후 최고가를 기록했고, 오픈AI는 첫 AI 기기 출시를 앞두고 오프라인 유통 인력을 채용하고 있다. 아마존이 오픈AI와의 계약 속에 알트먼 영화의 배급을 포기했다는 보도도 나왔다.</p></li><li><b>자율 에이전트 연구의 진화</b><span class="refs"><a href="#a3">3</a><a href="#a4">4</a><a href="#a5">5</a><a href="#a6">6</a></span><p>에이전트가 자기 하네스를 고치는지, 조직처럼 스스로 진화하는지를 묻는 연구가 나왔다. 사용자 요구가 바뀌는 상황에서 코딩 에이전트를 평가하는 벤치마크도 함께 등장했다. 다만 개선 효과가 다른 과제로 이어지는 정도는 모델마다 고르지 않았다.</p></li><li><b>데이터 활용을 둘러싼 신뢰 논쟁과 오픈소스 공개</b><span class="refs"><a href="#a1">1</a><a href="#a9">9</a></span><p>옵트아웃한 사용자 대화가 모델 학습 환경에 쓰이는지를 두고 개발자 커뮤니티에서 의문이 제기됐다. 한편 구글은 디지털 휴먼 기술을 상업 이용이 가능하게 공개해 개발자 반응을 얻었다.</p></li>
+    </ul>
+
+    <h3>시사점</h3>
+    <ul class="plain">
+      <li><b>규제의 무게중심 이동</b><p>칩 수출통제, 학습 데이터 공개, 출시 전 안전성 점검 논의가 함께 나왔다. AI 규제가 모델 개발의 입력(칩·데이터)과 출시 단계까지 넓어지고 있다.</p></li><li><b>AI 기업 가치와 신뢰</b><p>앤트로픽 주가는 높은 평가를 받고 있다. 동시에 사용자 데이터 활용 방식에 대한 질문도 커져, 기업의 투명성이 신뢰와 가치에 영향을 줄 수 있다.</p></li>
+    </ul>
+  </section>
+  
+
+
+  
+  
+  
+  <h2>해외</h2>
+  <ol>
+    
+    
+    <li class="card" id="a1">
+      <div class="meta">
+        <span class="no">1</span>
+        <span class="tag global">Hacker News</span>
+        <span>12/26 00:34</span>
+        
+        <span class="score">11.1</span>
+      </div>
+      <a class="title" href="https://news.ycombinator.com/item?id=51050528" target="_blank" rel="noopener">Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?</a>
+      <p class="summary">Hacker News 221점 · 댓글 156개 · https://news.ycombinator.com/item?id=51050528</p>
+    </li>
+    
+    
+    <li class="card" id="a2">
+      <div class="meta">
+        <span class="no">2</span>
+        <span class="tag global">The Verge</span>
+        <span>12/25 21:00</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth" target="_blank" rel="noopener">Jensen Huang and the dark side of the founder myth</a>
+      <p class="summary">It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it - his post about being willing to come back signaled his regret at resigning, and he got […]</p>
+    </li>
+    
+    
+    <li class="card" id="a3">
+      <div class="meta">
+        <span class="no">3</span>
+        <span class="tag global">HF Daily Papers</span>
+        <span>12/25 09:00</span>
+        
+        <span class="score">10.2</span>
+      </div>
+      <a class="title" href="https://huggingface.co/papers/2612.41450" target="_blank" rel="noopener">RSIBench: Can AI Agents Improve Their Own Harnesses?</a>
+      <p class="summary">A benchmark tests whether language-model agents can recursively revise their own harnesses and whether those improvements generalize to held-out tasks, revealing model-dependent and uneven transfer.</p>
+    </li>
+    
+    
+    <li class="card" id="a4">
+      <div class="meta">
+        <span class="no">4</span>
+        <span class="tag global">HF Daily Papers</span>
+        <span>12/25 09:00</span>
+        
+        <span class="score">8.5</span>
+      </div>
+      <a class="title" href="https://huggingface.co/papers/2612.31967" target="_blank" rel="noopener">Organizational AGI: From Autonomous Agents to Self-Evolving Organizations</a>
+      <p class="summary">General intelligence is reframed as a persistent, self-evolving organization of foundation-model agents that adapts roles, communication, shared memory, and safety rules, with evidence of gains over fixed pipelines and remaining challenges on complex tasks.</p>
+    </li>
+    
+    
+    <li class="card" id="a5">
+      <div class="meta">
+        <span class="no">5</span>
+        <span class="tag global">TechCrunch</span>
+        <span>12/25 07:32</span>
+        
+        <span class="score">8.0</span>
+      </div>
+      <a class="title" href="https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/" target="_blank" rel="noopener">In defense of OpenAI’s anti-capitalist poet AI agents</a>
+      <p class="summary">These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can&#39;t help but delight in their prioritization of art and companionship over work and capital.</p>
+    </li>
+    
+    
+    <li class="card" id="a6">
+      <div class="meta">
+        <span class="no">6</span>
+        <span class="tag global">HF Daily Papers</span>
+        <span>12/25 09:00</span>
+        
+        <span class="score">7.2</span>
+      </div>
+      <a class="title" href="https://huggingface.co/papers/2612.41291" target="_blank" rel="noopener">3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements</a>
+      <p class="summary">Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We…</p>
+    </li>
+    
+  </ol>
+  
+  
+  
+  
+  <h2>국내</h2>
+  <ol>
+    
+    
+    <li class="card" id="a7">
+      <div class="meta">
+        <span class="no">7</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/25 12:00</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218866" target="_blank" rel="noopener">뉴욕주, AI 학습 데이터 공개 의무화...내년 1월1일까지</a>
+      <p class="summary">미국 뉴욕주가 AI 개발업체에 내년 1월1일까지 모델 학습에 사용한 데이터 정보를 공개하도록 의무화했다. 2022년 이후 출시된 기존 모델에도 적용하는 것으로, 앞서 유사한 법률을 시행한 캘리포니아에서는 기업들의 제한적인 정보 공개와 소송 등으로 실효성 문제가 제기된 바 있다.캐시 호철 뉴욕주지사는 지난 19일(현지시간) AI 학습 데이터 공개와 AI 생성 콘텐츠 식별을 의무화하는 법안 2건에 서명했다.이 가운데 &#39;AI 학습 데이터 투명성법(AI Training Data Transparency Act)&#39;은 2022년 1월1일 이후</p>
+    </li>
+    
+    
+    <li class="card" id="a8">
+      <div class="meta">
+        <span class="no">8</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/25 12:32</span>
+        
+        <span class="score">13.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261225114854" target="_blank" rel="noopener">美 트럼프 대통령, 반도체 수출규제 강화 법안 서명 예고</a>
+      <p class="summary">[지디넷코리아]도널드 트럼프 미국 대통령이 최근 미 상·하원을 통과한 수출통제 강화 법안 발효를 위해 조만간 서명할 것이라고 밝혔다. 단, 수출을 허용할 반도체 종류는 대통령 재량권으로 직접 결정할 전망이다.미국 상원과 하원은 각각 20일과 21일(현지시간) 중국의 AI 반도체 및 관련 제조장비 확보를 제한하는 &#39;2026년 수출통제 현대화법&#39;을 만장일치로 통과시켰다.법안에는 첨단 AI 반도체 수출 허가에 대한 의회 감독을 강화하는 &#39;AI 감시법(AI Overwatch Act)&#39;, 반도체 밀반입을 막기 위한 &#39;칩 보안법(Chip Se…</p>
+    </li>
+    
+    
+    <li class="card" id="a9">
+      <div class="meta">
+        <span class="no">9</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/25 11:47</span>
+        
+        <span class="score">13.2</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218865" target="_blank" rel="noopener">구글, 3D 디지털 휴먼 기술 오픈소스로 공개...깃허브 인기 1위</a>
+      <p class="summary">구글이 사진이나 영상으로 사람의 3D 얼굴을 재현하고 표정과 신체 움직임을 제어할 수 있는 디지털 휴먼 기술을 오픈소스로 공개해 개발자들의 호응을 얻고 있다. 주요 AI 기업들이 디지털 휴먼을 새로운 사업 영역으로 주목하는 가운데, 관련 서비스를 개발하는 데 필요한 기반 기술을 상업적으로 활용할 수 있도록 개방했다.구글은 21일(현지시간) 3D 인간 모델 프로젝트인 &#39;GNM(Generative aNthropometric Model)&#39;의 전신 모델을 공개했다. 앞서 17일에는 사진이나 영상으로 3D 얼굴을 재구성하는 기술을 선보였다.</p>
+    </li>
+    
+    
+    <li class="card" id="a10">
+      <div class="meta">
+        <span class="no">10</span>
+        <span class="tag korea">AI타임스</span>
+        <span>12/25 19:04</span>
+        
+        <span class="score">11.4</span>
+      </div>
+      <a class="title" href="https://www.aitimes.com/news/articleView.html?idxno=218873" target="_blank" rel="noopener">아마존, 600억원 들인 &#39;알트먼 영화&#39; 배급 포기...재시 CEO가 관람 후 논의</a>
+      <p class="summary">아마존이 샘 알트먼 오픈AI CEO를 비판적으로 묘사한 영화에 4500만달러(약 600억원)를 투입하고도 배급을 포기한 것으로 밝혀졌다. 영화 제작 기간 오픈AI와 대규모 투자 및 클라우드 계약을 체결한 가운데, 앤디 재시 아마존 CEO가 직접 영화를 관람한 뒤 배급 포기를 논의한 것으로 알려졌다.월스트리트저널(WSJ)은 23일(현지시간) 아마존이 오픈AI의 창업과 내부 권력 다툼을 소재로 제작한 영화 &#39;아티피셜(Artificial)&#39;의 배급을 지난 6월 포기했다고 보도했다.이에 따르면 아마존 경영진은 당초 세계에서 가장 강력한 기</p>
+    </li>
+    
+    
+    <li class="card" id="a11">
+      <div class="meta">
+        <span class="no">11</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/25 15:00</span>
+        
+        <span class="score">10.7</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261225000020" target="_blank" rel="noopener">AI 반도체로 돈 벌더니…삼성전자, 남는 돈 굴려 이자만 7조 불렸다</a>
+      <p class="summary">삼성전자가 반도체 호황으로 확보한 막대한 현금을 금융시장에 투입하고 있다. 올해 1~9월 만기 1년 초과 장기금융상품 순취득액만 34조7200억원에 달했다. 국내 일반기업 전체의 공모 일반회사채 발행액을 웃도는 규모다. 단기금융상품까지 포함하면 금융상품 순취득액은 100조원에 육박한다. 반도체 사업에서 창출한 현금이 금융자산으로 이동하면서 연간 이자수익도 7조원을 넘어설 전망이다. 24일 한국경제에 따르면 삼성전자의 올해 1~9월 연결 기준 장</p>
+    </li>
+    
+    
+    <li class="card" id="a12">
+      <div class="meta">
+        <span class="no">12</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/25 12:24</span>
+        
+        <span class="score">10.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261224223949" target="_blank" rel="noopener">옥타브 CPO &#34;한국 산업 AI 경쟁력, 제조 현장에 있다&#34;</a>
+      <p class="summary">[지디넷코리아]한국이 글로벌 산업 인공지능(AI) 시장을 선도할 무기는 이미 반도체 공장과 조선소에 있다는 진단이 나왔다.제이 앨러다이스 옥타브 최고제품책임자(CPO)는 최근 지디넷코리아와 인터뷰에서 산업 AI 시장에서는 모델 성능보다 제조 현장에서 수십 년간 축적한 데이터와 전문성이 더 중요한 경쟁력이 될 것으로 전망했다.앨러다이스 CPO는 &#34;한국은 탄탄하고 고도화된 산업 기반을 갖추고 있어 산업 AI 분야를 선도할 잠재력이 크다&#34;며 &#34;그만큼 AI를 통해 새로운 가치를 창출할 수 있는 산업 지식도 방대하다&#34;고 평가했다.그가 주목한…</p>
+    </li>
+    
+    
+    <li class="card" id="a13">
+      <div class="meta">
+        <span class="no">13</span>
+        <span class="tag korea">ZDNet Korea</span>
+        <span>12/25 12:14</span>
+        
+        <span class="score">10.3</span>
+      </div>
+      <a class="title" href="https://zdnet.co.kr/view/?no=20261225103413" target="_blank" rel="noopener">한국 AI안전연구소, 모델 42종 평가했지만…출시 전 점검 &#39;0건&#39;</a>
+      <p class="summary">[지디넷코리아]한국전자통신연구원(ETRI) 부설 AI안전연구소(AISI)가 평가한 인공지능(AI) 모델 42종 가운데 출시 전에 점검한 사례는 없었던 것으로 나타났다. 평가 인력과 연산자원도 부족해 AI 출시 속도에 맞춘 안전성 검증 역량을 확보해야 한다는 지적이 나왔다.국회입법조사처가 지난 24일 발간한 &#39;AI 출시 전 안전성 점검, 누가 무엇을 어떻게? &#34;AI안전연구소&#34; 역량 강화해야&#39; 보고서에 따르면 지난 4월 기준 연구소가 평가한 국내외 모델 42종 가운데 출시 전에 평가한 사례는 없었다.모델을 평가할 인력과 장비도 충분하지…</p>
+    </li>
+    
+    
+    <li class="card" id="a14">
+      <div class="meta">
+        <span class="no">14</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/25 10:34</span>
+        
+        <span class="score">10.0</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261225000025" target="_blank" rel="noopener">앤트로픽 상장 이후 최고가…스페이스X 시총 턱밑 추격</a>
+      <p class="summary">앤트로픽이 나스닥100 지수 편입 직후의 급락을 딛고 상장 이후 최고가를 기록하며 스페이스X의 시가총액을 바짝 뒤쫓았다. 앤트로픽은 24일(현지시간) 뉴욕증시에서 전 거래일보다 2.7% 오른 157.05달러 마감해 종전 최고 종가(18일 155.07달러)를 넘어섰다. 장중에는 5.9% 오른 161.86달러까지 치솟았다. 현재 주가는 지난달 기업공개(IPO) 공모가 83달러보다 89.2% 높다. 시가총액 집계 사이트 컴퍼니즈마켓캡에 따르면 앤트로</p>
+    </li>
+    
+    
+    <li class="card" id="a15">
+      <div class="meta">
+        <span class="no">15</span>
+        <span class="tag korea">전자신문</span>
+        <span>12/25 10:30</span>
+        
+        <span class="score">10.0</span>
+      </div>
+      <a class="title" href="https://www.etnews.com/20261225000023" target="_blank" rel="noopener">오픈AI, 첫 AI 기기 출시 채비…서울서도 마케팅 인력 채용</a>
+      <p class="summary">오픈AI가 첫 인공지능(AI) 기기 출시를 앞두고 오프라인 판매망 구축을 이끌 인력과 한국 시장을 맡을 하드웨어 마케팅 담당자 채용에 나섰다. 24일(현지시간) 미국 경제매체 비즈니스 인사이더(BI)에 따르면 오픈AI는 샌프란시스코 본사에서 오프라인 소매시장의 유통 전략과 매장 전시를 담당할 &#39;채널 리드&#39;와 &#39;비주얼 머천다이저&#39; 채용 공고를 냈다. 보수는 각각 최대 42만3000달러(약 5억6000만원)와 31만8000달러(약 4억3000만원)</p>
+    </li>
+    
+    
+    <li class="card" id="a16">
+      <div class="meta">
+        <span class="no">16</span>
+        <span class="tag korea">블로터</span>
+        <span>12/25 17:00</span>
+        
+        <span class="score">9.1</span>
+      </div>
+      <a class="title" href="https://www.bloter.net/news/articleView.html?idxno=682267" target="_blank" rel="noopener">&#34;우리 아이 첫 폰 뭐쓰지?&#34;…통신 3사, 신학기 수요 잡기 경쟁 가열</a>
+      <p class="summary">내년 신학기를 앞두고 이동통신 3사가 자녀의 첫 스마트폰을 고민하는 학부모들을 겨냥해 일제히 새로운 키즈폰을 출시하며 시장 선점에 나섰다. 인기 캐릭터를 앞세운 디자인과 실용적인 굿즈 패키지는 물론, 자녀 위치 확인·유해 콘텐츠 차단 등 한층 고도화된 안심 기능과 AI·독서 교육 혜택을 결합해 차별화를 꾀하는 모습이다.25일 업계에 따르면 SK텔레콤, KT, LG유플러스는 이달 말까지 연이어 신규 키즈폰을 선보이며 본격적인 연말·신학기 마케팅 경쟁을 벌인다.가장 먼저 포문을 연 곳은 SK텔레콤이다. SKT는 지난 15일 &#39;잼(ZEM</p>
+    </li>
+    
+  </ol>
+  
+  
+
+  
+
+  
+
+  
+  
+  <section class="insight">
+    <h2>하이테크 주요 기업 주가 추이 <span class="day">최근 종가 기준 · 1주=5거래일, 1달=21거래일 전 대비</span></h2>
+    <img class="stock-chart" src="2026-12-26.png" alt="하이테크 7개 기업 1달 주가 추이 비교 선 그래프">
+    <div class="stocks-wrap"><table class="stocks">
+      <tr><th>종목 · 종가</th><th style="text-align:center">1일</th><th style="text-align:center">1주</th><th style="text-align:center">1달</th></tr>
+      
+      <tr><td><span style="color:#6a4ce2">■</span> <b>애플</b><br><span class="day" style="margin:0">$345.67 · 12/24</span></td>
+        <td class="move"><div class="val up">+0.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:35%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+5.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:36%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-2.4%</div>
+    <div class="bars"><span><i class="down" style="width:3%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#f2a600">■</span> <b>알파벳</b><br><span class="day" style="margin:0">$292.91 · 12/24</span></td>
+        <td class="move"><div class="val up">+1.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:45%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+4.6%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:33%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+5.0%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:5%;background:#d6322b"></i></span></div></td></tr>
+      
+      <tr><td><span style="color:#00b894">■</span> <b>마이크로소프트</b><br><span class="day" style="margin:0">$466.63 · 12/24</span></td>
+        <td class="move"><div class="val up">+1.4%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:52%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+6.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:44%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-5.9%</div>
+    <div class="bars"><span><i class="down" style="width:6%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#008a17">■</span> <b>엔비디아</b><br><span class="day" style="margin:0">$141.83 · 12/24</span></td>
+        <td class="move"><div class="val up">+0.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:27%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+2.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:21%;background:#d6322b"></i></span></div></td><td class="move"><div class="val down">-8.7%</div>
+    <div class="bars"><span><i class="down" style="width:10%;background:#2f6fd6"></i></span><span></span></div></td></tr>
+      
+      <tr><td><span style="color:#f47230">■</span> <b>앤트로픽</b><br><span class="day" style="margin:0">$157.05 · 12/24</span></td>
+        <td class="move"><div class="val up">+2.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+14.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+91.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:100%;background:#d6322b"></i></span></div></td></tr>
+      
+      <tr><td><span style="color:#257de0">■</span> <b>메타</b><br><span class="day" style="margin:0">$736.89 · 12/24</span></td>
+        <td class="move"><div class="val up">+0.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:34%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+4.7%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:33%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+24.9%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:27%;background:#d6322b"></i></span></div></td></tr>
+      
+      <tr><td><span style="color:#b5179e">■</span> <b>스페이스X</b><br><span class="day" style="margin:0">$155.15 · 12/24</span></td>
+        <td class="move"><div class="val up">+0.2%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:6%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+1.8%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:13%;background:#d6322b"></i></span></div></td><td class="move"><div class="val up">+23.3%</div>
+    <div class="bars"><span></span><span><i class="up" style="width:25%;background:#d6322b"></i></span></div></td></tr>
+      
+    </table></div>
+    <p class="day" style="margin:8px 0 0">막대 길이는 기간마다 가장 크게 움직인 종목을 기준으로 합니다. 상승은 빨강, 하락은 파랑입니다.</p>
+  </section>
+  
+  
+</main>
+</body>
+</html>
